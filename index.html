@@ -113,11 +113,39 @@
     }
 
     .tv-option-card {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
       padding: 1rem 1.25rem;
       border-radius: 12px;
-      font-size: 1.35rem;
+      font-size: 1.2rem;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .opt-letter {
+      flex: 0 0 auto;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #141118;
+      background: var(--neon);
+    }
+
+    .letter-picker {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .letter-btn.is-selected {
+      border-color: var(--neon);
+      background: rgba(0, 245, 212, 0.25);
+      color: var(--neon);
     }
 
     .tv-answer {
@@ -290,8 +318,15 @@
         <div id="teamOptionsBox" class="tv-options" style="display:none;"></div>
       </div>
 
-      <label for="teamAnswerInput">Jullie antwoord (of keuze)</label>
-      <input id="teamAnswerInput" type="text" placeholder="Bijv. B, A-3 B-1, of 1984 - Ghostbusters" />
+      <div class="letter-picker" id="letterPicker" aria-label="Kies letter A, B, C of D">
+        <button type="button" class="letter-btn" data-letter="A">A</button>
+        <button type="button" class="letter-btn" data-letter="B">B</button>
+        <button type="button" class="letter-btn" data-letter="C">C</button>
+        <button type="button" class="letter-btn" data-letter="D">D</button>
+      </div>
+
+      <label for="teamAnswerInput">Jullie letter (A, B, C of D)</label>
+      <input id="teamAnswerInput" type="text" maxlength="40" placeholder="Bijv. A, B, C of D" />
       <button id="btnSendAnswer" type="button">Antwoord versturen</button>
       <div id="teamStatus" class="team-status"></div>
     </section>
@@ -326,6 +361,7 @@
     const stateRef = ref(db, "quizzes/backyardlivingquiz/state");
     const teamsRef = ref(db, "quizzes/backyardlivingquiz/teams");
 
+    const LETTERS = ["A", "B", "C", "D"];
     const params = new URLSearchParams(window.location.search);
     const mode = params.get("mode") || "tv";
     const isHost = mode === "host";
@@ -364,6 +400,19 @@
         .trim();
     }
 
+    function extractLetter(submitted) {
+      const cleaned = normalizeText(submitted).replace(/^[.:)\-\s]+|[.:)\-\s]+$/g, "");
+      const m = cleaned.match(/^([abcd])$/);
+      return m ? m[1].toUpperCase() : null;
+    }
+
+    function getCorrectLetter(expected, options = []) {
+      const exp = normalizeText(expected);
+      if (!exp || !Array.isArray(options)) return null;
+      const idx = options.findIndex((o) => normalizeText(o) === exp);
+      return idx >= 0 && idx < LETTERS.length ? LETTERS[idx] : null;
+    }
+
     function similarityRatio(a, b) {
       const s1 = normalizeText(a);
       const s2 = normalizeText(b);
@@ -396,13 +445,14 @@
       const sub = normalizeText(submitted);
       const exp = normalizeText(expected);
       if (!sub || !exp) return false;
-      if (sub === exp) return true;
 
-      const letterMatch = sub.match(/^[a-d]$/);
-      if (letterMatch && Array.isArray(options) && options.length) {
-        const idx = letterMatch[0].charCodeAt(0) - 97;
-        if (options[idx] && normalizeText(options[idx]) === exp) return true;
+      const chosenLetter = extractLetter(submitted);
+      if (chosenLetter && Array.isArray(options) && options.length) {
+        const idx = LETTERS.indexOf(chosenLetter);
+        return idx >= 0 && options[idx] && normalizeText(options[idx]) === exp;
       }
+
+      if (sub === exp) return true;
 
       const parts = String(expected || "")
         .split(" - ")
@@ -435,6 +485,18 @@
         audioCue: String(raw?.audioCue ?? ""),
         spotifyUrl: String(raw?.spotifyUrl ?? "")
       };
+    }
+
+    function renderOptionCards(container, options, displayMode = "grid") {
+      container.innerHTML = "";
+      options.forEach((opt, i) => {
+        const letter = LETTERS[i] || String(i + 1);
+        const card = document.createElement("div");
+        card.className = "tv-option-card";
+        card.innerHTML = `<span class="opt-letter">${escapeHtml(letter)}</span><span>${escapeHtml(opt)}</span>`;
+        container.appendChild(card);
+      });
+      container.style.display = options.length ? displayMode : "none";
     }
 
     function renderTvQr() {
@@ -513,18 +575,13 @@
       });
       imagesEl.style.display = images.length ? "flex" : "none";
 
-      const optionsEl = document.getElementById("displayOptions");
-      optionsEl.innerHTML = "";
-      options.forEach((opt) => {
-        const card = document.createElement("div");
-        card.className = "tv-option-card";
-        card.textContent = opt;
-        optionsEl.appendChild(card);
-      });
-      optionsEl.style.display = options.length ? "grid" : "none";
+      renderOptionCards(document.getElementById("displayOptions"), options, "grid");
 
       const answerEl = document.getElementById("displayAnswer");
-      answerEl.textContent = state.showAnswer ? (state.answer || "") : "";
+      const correctLetter = getCorrectLetter(state.answer, options);
+      answerEl.textContent = state.showAnswer
+        ? (correctLetter ? `${correctLetter} — ${state.answer || ""}` : (state.answer || ""))
+        : "";
       answerEl.style.display = state.showAnswer && state.answer ? "block" : "none";
 
       startTvTimer(timerSec, state.timerStartedAt);
@@ -540,10 +597,12 @@
         return;
       }
       const q = questionBank[currentQuestionIndex];
+      const correctLetter = getCorrectLetter(q.answer, q.options);
+      const letterText = correctLetter ? ` (Letter: <strong>${correctLetter}</strong>)` : "";
       preview.innerHTML = `
         <strong>Vraag ${currentQuestionIndex + 1} / ${questionBank.length}</strong> (${q.points} pt, ${q.timerSec}s)<br>
         ${escapeHtml(q.question)}<br>
-        <em>Antwoord:</em> ${escapeHtml(q.answer)}<br>
+        <em>Antwoord:</em> ${escapeHtml(q.answer)}${letterText}<br>
         <em>Audio:</em> ${escapeHtml(q.audioCue || "-")}
       `;
       if (spotifyEl) {
@@ -664,7 +723,22 @@
       const nameInput = document.getElementById("teamNameInput");
       const answerInput = document.getElementById("teamAnswerInput");
       const statusEl = document.getElementById("teamStatus");
+      const letterBtns = Array.from(document.querySelectorAll(".letter-btn"));
       nameInput.value = localStorage.getItem("blq_team_name") || "";
+
+      function syncLetterButtons(val) {
+        const chosen = extractLetter(val);
+        letterBtns.forEach((b) => b.classList.toggle("is-selected", b.dataset.letter === chosen));
+      }
+
+      letterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          answerInput.value = btn.dataset.letter;
+          syncLetterButtons(btn.dataset.letter);
+        });
+      });
+
+      answerInput.addEventListener("input", () => syncLetterButtons(answerInput.value));
 
       document.getElementById("btnSaveTeam").addEventListener("click", async () => {
         const name = nameInput.value.trim();
@@ -687,7 +761,7 @@
         const name = nameInput.value.trim() || "Naamloos team";
         const answer = answerInput.value.trim();
         if (!answer) {
-          statusEl.textContent = "Vul een antwoord in voordat je verstuurt.";
+          statusEl.textContent = "Kies of vul A, B, C of D in voordat je verstuurt.";
           return;
         }
         localStorage.setItem("blq_team_name", name);
@@ -711,7 +785,7 @@
         await set(ref(db, `quizzes/backyardlivingquiz/teams/${teamKey}`), {
           name,
           questionId,
-          answer,
+          answer: extractLetter(answer) || answer,
           score: nextScore,
           awardedQuestionIds: nextAwardedIds,
           confirmed: isCorrect,
@@ -723,7 +797,7 @@
           ? (alreadyAwarded
               ? `Goed! Punten voor deze vraag stonden al op je score (${nextScore} pt).`
               : `Goed! +${earnedPoints} pt (totaal: ${nextScore} pt)`)
-          : `Geen match (onder 80%) — geen punten erbij (totaal: ${nextScore} pt).`;
+          : `Helaas fout — geen punten erbij (totaal: ${nextScore} pt).`;
       });
     }
 
@@ -783,15 +857,14 @@
           : (latestState.question || "");
 
         const opts = isLobby || !Array.isArray(latestState.options) ? [] : latestState.options;
-        const optsBox = document.getElementById("teamOptionsBox");
-        optsBox.innerHTML = opts.map((o) => `<div class="tv-option-card">${escapeHtml(o)}</div>`).join("");
-        optsBox.style.display = opts.length ? "grid" : "none";
+        renderOptionCards(document.getElementById("teamOptionsBox"), opts, "grid");
 
         const nextQuestionId = isLobby ? null : (latestState.id ?? null);
         if (nextQuestionId !== lastRenderedQuestionId) {
           lastRenderedQuestionId = nextQuestionId;
           document.getElementById("teamAnswerInput").value = "";
           document.getElementById("teamStatus").textContent = "";
+          document.querySelectorAll(".letter-btn").forEach((b) => b.classList.remove("is-selected"));
         }
       }
     });

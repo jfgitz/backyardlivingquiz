@@ -1,11 +1,194 @@
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyAY3h71gaZzD_geU62u4xiNnkat-9uvSho",
-  authDomain: "backyardlivingquiz.firebaseapp.com",
-  databaseURL: "https://backyardlivingquiz-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "backyardlivingquiz",
-  storageBucket: "backyardlivingquiz.firebasestorage.app",
-  messagingSenderId: "338137178799",
-  appId: "1:338137178799:web:d0777b695f266a52a86a5a",
-  measurementId: "G-2ERCW3JM6Y"
-};
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backyard Living Music Quiz</title>
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --panel: #151926;
+      --text: #f5f7ff;
+      --muted: #9aa4c7;
+      --neon: #38f2ff;
+      --pink: #ff4fd8;
+      --ok: #38e58d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b2238, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .neon-sign {
+      text-align: center;
+      padding: 28px 20px;
+      border: 2px solid var(--neon);
+      border-radius: 16px;
+      box-shadow: 0 0 24px rgba(56, 242, 255, 0.35), inset 0 0 18px rgba(255, 79, 216, 0.2);
+      margin-bottom: 24px;
+    }
+    .neon-sign h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      letter-spacing: 0.06em;
+      text-shadow: 0 0 14px var(--neon), 0 0 28px var(--pink);
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 242, 255, 0.14);
+      color: var(--neon);
+      font-size: 0.85rem;
+    }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    input, button {
+      font: inherit;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 10px 14px;
+    }
+    input { background: #0d1019; color: var(--text); width: 100%; }
+    button {
+      background: var(--neon);
+      color: #071018;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+    button.secondary { background: #262e46; color: var(--text); }
+    .row { display: flex; gap: 10px; margin-top: 12px; }
+    ul { list-style: none; padding: 0; margin: 12px 0 0; }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.04);
+      margin-bottom: 8px;
+    }
+    .status { font-size: 0.9rem; color: var(--muted); margin-top: 12px; }
+    .ok { color: var(--ok); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="neon-sign">
+      <h1>BACKYARD LIVING MUSIC QUIZ</h1>
+      <div class="badge" id="modeBadge">Modus: Lobby</div>
+    </div>
+
+    <div class="grid">
+      <div class="card" id="hostCard">
+        <h2>Team toevoegen (Host)</h2>
+        <div class="row">
+          <input id="teamInput" type="text" placeholder="Teamnaam (bijv. De Singel Boys)" />
+          <button id="addTeamBtn" type="button">Toevoegen</button>
+        </div>
+        <p class="status">Tip: druk op <strong>V</strong> om het laatste team te bevestigen/locken in Firebase.</p>
+        <div class="status" id="dbStatus">Verbinden met Firebase...</div>
+      </div>
+
+      <div class="card">
+        <h2>Teams &amp; Scorebord (TV)</h2>
+        <ul id="teamList"></ul>
+        <div class="row">
+          <button class="secondary" id="goTvBtn" type="button">Open #backyardlivingquiz/tv</button>
+          <button class="secondary" id="goHostBtn" type="button">Open #backyardlivingquiz/host</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, set, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const firebaseConfig = {
+      apiKey: "AIzaSyAY3h71gaZzD_geU62u4xiNnkat-9uvSho",
+      authDomain: "backyardlivingquiz.firebaseapp.com",
+      databaseURL: "https://backyardlivingquiz-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "backyardlivingquiz",
+      storageBucket: "backyardlivingquiz.firebasestorage.app",
+      messagingSenderId: "338137178799",
+      appId: "1:338137178799:web:d0777b695f266a52a86a5a",
+      measurementId: "G-2ERCW3JM6Y"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const teamsRef = ref(db, "quizzes/backyardlivingquiz/teams");
+
+    const modeBadge = document.getElementById("modeBadge");
+    const teamInput = document.getElementById("teamInput");
+    const addTeamBtn = document.getElementById("addTeamBtn");
+    const teamList = document.getElementById("teamList");
+    const dbStatus = document.getElementById("dbStatus");
+
+    let latestTeams = [];
+
+    function syncMode() {
+      const h = location.hash.toLowerCase();
+      if (h.includes("/tv")) modeBadge.textContent = "Modus: TV";
+      else if (h.includes("/host")) modeBadge.textContent = "Modus: Host";
+      else modeBadge.textContent = "Modus: Lobby";
+    }
+    window.addEventListener("hashchange", syncMode);
+    syncMode();
+
+    document.getElementById("goTvBtn").onclick = () => { location.hash = "#backyardlivingquiz/tv"; };
+    document.getElementById("goHostBtn").onclick = () => { location.hash = "#backyardlivingquiz/host"; };
+
+    async function addTeam() {
+      const name = teamInput.value.trim();
+      if (!name) return;
+      const newRef = push(teamsRef);
+      await set(newRef, { name, score: 0, confirmed: false, createdAt: Date.now() });
+      teamInput.value = "";
+    }
+    addTeamBtn.onclick = addTeam;
+    teamInput.addEventListener("keydown", (e) => { if (e.key === "Enter") addTeam(); });
+
+    window.addEventListener("keydown", async (e) => {
+      if (document.activeElement === teamInput) return;
+      if (e.key.toLowerCase() === "v" && latestTeams.length > 0) {
+        const last = latestTeams[latestTeams.length - 1];
+        await update(ref(db, `quizzes/backyardlivingquiz/teams/${last.id}`), { confirmed: true });
+        dbStatus.innerHTML = `<span class="ok">Team "${last.name}" bevestigd (V).</span>`;
+      }
+    });
+
+    onValue(teamsRef, (snap) => {
+      const val = snap.val() || {};
+      latestTeams = Object.entries(val).map(([id, data]) => ({ id, ...data }));
+      teamList.innerHTML = "";
+      if (latestTeams.length === 0) {
+        teamList.innerHTML = "<li><span>Nog geen teams in Firebase</span></li>";
+      } else {
+        for (const t of latestTeams) {
+          const li = document.createElement("li");
+          li.innerHTML = `<span>${t.name} ${t.confirmed ? "✅" : ""}</span><strong>${t.score ?? 0} pt</strong>`;
+          teamList.appendChild(li);
+        }
+      }
+      dbStatus.innerHTML = '<span class="ok">Verbonden met Realtime Database.</span>';
+    }, (err) => {
+      dbStatus.textContent = "Firebase fout: " + err.message;
+    });
+  </script>
+</body>
+</html>

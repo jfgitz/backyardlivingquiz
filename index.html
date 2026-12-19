@@ -1,3 +1,383 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backyard Living Music Quiz</title>
+  <style>
+    :root {
+      --neon: #00f5d4;
+      --accent: #ff4fd8;
+      --bg: #141118;
+      --panel: rgba(12, 14, 24, 0.92);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 2rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: #fff;
+    }
+
+    .layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .active-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      padding: 2rem;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 2px solid rgba(0, 245, 212, 0.45);
+      box-shadow: 0 0 32px rgba(0, 245, 212, 0.12);
+    }
+
+    .active-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .tv-round {
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--neon);
+      font-weight: 700;
+    }
+
+    .tv-meta {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .badge-points,
+    .badge-timer {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .tv-question {
+      margin: 0;
+      font-size: clamp(1.8rem, 3.2vw, 3rem);
+      line-height: 1.2;
+    }
+
+    .tv-images {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tv-cover-img,
+    .tv-cover-fallback {
+      width: min(36vw, 340px);
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .tv-cover-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .tv-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .tv-option-card {
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      font-size: 1.35rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .tv-answer {
+      padding: 1.15rem 1.5rem;
+      border-radius: 12px;
+      font-size: 1.7rem;
+      font-weight: 700;
+      background: rgba(0, 245, 212, 0.16);
+      border: 2px solid var(--neon);
+    }
+
+    .host-panel {
+      display: none;
+      flex-direction: column;
+      gap: 0.9rem;
+      padding: 1.5rem;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 2px solid rgba(255, 79, 216, 0.45);
+    }
+
+    .host-panel.is-visible { display: flex; }
+
+    .host-controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 0.7rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { border-color: var(--neon); }
+
+    .host-preview {
+      padding: 0.9rem 1.1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 1rem; }
+      .tv-options { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <section class="active-banner" id="tvBanner">
+      <div class="active-header">
+        <div id="displayRound" class="tv-round">Wachten op quiz...</div>
+        <div id="displayMeta" class="tv-meta"></div>
+      </div>
+
+      <h1 id="displayQuestion" class="tv-question">Klaar voor Backyard Living Music Quiz</h1>
+
+      <div id="displayImages" class="tv-images" style="display:none;"></div>
+      <div id="displayOptions" class="tv-options" style="display:none;"></div>
+      <div id="displayAnswer" class="tv-answer" style="display:none;"></div>
+    </section>
+
+    <section class="host-panel" id="hostPanel">
+      <div class="host-controls">
+        <button id="btnPrev" type="button">Vorige</button>
+        <button id="btnShowQ" type="button">Toon vraag op TV</button>
+        <button id="btnShowA" type="button">Toon antwoord</button>
+        <button id="btnNext" type="button">Volgende</button>
+        <button id="btnReloadJson" type="button">Herlaad questions.json</button>
+      </div>
+      <div class="host-preview" id="hostPreview">Vragen laden...</div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      databaseURL: "https://backyardlivingquiz-default-rtdb.europe-west1.firebasedatabase.app"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const stateRef = ref(db, "quizzes/backyardlivingquiz/state");
+
+    const isHost = new URLSearchParams(window.location.search).get("mode") === "host";
+    const hostPanel = document.getElementById("hostPanel");
+    if (isHost) hostPanel.classList.add("is-visible");
+
+    let questionBank = [];
+    let currentQuestionIndex = 0;
+    let timerInterval = null;
+
+    function normalizeQuestion(raw, idx = 0) {
+      return {
+        id: raw?.id ?? idx + 1,
+        type: String(raw?.type ?? "luistervraag"),
+        round: String(raw?.round ?? "Fiske Sjakie 2026"),
+        question: String(raw?.question ?? ""),
+        answer: String(raw?.answer ?? ""),
+        points: Number.isFinite(Number(raw?.points)) ? Number(raw.points) : 1,
+        timerSec: Number.isFinite(Number(raw?.timerSec)) ? Number(raw.timerSec) : 30,
+        options: Array.isArray(raw?.options) ? raw.options.map(String) : [],
+        images: Array.isArray(raw?.images) ? raw.images.map(String).filter(Boolean) : [],
+        audioCue: String(raw?.audioCue ?? "")
+      };
+    }
+
+    function renderHostQuestionPreview() {
+      const preview = document.getElementById("hostPreview");
+      if (!questionBank.length) {
+        preview.textContent = "Geen vragen gevonden in questions.json.";
+        return;
+      }
+      const q = questionBank[currentQuestionIndex];
+      preview.innerHTML = `
+        <strong>Vraag ${currentQuestionIndex + 1} / ${questionBank.length}</strong> (${q.points} pt, ${q.timerSec}s)<br>
+        ${q.question}<br>
+        <em>Antwoord:</em> ${q.answer}<br>
+        <em>Audio:</em> ${q.audioCue || "-"}
+      `;
+    }
+
+    async function loadQuestionsFromRepo(url = "./questions.json") {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error(`Kon ${url} niet laden (${res.status})`);
+      const data = await res.json();
+      if (!Array.isArray(data)) throw new Error("questions.json moet een array zijn");
+      questionBank = data.map(normalizeQuestion);
+      currentQuestionIndex = 0;
+      renderHostQuestionPreview();
+    }
+
+    async function pushCurrentQuestionToTv(showAnswer = false) {
+      if (!questionBank.length) return;
+      const q = normalizeQuestion(questionBank[currentQuestionIndex], currentQuestionIndex);
+      await set(stateRef, {
+        id: q.id,
+        type: q.type,
+        round: q.round,
+        question: q.question,
+        answer: q.answer,
+        points: q.points,
+        timerSec: q.timerSec,
+        options: q.options,
+        images: q.images,
+        audioCue: q.audioCue,
+        showAnswer: Boolean(showAnswer),
+        timerStartedAt: Date.now(),
+        updatedAt: Date.now()
+      });
+    }
+
+    function startTvTimer(durationSec, startedAt) {
+      clearInterval(timerInterval);
+      const elapsed = startedAt ? Math.floor((Date.now() - Number(startedAt)) / 1000) : 0;
+      let remaining = Math.max(0, Number(durationSec || 0) - elapsed);
+
+      const timerEl = document.getElementById("displayTimer");
+      const paint = () => { if (timerEl) timerEl.textContent = `${remaining}s`; };
+      paint();
+
+      if (remaining <= 0) return;
+      timerInterval = setInterval(() => {
+        remaining -= 1;
+        paint();
+        if (remaining <= 0) clearInterval(timerInterval);
+      }, 1000);
+    }
+
+    function renderTvState(state) {
+      if (!state) return;
+
+      const points = Number.isFinite(Number(state.points)) ? Number(state.points) : 1;
+      const timerSec = Number.isFinite(Number(state.timerSec)) ? Number(state.timerSec) : 30;
+      const options = Array.isArray(state.options) ? state.options : [];
+      const images = Array.isArray(state.images) ? state.images : [];
+
+      document.getElementById("displayRound").textContent = state.round || "";
+      document.getElementById("displayQuestion").textContent = state.question || "";
+
+      document.getElementById("displayMeta").innerHTML = `
+        <span class="badge-points">${points === 1 ? "1 punt" : `${points} punten`}</span>
+        <span class="badge-timer" id="displayTimer">${timerSec}s</span>
+      `;
+
+      const imagesEl = document.getElementById("displayImages");
+      imagesEl.innerHTML = "";
+      images.forEach((src, i) => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `Album / illustratie ${i + 1}`;
+        img.loading = "lazy";
+        img.className = "tv-cover-img";
+        img.onerror = () => {
+          img.replaceWith(Object.assign(document.createElement("div"), {
+            className: "tv-cover-fallback",
+            textContent: `Cover ${i + 1} niet gevonden`
+          }));
+        };
+        imagesEl.appendChild(img);
+      });
+      imagesEl.style.display = images.length ? "flex" : "none";
+
+      const optionsEl = document.getElementById("displayOptions");
+      optionsEl.innerHTML = "";
+      options.forEach((opt) => {
+        const card = document.createElement("div");
+        card.className = "tv-option-card";
+        card.textContent = opt;
+        optionsEl.appendChild(card);
+      });
+      optionsEl.style.display = options.length ? "grid" : "none";
+
+      const answerEl = document.getElementById("displayAnswer");
+      answerEl.textContent = state.showAnswer ? (state.answer || "") : "";
+      answerEl.style.display = state.showAnswer && state.answer ? "block" : "none";
+
+      startTvTimer(timerSec, state.timerStartedAt);
+    }
+
+    onValue(stateRef, (snap) => renderTvState(snap.val()));
+
+    if (isHost) {
+      loadQuestionsFromRepo("./questions.json").catch((err) => {
+        document.getElementById("hostPreview").textContent = err.message;
+      });
+
+      document.getElementById("btnPrev").addEventListener("click", () => {
+        if (!questionBank.length) return;
+        currentQuestionIndex = (currentQuestionIndex - 1 + questionBank.length) % questionBank.length;
+        renderHostQuestionPreview();
+      });
+
+      document.getElementById("btnNext").addEventListener("click", () => {
+        if (!questionBank.length) return;
+        currentQuestionIndex = (currentQuestionIndex + 1) % questionBank.length;
+        renderHostQuestionPreview();
+      });
+
+      document.getElementById("btnShowQ").addEventListener("click", () => pushCurrentQuestionToTv(false));
+      document.getElementById("btnShowA").addEventListener("click", () => pushCurrentQuestionToTv(true));
+      document.getElementById("btnReloadJson").addEventListener("click", () => {
+        loadQuestionsFromRepo("./questions.json").catch((err) => {
+          document.getElementById("hostPreview").textContent = err.message;
+        });
+      });
+    }
+  </script>
+</body>
+</html>
+
+
 // --- Vragenbank laden (questions.json + JSON-import fallback) ---
 let questionBank = [];
 let currentQuestionIndex = 0;

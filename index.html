@@ -183,6 +183,12 @@
       gap: 0.6rem;
     }
 
+    .team-score-bar {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--neon);
+    }
+
     .team-status {
       min-height: 1.4rem;
       color: var(--neon);
@@ -221,12 +227,19 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      padding: 0.6rem 0;
+      padding: 0.65rem 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       flex-wrap: wrap;
     }
 
     .team-row:last-child { border-bottom: 0; }
+
+    .team-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
 
     @media (max-width: 720px) {
       body { padding: 1rem; }
@@ -258,6 +271,7 @@
 
     <section class="team-panel" id="teamPanel">
       <h2>Team-inschrijving &amp; antwoorden</h2>
+      <div class="team-score-bar" id="teamScoreDisplay">Score: 0 pt</div>
 
       <label for="teamNameInput">Teamnaam</label>
       <input id="teamNameInput" type="text" maxlength="40" placeholder="Bijv. Team Fiske Sjakie" />
@@ -284,8 +298,10 @@
         <button id="btnShowA" type="button">Toon antwoord</button>
         <button id="btnNext" type="button">Volgende</button>
         <button id="btnReloadJson" type="button">Herlaad questions.json</button>
+        <button id="btnResetTeams" type="button">Reset scores &amp; teams</button>
       </div>
       <div class="host-preview" id="hostPreview">Vragen laden...</div>
+      <div class="host-preview" id="hostSpotify">Spotify-link verschijnt bij een vraag.</div>
       <div class="host-teams" id="hostTeams">Nog geen teamantwoorden binnen.</div>
     </section>
   </main>
@@ -331,6 +347,73 @@
         .replaceAll('"', "&quot;");
     }
 
+    function normalizeText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function similarityRatio(a, b) {
+      const s1 = normalizeText(a);
+      const s2 = normalizeText(b);
+      if (!s1 || !s2) return 0;
+      if (s1 === s2) return 1;
+
+      const rows = s1.length + 1;
+      const cols = s2.length + 1;
+      const dp = Array.from({ length: rows }, () => new Array(cols).fill(0));
+
+      for (let i = 0; i < rows; i++) dp[i][0] = i;
+      for (let j = 0; j < cols; j++) dp[0][j] = j;
+
+      for (let i = 1; i < rows; i++) {
+        for (let j = 1; j < cols; j++) {
+          const cost = s1[i - 1] === s2[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
+          );
+        }
+      }
+
+      const maxLen = Math.max(s1.length, s2.length);
+      return (maxLen - dp[rows - 1][cols - 1]) / maxLen;
+    }
+
+    function isAnswerCorrect(submitted, expected, options = []) {
+      const sub = normalizeText(submitted);
+      const exp = normalizeText(expected);
+      if (!sub || !exp) return false;
+      if (sub === exp) return true;
+
+      const letterMatch = sub.match(/^[a-d]$/);
+      if (letterMatch && Array.isArray(options) && options.length) {
+        const idx = letterMatch[0].charCodeAt(0) - 97;
+        if (options[idx] && normalizeText(options[idx]) === exp) return true;
+      }
+
+      const parts = String(expected || "")
+        .split(" - ")
+        .map((p) => p.trim())
+        .filter(Boolean);
+      const bestPartRatio = parts.length
+        ? Math.max(...parts.map((p) => similarityRatio(submitted, p)))
+        : 0;
+
+      return similarityRatio(submitted, expected) >= 0.8 || bestPartRatio >= 0.85;
+    }
+
+    function getSpotifyLinkForQuestion(q) {
+      if (q?.spotifyUrl) return q.spotifyUrl;
+      const query = encodeURIComponent(q?.answer || q?.question || "Fiske Sjakie 2026");
+      return `https://open.spotify.com/search/${query}`;
+    }
+
     function normalizeQuestion(raw, idx = 0) {
       return {
         id: raw?.id ?? idx + 1,
@@ -342,7 +425,8 @@
         timerSec: Number.isFinite(Number(raw?.timerSec)) ? Number(raw.timerSec) : 30,
         options: Array.isArray(raw?.options) ? raw.options.map(String) : [],
         images: Array.isArray(raw?.images) ? raw.images.map(String).filter(Boolean) : [],
-        audioCue: String(raw?.audioCue ?? "")
+        audioCue: String(raw?.audioCue ?? ""),
+        spotifyUrl: String(raw?.spotifyUrl ?? "")
       };
     }
 
@@ -441,9 +525,11 @@
 
     function renderHostQuestionPreview() {
       const preview = document.getElementById("hostPreview");
+      const spotifyEl = document.getElementById("hostSpotify");
       if (!preview) return;
       if (!questionBank.length) {
         preview.textContent = "Geen vragen gevonden in questions.json.";
+        if (spotifyEl) spotifyEl.textContent = "Geen Spotify-link beschikbaar.";
         return;
       }
       const q = questionBank[currentQuestionIndex];
@@ -453,6 +539,10 @@
         <em>Antwoord:</em> ${escapeHtml(q.answer)}<br>
         <em>Audio:</em> ${escapeHtml(q.audioCue || "-")}
       `;
+      if (spotifyEl) {
+        const url = getSpotifyLinkForQuestion(q);
+        spotifyEl.innerHTML = `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--neon);font-weight:700;">Open nummer in Spotify</a>`;
+      }
     }
 
     function renderHostTeams() {
@@ -464,20 +554,48 @@
         return;
       }
       el.innerHTML = entries
-        .map(([key, t]) => `
-          <div class="team-row">
-            <div>
-              <strong>${escapeHtml(t.name || key)}</strong>
-              <div>Vraag ${escapeHtml(t.questionId ?? "-")}: ${escapeHtml(t.answer || "(nog geen antwoord)")}</div>
+        .sort(([, a], [, b]) => Number(b?.score || 0) - Number(a?.score || 0))
+        .map(([key, t]) => {
+          const score = Number(t?.score || 0);
+          const statusLabel = t?.confirmed
+            ? (t?.lastResult === "goed" ? "Goedgekeurd (80%+)" : "Bevestigd")
+            : (t?.lastResult === "fout" ? "Geen match" : "Binnen");
+          return `
+            <div class="team-row">
+              <div>
+                <strong>${escapeHtml(t.name || key)}</strong> — <span>${score} pt</span>
+                <div>Vraag ${escapeHtml(t.questionId ?? "-")}: ${escapeHtml(t.answer || "(nog geen antwoord)")}</div>
+              </div>
+              <div class="team-actions">
+                <span>${escapeHtml(statusLabel)}</span>
+                <button type="button" data-approve-team="${escapeHtml(key)}">+${escapeHtml(latestState?.points ?? 1)} pt</button>
+              </div>
             </div>
-            <div>${t.confirmed ? "Bevestigd" : "Binnen"}</div>
-          </div>
-        `)
+          `;
+        })
         .join("");
+
+      el.querySelectorAll("[data-approve-team]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const key = btn.getAttribute("data-approve-team");
+          const team = latestTeams[key] || {};
+          const qId = latestState?.id ?? team.questionId ?? null;
+          const pts = Number.isFinite(Number(latestState?.points)) ? Number(latestState.points) : 1;
+          const awarded = Array.isArray(team.awardedQuestionIds) ? team.awardedQuestionIds : [];
+          const nextAwarded = qId !== null && !awarded.includes(qId) ? [...awarded, qId] : awarded;
+
+          await update(ref(db, `quizzes/backyardlivingquiz/teams/${key}`), {
+            score: Number(team.score || 0) + pts,
+            awardedQuestionIds: nextAwarded,
+            confirmed: true,
+            lastResult: "handmatig-goed"
+          });
+        });
+      });
     }
 
     async function loadQuestionsFromRepo(url = "./questions.json") {
-      const res = await fetch(url, { cache: "no-store" });
+      const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error(`Kon ${url} niet laden (${res.status})`);
       const data = await res.json();
       if (!Array.isArray(data)) throw new Error("questions.json moet een array zijn");
@@ -500,6 +618,7 @@
         options: q.options,
         images: q.images,
         audioCue: q.audioCue,
+        spotifyUrl: q.spotifyUrl,
         showLobby: false,
         showAnswer: Boolean(showAnswer),
         timerStartedAt: Date.now(),
@@ -512,6 +631,15 @@
       teamKey = `team_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
       localStorage.setItem("blq_team_key", teamKey);
     }
+
+    onValue(teamsRef, (snap) => {
+      latestTeams = snap.val() || {};
+      if (isHost) renderHostTeams();
+      if (isTeam) {
+        const score = Number(latestTeams?.[teamKey]?.score || 0);
+        document.getElementById("teamScoreDisplay").textContent = `Score: ${score} pt`;
+      }
+    });
 
     if (isTeam) {
       teamPanel.classList.add("is-visible");
@@ -528,8 +656,11 @@
           return;
         }
         localStorage.setItem("blq_team_name", name);
+        const currentTeam = latestTeams?.[teamKey] || {};
         await update(ref(db, `quizzes/backyardlivingquiz/teams/${teamKey}`), {
           name,
+          score: Number(currentTeam.score || 0),
+          awardedQuestionIds: Array.isArray(currentTeam.awardedQuestionIds) ? currentTeam.awardedQuestionIds : [],
           updatedAt: Date.now()
         });
         statusEl.textContent = `Team "${name}" opgeslagen.`;
@@ -543,14 +674,39 @@
           return;
         }
         localStorage.setItem("blq_team_name", name);
+
+        const questionId = latestState?.id ?? null;
+        const points = Number.isFinite(Number(latestState?.points)) ? Number(latestState.points) : 1;
+        const options = Array.isArray(latestState?.options) ? latestState.options : [];
+        const isCorrect = isAnswerCorrect(answer, latestState?.answer || "", options);
+
+        const currentTeam = latestTeams?.[teamKey] || {};
+        const prevScore = Number(currentTeam.score || 0);
+        const awardedIds = Array.isArray(currentTeam.awardedQuestionIds) ? currentTeam.awardedQuestionIds : [];
+        const alreadyAwarded = questionId !== null && awardedIds.includes(questionId);
+
+        const earnedPoints = isCorrect && !alreadyAwarded ? points : 0;
+        const nextScore = prevScore + earnedPoints;
+        const nextAwardedIds = isCorrect && !alreadyAwarded && questionId !== null
+          ? [...awardedIds, questionId]
+          : awardedIds;
+
         await set(ref(db, `quizzes/backyardlivingquiz/teams/${teamKey}`), {
           name,
-          questionId: latestState?.id ?? null,
+          questionId,
           answer,
-          confirmed: false,
+          score: nextScore,
+          awardedQuestionIds: nextAwardedIds,
+          confirmed: isCorrect,
+          lastResult: isCorrect ? "goed" : "fout",
           submittedAt: Date.now()
         });
-        statusEl.textContent = `Antwoord verstuurd voor vraag ${latestState?.id ?? "-"}.`;
+
+        statusEl.textContent = isCorrect
+          ? (alreadyAwarded
+              ? `Goed! Punten voor deze vraag stonden al op je score (${nextScore} pt).`
+              : `Goed! +${earnedPoints} pt (totaal: ${nextScore} pt)`)
+          : `Geen match (onder 80%) — geen punten erbij (totaal: ${nextScore} pt).`;
       });
     }
 
@@ -588,10 +744,8 @@
           document.getElementById("hostPreview").textContent = err.message;
         });
       });
-
-      onValue(teamsRef, (snap) => {
-        latestTeams = snap.val() || {};
-        renderHostTeams();
+      document.getElementById("btnResetTeams").addEventListener("click", async () => {
+        await set(teamsRef, {});
       });
     }
 

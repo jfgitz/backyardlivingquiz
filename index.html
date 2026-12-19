@@ -566,6 +566,20 @@
       flex-wrap: wrap;
     }
 
+    .tv-debug {
+      position: fixed;
+      right: 12px;
+      bottom: 10px;
+      z-index: 50;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.78rem;
+      pointer-events: none;
+    }
+
     @media (max-width: 720px) {
       body { padding: 1rem; }
     }
@@ -593,7 +607,6 @@
       <div id="displayAnswer" class="tv-answer" style="display:none;"></div>
     </section>
 
-    <!-- TUSSENSTANDEN (20 & 40) + 4 PODIUM DIA'S (NA 60) -->
     <section class="tv-podium" id="tvPodium">
       <div id="podiumGarland" class="garland-row" style="display:none;"></div>
       <div id="podiumConfetti" class="confetti-layer" style="display:none;"></div>
@@ -657,6 +670,8 @@
     </section>
   </main>
 
+  <div class="tv-debug" id="tvDebug" style="display:none;"></div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
@@ -685,6 +700,7 @@
     const podiumContent = document.getElementById("podiumContent");
     const teamPanel = document.getElementById("teamPanel");
     const hostPanel = document.getElementById("hostPanel");
+    const tvDebug = document.getElementById("tvDebug");
 
     const joinUrl = `${window.location.origin}${window.location.pathname}?mode=team`;
 
@@ -843,6 +859,15 @@
       return typeof view === "string" && (view.startsWith("podium_") || view.startsWith("standings_"));
     }
 
+    function updateTvDebug() {
+      if (!isTv || !tvDebug) return;
+      tvDebug.style.display = "block";
+      const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
+      const teamCount = Object.keys(latestTeams || {}).length;
+      const ts = latestState?.updatedAt ? new Date(Number(latestState.updatedAt)).toLocaleTimeString("nl-NL") : "-";
+      tvDebug.textContent = `TV · view=${view} · teams=${teamCount} · sync=${ts}`;
+    }
+
     function renderStandingsView(afterQuestion) {
       const sorted = getSortedTeams();
       tvPodium.className = "tv-podium mode-standings is-visible";
@@ -851,7 +876,7 @@
 
       const leaderText = sorted.length
         ? `Aan kop: ${escapeHtml(sorted[0].name)} (${sorted[0].score} pt)`
-        : "Nog geen scores binnen";
+        : "Nog geen scores binnen (testmodus)";
 
       const rowsHtml = sorted.length
         ? sorted
@@ -905,7 +930,7 @@
                 `
               )
               .join("")
-          : `<div class="rest-row" style="justify-content:center;">Geen teams onder plek 3!</div>`;
+          : `<div class="rest-row" style="justify-content:center;">Geen teams onder plek 3 (nog geen teams).</div>`;
 
         podiumContent.innerHTML = `
           <div class="podium-badge" style="background:rgba(0,245,212,0.2);color:var(--neon);">Einduitslag</div>
@@ -919,7 +944,7 @@
           <div class="podium-icon">🥉</div>
           <div class="podium-badge">3e plaats — Brons</div>
           <h2 class="podium-name">${escapeHtml(t ? t.name : "Nog geen 3e plaats")}</h2>
-          <div class="podium-score">${t ? `${t.score} punten` : "-"}</div>
+          <div class="podium-score">${t ? `${t.score} punten` : "0 punten (test)"}</div>
         `;
       } else if (view === "podium_second") {
         tvPodium.classList.add("mode-second");
@@ -928,7 +953,7 @@
           <div class="podium-icon">🥈</div>
           <div class="podium-badge">✨ 2e plaats — ZILVER ✨</div>
           <h2 class="podium-name">${escapeHtml(t ? t.name : "Nog geen 2e plaats")}</h2>
-          <div class="podium-score">${t ? `${t.score} punten` : "-"}</div>
+          <div class="podium-score">${t ? `${t.score} punten` : "0 punten (test)"}</div>
         `;
       } else if (view === "podium_first") {
         tvPodium.classList.add("mode-first");
@@ -940,7 +965,7 @@
           <div class="podium-icon">👑🏆👑</div>
           <div class="podium-badge">🎉 1E PLAATS — GOUDEN WINNAAR 🎉</div>
           <h2 class="podium-name">${escapeHtml(t ? t.name : "Nog geen winnaar")}</h2>
-          <div class="podium-score">${t ? `${t.score} punten` : "-"}</div>
+          <div class="podium-score">${t ? `${t.score} punten` : "0 punten (test)"}</div>
         `;
       }
     }
@@ -968,15 +993,17 @@
       const showSpecial = isSpecialTvView(view);
 
       tvLobby.classList.toggle("is-visible", view === "lobby");
-      tvBanner.classList.toggle("is-visible", view === "question");
+      tvBanner.classList.toggle("is-visible", !showSpecial && view === "question");
       tvPodium.classList.toggle("is-visible", showSpecial);
 
       if (view === "lobby") {
+        clearInterval(timerInterval);
         renderTvQr();
       } else if (showSpecial) {
         clearInterval(timerInterval);
         renderPodiumView(view);
       }
+      updateTvDebug();
     }
 
     function startTvTimer(durationSec, startedAt) {
@@ -1192,6 +1219,7 @@
         const score = Number(latestTeams?.[teamKey]?.score || 0);
         document.getElementById("teamScoreDisplay").textContent = `Score: ${score} pt`;
       }
+      updateTvDebug();
     });
 
     if (isTeam) {

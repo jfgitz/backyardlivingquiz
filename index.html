@@ -213,6 +213,13 @@
 
     button:hover { border-color: var(--neon); }
 
+    .btn-danger {
+      border-color: rgba(255, 79, 216, 0.6);
+      background: rgba(255, 79, 216, 0.16);
+    }
+
+    .btn-danger:hover { border-color: var(--accent); }
+
     .host-preview,
     .host-teams {
       padding: 0.9rem 1.1rem;
@@ -298,7 +305,7 @@
         <button id="btnShowA" type="button">Toon antwoord</button>
         <button id="btnNext" type="button">Volgende</button>
         <button id="btnReloadJson" type="button">Herlaad questions.json</button>
-        <button id="btnResetTeams" type="button">Reset scores &amp; teams</button>
+        <button id="btnResetTeams" class="btn-danger" type="button">Reset scores &amp; teams</button>
       </div>
       <div class="host-preview" id="hostPreview">Vragen laden...</div>
       <div class="host-preview" id="hostSpotify">Spotify-link verschijnt bij een vraag.</div>
@@ -308,7 +315,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
       databaseURL: "https://backyardlivingquiz-default-rtdb.europe-west1.firebasedatabase.app"
@@ -569,6 +576,7 @@
               <div class="team-actions">
                 <span>${escapeHtml(statusLabel)}</span>
                 <button type="button" data-approve-team="${escapeHtml(key)}">+${escapeHtml(latestState?.points ?? 1)} pt</button>
+                <button type="button" class="btn-danger" data-delete-team="${escapeHtml(key)}">Verwijder</button>
               </div>
             </div>
           `;
@@ -590,6 +598,15 @@
             confirmed: true,
             lastResult: "handmatig-goed"
           });
+        });
+      });
+
+      el.querySelectorAll("[data-delete-team]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const key = btn.getAttribute("data-delete-team");
+          const name = latestTeams[key]?.name || key;
+          if (!window.confirm(`Team "${name}" verwijderen?`)) return;
+          await remove(ref(db, `quizzes/backyardlivingquiz/teams/${key}`));
         });
       });
     }
@@ -745,6 +762,7 @@
         });
       });
       document.getElementById("btnResetTeams").addEventListener("click", async () => {
+        if (!window.confirm("Alle teams en scores wissen?")) return;
         await set(teamsRef, {});
       });
     }

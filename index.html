@@ -108,31 +108,32 @@
     }
 
     .tv-options {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
     }
 
     .tv-option-card {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
-      padding: 1rem 1.25rem;
+      gap: 1rem;
+      padding: 1rem 1.35rem;
       border-radius: 12px;
-      font-size: 1.2rem;
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .opt-letter {
       flex: 0 0 auto;
-      width: 2.1rem;
-      height: 2.1rem;
+      width: 2.35rem;
+      height: 2.35rem;
       border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
+      font-weight: 900;
+      font-size: 1.25rem;
       color: #141118;
       background: var(--neon);
     }
@@ -150,15 +151,15 @@
     }
 
     .tv-answer {
-      padding: 1.15rem 1.5rem;
+      padding: 1.2rem 1.5rem;
       border-radius: 12px;
-      font-size: 1.7rem;
-      font-weight: 700;
+      font-size: clamp(1.4rem, 2.6vw, 2rem);
+      font-weight: 800;
       background: rgba(0, 245, 212, 0.16);
       border: 2px solid var(--neon);
     }
 
-    /* ================= PRIJSLIJST / PODIUM DIA'S ================= */
+    /* ================= TUSSENSTAND & PODIUM DIA'S ================= */
     .tv-podium {
       display: none;
       position: relative;
@@ -177,7 +178,55 @@
 
     .tv-podium.is-visible { display: flex; }
 
-    /* Plek 4+ */
+    .tv-podium.mode-standings {
+      background: radial-gradient(circle at 50% 10%, rgba(0, 245, 212, 0.22) 0%, rgba(255, 79, 216, 0.12) 45%, #111422 100%);
+      border-color: var(--neon);
+      box-shadow: 0 0 64px rgba(0, 245, 212, 0.22);
+    }
+
+    .standings-list {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .standings-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: clamp(1.2rem, 2.3vw, 1.85rem);
+      font-weight: 800;
+    }
+
+    .standings-row.is-rank-1 {
+      background: linear-gradient(90deg, rgba(255, 215, 0, 0.3), rgba(255, 215, 0, 0.12));
+      border-color: #ffd700;
+      color: #fff3a1;
+      transform: scale(1.02);
+    }
+
+    .standings-row.is-rank-2 {
+      background: linear-gradient(90deg, rgba(229, 233, 240, 0.24), rgba(229, 233, 240, 0.08));
+      border-color: #dce2ec;
+    }
+
+    .standings-row.is-rank-3 {
+      background: linear-gradient(90deg, rgba(205, 127, 50, 0.26), rgba(205, 127, 50, 0.08));
+      border-color: #cd7f32;
+    }
+
+    .standings-pos {
+      color: var(--neon);
+      margin-right: 0.9rem;
+    }
+
     .tv-podium.mode-rest {
       background: linear-gradient(160deg, #1b1824 0%, #10131e 100%);
       border-color: rgba(0, 245, 212, 0.45);
@@ -208,7 +257,6 @@
       margin-right: 1rem;
     }
 
-    /* 3e plek - BRONS */
     .tv-podium.mode-third {
       background: radial-gradient(circle at top, #5e3819 0%, #2a180a 60%, #140b04 100%);
       border-color: #cd7f32;
@@ -226,7 +274,6 @@
       text-shadow: 0 0 28px rgba(205, 127, 50, 0.55);
     }
 
-    /* 2e plek - ZILVER (extra overdreven) */
     .tv-podium.mode-second {
       background: radial-gradient(circle at 50% 20%, #8f98a6 0%, #3d4450 45%, #161920 100%);
       border-color: #e5e9f0;
@@ -252,7 +299,6 @@
       50% { transform: scale(1.04); }
     }
 
-    /* 1e plek - GOUD (HELEMAAL OVER THE TOP!) */
     .tv-podium.mode-first {
       background: radial-gradient(circle at 50% 25%, #fff29a 0%, #f5c518 32%, #b8860b 68%, #4d3500 100%);
       border: 6px solid #fff3a1;
@@ -341,7 +387,6 @@
       z-index: 2;
     }
 
-    /* Confetti & Slingers overlay (alleen op 1e plek goud) */
     .garland-row {
       position: absolute;
       top: 0;
@@ -351,7 +396,6 @@
       justify-content: space-around;
       pointer-events: none;
       z-index: 3;
-      padding-top: 0;
     }
 
     .garland-flag {
@@ -482,6 +526,7 @@
 
     button:hover { border-color: var(--neon); }
 
+    .btn-standings { border-color: var(--neon); background: rgba(0, 245, 212, 0.18); color: #b8fff4; }
     .btn-bronze { border-color: #cd7f32; background: rgba(205, 127, 50, 0.25); }
     .btn-silver { border-color: #dce2ec; background: rgba(220, 226, 236, 0.22); }
     .btn-gold { border-color: #ffd700; background: rgba(255, 215, 0, 0.28); color: #fff5a8; }
@@ -523,7 +568,6 @@
 
     @media (max-width: 720px) {
       body { padding: 1rem; }
-      .tv-options { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -549,7 +593,7 @@
       <div id="displayAnswer" class="tv-answer" style="display:none;"></div>
     </section>
 
-    <!-- 4 EXTRA FINALE / UITSLAG-DIA'S -->
+    <!-- TUSSENSTANDEN (20 & 40) + 4 PODIUM DIA'S (NA 60) -->
     <section class="tv-podium" id="tvPodium">
       <div id="podiumGarland" class="garland-row" style="display:none;"></div>
       <div id="podiumConfetti" class="confetti-layer" style="display:none;"></div>
@@ -593,6 +637,11 @@
         <button id="btnNext" type="button">Volgende</button>
         <button id="btnReloadJson" type="button">Herlaad questions.json</button>
         <button id="btnResetTeams" class="btn-danger" type="button">Reset scores &amp; teams</button>
+      </div>
+
+      <div class="host-controls">
+        <button id="btnStandings20" class="btn-standings" type="button">Tussenstand na vraag 20</button>
+        <button id="btnStandings40" class="btn-standings" type="button">Tussenstand na vraag 40</button>
       </div>
 
       <div class="host-controls">
@@ -751,7 +800,7 @@
       };
     }
 
-    function renderOptionCards(container, options, displayMode = "grid") {
+    function renderOptionCards(container, options, displayMode = "flex") {
       container.innerHTML = "";
       options.forEach((opt, i) => {
         const letter = LETTERS[i] || String(i + 1);
@@ -790,7 +839,53 @@
         .join("");
     }
 
+    function isSpecialTvView(view) {
+      return typeof view === "string" && (view.startsWith("podium_") || view.startsWith("standings_"));
+    }
+
+    function renderStandingsView(afterQuestion) {
+      const sorted = getSortedTeams();
+      tvPodium.className = "tv-podium mode-standings is-visible";
+      podiumGarland.style.display = "none";
+      podiumConfetti.style.display = "none";
+
+      const leaderText = sorted.length
+        ? `Aan kop: ${escapeHtml(sorted[0].name)} (${sorted[0].score} pt)`
+        : "Nog geen scores binnen";
+
+      const rowsHtml = sorted.length
+        ? sorted
+            .map((t, i) => {
+              const rank = i + 1;
+              const medal = rank === 1 ? "👑 " : rank === 2 ? "🥈 " : rank === 3 ? "🥉 " : "";
+              const cls = rank === 1 ? "is-rank-1" : rank === 2 ? "is-rank-2" : rank === 3 ? "is-rank-3" : "";
+              return `
+                <div class="standings-row ${cls}">
+                  <div><span class="standings-pos">#${rank}</span>${medal}${escapeHtml(t.name)}</div>
+                  <div>${t.score} pt</div>
+                </div>
+              `;
+            })
+            .join("")
+        : `<div class="standings-row" style="justify-content:center;">Nog geen teams geregistreerd.</div>`;
+
+      podiumContent.innerHTML = `
+        <div class="podium-badge" style="background:rgba(0,245,212,0.2);color:var(--neon);">Tussenstand na vraag ${afterQuestion}</div>
+        <h2 class="podium-title">${leaderText}</h2>
+        <div class="standings-list">${rowsHtml}</div>
+      `;
+    }
+
     function renderPodiumView(view) {
+      if (view === "standings_20") {
+        renderStandingsView(20);
+        return;
+      }
+      if (view === "standings_40") {
+        renderStandingsView(40);
+        return;
+      }
+
       const sorted = getSortedTeams();
       tvPodium.className = "tv-podium is-visible";
       podiumGarland.style.display = "none";
@@ -870,15 +965,15 @@
     function syncTvVisibility(state) {
       if (!isTv) return;
       const view = state?.view || (state?.question && state?.showLobby !== true ? "question" : "lobby");
-      const isPodium = view.startsWith("podium_");
+      const showSpecial = isSpecialTvView(view);
 
       tvLobby.classList.toggle("is-visible", view === "lobby");
       tvBanner.classList.toggle("is-visible", view === "question");
-      tvPodium.classList.toggle("is-visible", isPodium);
+      tvPodium.classList.toggle("is-visible", showSpecial);
 
       if (view === "lobby") {
         renderTvQr();
-      } else if (isPodium) {
+      } else if (showSpecial) {
         clearInterval(timerInterval);
         renderPodiumView(view);
       }
@@ -935,7 +1030,7 @@
       });
       imagesEl.style.display = images.length ? "flex" : "none";
 
-      renderOptionCards(document.getElementById("displayOptions"), options, "grid");
+      renderOptionCards(document.getElementById("displayOptions"), options, "flex");
 
       const answerEl = document.getElementById("displayAnswer");
       const correctLetter = getCorrectLetter(state.answer, options);
@@ -957,13 +1052,21 @@
         return;
       }
       const q = questionBank[currentQuestionIndex];
+      const qNumber = currentQuestionIndex + 1;
       const correctLetter = getCorrectLetter(q.answer, q.options);
       const letterText = correctLetter ? ` (Letter: <strong>${correctLetter}</strong>)` : "";
+      const optsHtml = q.options.length
+        ? q.options.map((o, i) => `${LETTERS[i]}: ${escapeHtml(o)}`).join(" | ")
+        : "-";
+      const milestoneTip = qNumber === 20 || qNumber === 40
+        ? `<br><span style="color:var(--neon);font-weight:700;">Tip: na deze vraag staat de tussenstand na vraag ${qNumber} klaar!</span>`
+        : "";
       preview.innerHTML = `
-        <strong>Vraag ${currentQuestionIndex + 1} / ${questionBank.length}</strong> (${q.points} pt, ${q.timerSec}s)<br>
+        <strong>Vraag ${qNumber} / ${questionBank.length}</strong> (${q.points} pt, ${q.timerSec}s)<br>
         ${escapeHtml(q.question)}<br>
+        <em>Opties:</em> ${optsHtml}<br>
         <em>Antwoord:</em> ${escapeHtml(q.answer)}${letterText}<br>
-        <em>Audio:</em> ${escapeHtml(q.audioCue || "-")}
+        <em>Audio:</em> ${escapeHtml(q.audioCue || "-")}${milestoneTip}
       `;
       if (spotifyEl) {
         const url = getSpotifyLinkForQuestion(q);
@@ -1063,7 +1166,7 @@
       });
     }
 
-    async function pushPodiumToTv(view) {
+    async function pushSpecialViewToTv(view) {
       await set(stateRef, {
         ...(latestState || {}),
         view,
@@ -1082,7 +1185,7 @@
     onValue(teamsRef, (snap) => {
       latestTeams = snap.val() || {};
       if (isHost) renderHostTeams();
-      if (isTv && latestState?.view?.startsWith("podium_")) {
+      if (isTv && isSpecialTvView(latestState?.view)) {
         renderPodiumView(latestState.view);
       }
       if (isTeam) {
@@ -1215,10 +1318,13 @@
         await set(teamsRef, {});
       });
 
-      document.getElementById("btnPodiumRest").addEventListener("click", () => pushPodiumToTv("podium_rest"));
-      document.getElementById("btnPodiumThird").addEventListener("click", () => pushPodiumToTv("podium_third"));
-      document.getElementById("btnPodiumSecond").addEventListener("click", () => pushPodiumToTv("podium_second"));
-      document.getElementById("btnPodiumFirst").addEventListener("click", () => pushPodiumToTv("podium_first"));
+      document.getElementById("btnStandings20").addEventListener("click", () => pushSpecialViewToTv("standings_20"));
+      document.getElementById("btnStandings40").addEventListener("click", () => pushSpecialViewToTv("standings_40"));
+
+      document.getElementById("btnPodiumRest").addEventListener("click", () => pushSpecialViewToTv("podium_rest"));
+      document.getElementById("btnPodiumThird").addEventListener("click", () => pushSpecialViewToTv("podium_third"));
+      document.getElementById("btnPodiumSecond").addEventListener("click", () => pushSpecialViewToTv("podium_second"));
+      document.getElementById("btnPodiumFirst").addEventListener("click", () => pushSpecialViewToTv("podium_first"));
     }
 
     onValue(stateRef, (snap) => {
@@ -1232,11 +1338,12 @@
       if (isTeam) {
         const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
         const isLobby = !latestState || view === "lobby";
-        const isPodium = view.startsWith("podium_");
 
-        if (isPodium) {
-          document.getElementById("teamRoundLabel").textContent = "Prijsuitreiking";
-          document.getElementById("teamQuestionLabel").textContent = "Kijk op het grote scherm voor de einduitslag!";
+        if (isSpecialTvView(view)) {
+          document.getElementById("teamRoundLabel").textContent = view.startsWith("standings_")
+            ? "Tussenstand"
+            : "Prijsuitreiking";
+          document.getElementById("teamQuestionLabel").textContent = "Kijk op het grote scherm voor de stand!";
           document.getElementById("teamOptionsBox").style.display = "none";
           return;
         }
@@ -1247,7 +1354,7 @@
           : (latestState.question || "");
 
         const opts = isLobby || !Array.isArray(latestState.options) ? [] : latestState.options;
-        renderOptionCards(document.getElementById("teamOptionsBox"), opts, "grid");
+        renderOptionCards(document.getElementById("teamOptionsBox"), opts, "flex");
 
         const nextQuestionId = isLobby ? null : (latestState.id ?? null);
         if (nextQuestionId !== lastRenderedQuestionId) {

@@ -1,390 +1,150 @@
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Backyard Living Music Quiz</title>
-  <style>
-    :root {
-      --bg: #0b0d14;
-      --panel: #151926;
-      --text: #f5f7ff;
-      --muted: #9aa4c7;
-      --neon: #38f2ff;
-      --pink: #ff4fd8;
-      --ok: #38e58d;
-      --danger: #ff5c77;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1b2238, var(--bg) 65%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 24px;
-    }
-    .wrap { max-width: 1040px; margin: 0 auto; }
-    .neon-sign {
-      text-align: center;
-      padding: 28px 20px;
-      border: 2px solid var(--neon);
-      border-radius: 16px;
-      box-shadow: 0 0 24px rgba(56, 242, 255, 0.35), inset 0 0 18px rgba(255, 79, 216, 0.2);
-      margin-bottom: 24px;
-    }
-    .neon-sign h1 {
-      margin: 0;
-      font-size: clamp(1.8rem, 4vw, 3.2rem);
-      letter-spacing: 0.06em;
-      text-shadow: 0 0 14px var(--neon), 0 0 28px var(--pink);
-    }
-    .badge {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(56, 242, 255, 0.14);
-      color: var(--neon);
-      font-size: 0.85rem;
-    }
-    .active-banner {
-      background: linear-gradient(135deg, rgba(56, 242, 255, 0.12), rgba(255, 79, 216, 0.12));
-      border: 1px solid rgba(56, 242, 255, 0.35);
-      border-radius: 14px;
-      padding: 18px 22px;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-    .active-round {
-      color: var(--neon);
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 6px;
-    }
-    .active-question {
-      font-size: clamp(1.2rem, 2.6vw, 1.9rem);
-      font-weight: 700;
-      margin: 0;
-    }
-    .active-answer {
-      margin-top: 10px;
-      font-size: 1.1rem;
-      color: var(--ok);
-      font-weight: 600;
-      min-height: 1.3em;
-    }
-    .grid {
-      display: grid;
-      gap: 16px;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    }
-    body.tv-mode .grid {
-      grid-template-columns: 1fr;
-    }
-    body.tv-mode .host-only {
-      display: none !important;
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 14px;
-      padding: 20px;
-    }
-    .card h2 { margin-top: 0; font-size: 1.15rem; }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
-    input, button {
-      font: inherit;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.16);
-      padding: 10px 14px;
-    }
-    input { background: #0d1019; color: var(--text); width: 100%; }
-    button {
-      background: var(--neon);
-      color: #071018;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      white-space: nowrap;
-    }
-    button.secondary { background: #262e46; color: var(--text); }
-    button.danger { background: rgba(255, 92, 119, 0.18); color: var(--danger); border: 1px solid rgba(255, 92, 119, 0.35); }
-    button.small { padding: 6px 10px; font-size: 0.9rem; border-radius: 8px; }
-    .row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-    .row > input { flex: 1; min-width: 140px; }
-    ul { list-style: none; padding: 0; margin: 12px 0 0; }
-    li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: rgba(255,255,255,0.04);
-      margin-bottom: 8px;
-    }
-    body.tv-mode li {
-      font-size: 1.35rem;
-      padding: 16px 20px;
-    }
-    .team-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .score {
-      min-width: 68px;
-      text-align: right;
-      font-weight: 800;
-      color: var(--neon);
-    }
-    .status { font-size: 0.88rem; color: var(--muted); margin-top: 12px; }
-    .ok { color: var(--ok); }
-    .divider { border: 0; border-top: 1px solid rgba(255,255,255,0.08); margin: 18px 0; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="neon-sign">
-      <h1>BACKYARD LIVING MUSIC QUIZ</h1>
-      <div class="badge" id="modeBadge">Modus: Lobby</div>
-    </div>
+// --- Vragenbank laden (questions.json + JSON-import fallback) ---
+let questionBank = [];
+let currentQuestionIndex = 0;
+let timerInterval = null;
+let remainingSeconds = 0;
 
-    <div class="active-banner" id="activeBanner">
-      <div class="active-round" id="displayRound">Ronde 1</div>
-      <p class="active-question" id="displayQuestion">Wachten op de eerste vraag...</p>
-      <div class="active-answer" id="displayAnswer"></div>
-    </div>
+function normalizeQuestion(raw, idx = 0) {
+  return {
+    id: raw?.id ?? idx + 1,
+    type: String(raw?.type ?? "luistervraag"),
+    round: String(raw?.round ?? "Fiske Sjakie 2026"),
+    question: String(raw?.question ?? ""),
+    answer: String(raw?.answer ?? ""),
+    points: Number.isFinite(Number(raw?.points)) ? Number(raw.points) : 1,
+    timerSec: Number.isFinite(Number(raw?.timerSec)) ? Number(raw.timerSec) : 30,
+    options: Array.isArray(raw?.options) ? raw.options.map(String) : [],
+    images: Array.isArray(raw?.images) ? raw.images.map(String).filter(Boolean) : [],
+    audioCue: String(raw?.audioCue ?? "")
+  };
+}
 
-    <div class="grid">
-      <div class="card host-only" id="hostCard">
-        <h2>Team toevoegen</h2>
-        <div class="row">
-          <input id="teamInput" type="text" placeholder="Teamnaam (bijv. da's Sjaak)" />
-          <button id="addTeamBtn" type="button">Toevoegen</button>
-        </div>
-        <p class="status">Tip: druk buiten het tekstveld op <strong>V</strong> om het laatste team te bevestigen.</p>
+async function loadQuestionsFromRepo(url = "./questions.json") {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(`Kon ${url} niet laden (${res.status})`);
+  const data = await res.json();
+  if (!Array.isArray(data)) throw new Error("questions.json moet een array zijn");
+  questionBank = data.map(normalizeQuestion);
+  currentQuestionIndex = 0;
+  renderHostQuestionPreview();
+  return questionBank;
+}
 
-        <hr class="divider" />
+function importQuestionsFromJsonText(jsonText) {
+  const parsed = JSON.parse(jsonText);
+  if (!Array.isArray(parsed)) throw new Error("JSON moet een array van vragen zijn");
+  questionBank = parsed.map(normalizeQuestion);
+  currentQuestionIndex = 0;
+  renderHostQuestionPreview();
+}
 
-        <h2>Actieve ronde &amp; vraag</h2>
-        <label for="roundInput">Ronde</label>
-        <input id="roundInput" type="text" placeholder="bijv. Ronde 1: 80s & 90s Meezingers" />
-        <label for="questionInput">Vraag / Hint</label>
-        <input id="questionInput" type="text" placeholder="bijv. Wie zingt dit nummer en uit welk jaar?" />
-        <label for="answerInput">Antwoord (optioneel)</label>
-        <input id="answerInput" type="text" placeholder="bijv. Guus Meeuwis - Brabant (2003)" />
-        <div class="row">
-          <button id="saveStateBtn" type="button">Toon vraag op TV</button>
-          <button class="secondary" id="toggleAnswerBtn" type="button">Antwoord tonen</button>
-        </div>
+// --- Host -> Firebase Realtime Database (stateRef) ---
+async function pushCurrentQuestionToTv(showAnswer = false) {
+  const q = normalizeQuestion(questionBank[currentQuestionIndex], currentQuestionIndex);
+  const payload = {
+    id: q.id,
+    type: q.type,
+    round: q.round,
+    question: q.question,
+    answer: q.answer,
+    points: q.points,
+    timerSec: q.timerSec,
+    options: q.options,
+    images: q.images,
+    audioCue: q.audioCue,
+    showAnswer: Boolean(showAnswer),
+    timerStartedAt: Date.now(),
+    updatedAt: Date.now()
+  };
 
-        <hr class="divider" />
+  await set(stateRef, payload);
+}
 
-        <h2>Beheer</h2>
-        <div class="row">
-          <button class="danger" id="resetScoresBtn" type="button">Reset alle scores</button>
-          <button class="danger" id="clearAllBtn" type="button">Wis alle teams</button>
-        </div>
-        <div class="row">
-          <button class="secondary" id="goTvBtn" type="button">Open TV-weergave</button>
-          <button class="secondary" id="goHostBtn" type="button">Open Host</button>
-        </div>
+// --- TV-weergave (onValue op stateRef) ---
+function startTvTimer(durationSec, startedAt) {
+  clearInterval(timerInterval);
+  const elapsed = startedAt ? Math.floor((Date.now() - Number(startedAt)) / 1000) : 0;
+  remainingSeconds = Math.max(0, Number(durationSec || 0) - elapsed);
 
-        <div class="status" id="dbStatus">Verbinden met Firebase...</div>
-      </div>
+  const timerEl = document.getElementById("displayTimer");
+  const updateLabel = () => {
+    if (timerEl) timerEl.textContent = `${remainingSeconds}s`;
+  };
+  updateLabel();
 
-      <div class="card">
-        <h2>Scorebord</h2>
-        <ul id="teamList"></ul>
-      </div>
-    </div>
-  </div>
+  if (remainingSeconds <= 0) return;
+  timerInterval = setInterval(() => {
+    remainingSeconds -= 1;
+    updateLabel();
+    if (remainingSeconds <= 0) clearInterval(timerInterval);
+  }, 1000);
+}
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, push, set, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+function renderTvState(state) {
+  if (!state) return;
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyAY3h71gaZzD_geU62u4xiNnkat-9uvSho",
-      authDomain: "backyardlivingquiz.firebaseapp.com",
-      databaseURL: "https://backyardlivingquiz-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "backyardlivingquiz",
-      storageBucket: "backyardlivingquiz.firebasestorage.app",
-      messagingSenderId: "338137178799",
-      appId: "1:338137178799:web:d0777b695f266a52a86a5a",
-      measurementId: "G-2ERCW3JM6Y"
-    };
+  const roundEl = document.getElementById("displayRound");
+  const questionEl = document.getElementById("displayQuestion");
+  const metaEl = document.getElementById("displayMeta");
+  const imagesEl = document.getElementById("displayImages");
+  const optionsEl = document.getElementById("displayOptions");
+  const answerEl = document.getElementById("displayAnswer");
 
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-    const teamsRef = ref(db, "quizzes/backyardlivingquiz/teams");
-    const stateRef = ref(db, "quizzes/backyardlivingquiz/state");
+  const points = Number.isFinite(Number(state.points)) ? Number(state.points) : 1;
+  const timerSec = Number.isFinite(Number(state.timerSec)) ? Number(state.timerSec) : 30;
+  const options = Array.isArray(state.options) ? state.options : [];
+  const images = Array.isArray(state.images) ? state.images : [];
 
-    const modeBadge = document.getElementById("modeBadge");
-    const teamInput = document.getElementById("teamInput");
-    const addTeamBtn = document.getElementById("addTeamBtn");
-    const teamList = document.getElementById("teamList");
-    const dbStatus = document.getElementById("dbStatus");
+  if (roundEl) roundEl.textContent = state.round || "";
+  if (questionEl) questionEl.textContent = state.question || "";
 
-    const displayRound = document.getElementById("displayRound");
-    const displayQuestion = document.getElementById("displayQuestion");
-    const displayAnswer = document.getElementById("displayAnswer");
+  if (metaEl) {
+    const puntLabel = points === 1 ? "1 punt" : `${points} punten`;
+    metaEl.innerHTML = `
+      <span class="badge-points">${puntLabel}</span>
+      <span class="badge-timer" id="displayTimer">${timerSec}s</span>
+    `;
+  }
 
-    const roundInput = document.getElementById("roundInput");
-    const questionInput = document.getElementById("questionInput");
-    const answerInput = document.getElementById("answerInput");
-    const saveStateBtn = document.getElementById("saveStateBtn");
-    const toggleAnswerBtn = document.getElementById("toggleAnswerBtn");
-    const resetScoresBtn = document.getElementById("resetScoresBtn");
-    const clearAllBtn = document.getElementById("clearAllBtn");
-
-    let latestTeams = [];
-    let currentState = { round: "Ronde 1", question: "Wachten op de eerste vraag...", answer: "", showAnswer: false };
-
-    function isTvMode() {
-      return location.hash.toLowerCase().includes("/tv");
-    }
-
-    function syncMode() {
-      const h = location.hash.toLowerCase();
-      document.body.classList.toggle("tv-mode", isTvMode());
-      if (h.includes("/tv")) modeBadge.textContent = "Modus: TV";
-      else if (h.includes("/host")) modeBadge.textContent = "Modus: Host";
-      else modeBadge.textContent = "Modus: Lobby";
-      renderTeams();
-    }
-    window.addEventListener("hashchange", syncMode);
-    syncMode();
-
-    document.getElementById("goTvBtn").onclick = () => { location.hash = "#backyardlivingquiz/tv"; };
-    document.getElementById("goHostBtn").onclick = () => { location.hash = "#backyardlivingquiz/host"; };
-
-    async function addTeam() {
-      const name = teamInput.value.trim();
-      if (!name) return;
-      const newRef = push(teamsRef);
-      await set(newRef, { name, score: 0, confirmed: false, createdAt: Date.now() });
-      teamInput.value = "";
-    }
-    addTeamBtn.onclick = addTeam;
-    teamInput.addEventListener("keydown", (e) => { if (e.key === "Enter") addTeam(); });
-
-    saveStateBtn.onclick = async () => {
-      await set(stateRef, {
-        round: roundInput.value.trim() || "Ronde 1",
-        question: questionInput.value.trim() || "Wachten op de volgende vraag...",
-        answer: answerInput.value.trim(),
-        showAnswer: false
-      });
-      dbStatus.innerHTML = '<span class="ok">Actieve vraag bijgewerkt op TV.</span>';
-    };
-
-    toggleAnswerBtn.onclick = async () => {
-      const next = !currentState.showAnswer;
-      await update(stateRef, { showAnswer: next });
-    };
-
-    resetScoresBtn.onclick = async () => {
-      if (!confirm("Alle scores terugzetten naar 0?")) return;
-      const updates = {};
-      for (const t of latestTeams) {
-        updates[`quizzes/backyardlivingquiz/teams/${t.id}/score`] = 0;
-      }
-      if (Object.keys(updates).length) await update(ref(db), updates);
-      dbStatus.innerHTML = '<span class="ok">Alle scores gereset naar 0.</span>';
-    };
-
-    clearAllBtn.onclick = async () => {
-      if (!confirm("Alle teams verwijderen voor een nieuwe quiz?")) return;
-      await remove(teamsRef);
-      dbStatus.innerHTML = '<span class="ok">Alle teams gewist.</span>';
-    };
-
-    window.addEventListener("keydown", async (e) => {
-      if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
-      if (e.key.toLowerCase() === "v" && latestTeams.length > 0) {
-        const last = latestTeams[latestTeams.length - 1];
-        await update(ref(db, `quizzes/backyardlivingquiz/teams/${last.id}`), { confirmed: true });
-        dbStatus.innerHTML = `<span class="ok">Team "${last.name}" bevestigd (V).</span>`;
-      }
+  if (imagesEl) {
+    imagesEl.innerHTML = "";
+    images.forEach((src, i) => {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `Album / illustratie ${i + 1}`;
+      img.loading = "lazy";
+      img.className = "tv-cover-img";
+      img.onerror = () => {
+        img.replaceWith(Object.assign(document.createElement("div"), {
+          className: "tv-cover-fallback",
+          textContent: `Cover ${i + 1} niet gevonden`
+        }));
+      };
+      imagesEl.appendChild(img);
     });
+    imagesEl.style.display = images.length ? "flex" : "none";
+  }
 
-    function renderTeams() {
-      const tv = isTvMode();
-      const sorted = [...latestTeams].sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
-      teamList.innerHTML = "";
-
-      if (sorted.length === 0) {
-        teamList.innerHTML = "<li><span>Nog geen teams in Firebase</span></li>";
-        return;
-      }
-
-      for (const t of sorted) {
-        const li = document.createElement("li");
-
-        const left = document.createElement("span");
-        left.textContent = `${t.name} ${t.confirmed ? "✅" : ""}`;
-        li.appendChild(left);
-
-        const right = document.createElement("div");
-        right.className = "team-right";
-
-        if (!tv) {
-          const minusBtn = document.createElement("button");
-          minusBtn.className = "secondary small";
-          minusBtn.textContent = "-1";
-          minusBtn.onclick = () => update(ref(db, `quizzes/backyardlivingquiz/teams/${t.id}`), { score: (t.score ?? 0) - 1 });
-
-          const plusBtn = document.createElement("button");
-          plusBtn.className = "small";
-          plusBtn.textContent = "+1";
-          plusBtn.onclick = () => update(ref(db, `quizzes/backyardlivingquiz/teams/${t.id}`), { score: (t.score ?? 0) + 1 });
-
-          const delBtn = document.createElement("button");
-          delBtn.className = "danger small";
-          delBtn.textContent = "×";
-          delBtn.title = "Team verwijderen";
-          delBtn.onclick = () => remove(ref(db, `quizzes/backyardlivingquiz/teams/${t.id}`));
-
-          right.appendChild(minusBtn);
-          right.appendChild(plusBtn);
-          right.appendChild(delBtn);
-        }
-
-        const scoreEl = document.createElement("span");
-        scoreEl.className = "score";
-        scoreEl.textContent = `${t.score ?? 0} pt`;
-        right.appendChild(scoreEl);
-
-        li.appendChild(right);
-        teamList.appendChild(li);
-      }
-    }
-
-    onValue(stateRef, (snap) => {
-      const val = snap.val();
-      if (val) currentState = { ...currentState, ...val };
-      displayRound.textContent = currentState.round || "Ronde 1";
-      displayQuestion.textContent = currentState.question || "Wachten op de eerste vraag...";
-      displayAnswer.textContent = currentState.showAnswer && currentState.answer ? `Antwoord: ${currentState.answer}` : "";
-      toggleAnswerBtn.textContent = currentState.showAnswer ? "Antwoord verbergen" : "Antwoord tonen";
-
-      if (document.activeElement !== roundInput) roundInput.value = currentState.round || "";
-      if (document.activeElement !== questionInput) questionInput.value = currentState.question || "";
-      if (document.activeElement !== answerInput) answerInput.value = currentState.answer || "";
+  if (optionsEl) {
+    optionsEl.innerHTML = "";
+    options.forEach((opt) => {
+      const card = document.createElement("div");
+      card.className = "tv-option-card";
+      card.textContent = opt;
+      optionsEl.appendChild(card);
     });
+    optionsEl.style.display = options.length ? "grid" : "none";
+  }
 
-    onValue(teamsRef, (snap) => {
-      const val = snap.val() || {};
-      latestTeams = Object.entries(val).map(([id, data]) => ({ id, ...data }));
-      renderTeams();
-      dbStatus.innerHTML = '<span class="ok">Verbonden met Realtime Database.</span>';
-    }, (err) => {
-      dbStatus.textContent = "Firebase fout: " + err.message;
-    });
-  </script>
-</body>
-</html>
+  if (answerEl) {
+    answerEl.textContent = state.showAnswer ? (state.answer || "") : "";
+    answerEl.style.display = state.showAnswer && state.answer ? "block" : "none";
+  }
+
+  startTvTimer(timerSec, state.timerStartedAt);
+}
+
+// Koppel aan je bestaande Firebase-listener:
+onValue(stateRef, (snap) => {
+  renderTvState(snap.val());
+});

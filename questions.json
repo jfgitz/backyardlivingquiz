@@ -2,682 +2,682 @@
   {
     "id": 1,
     "type": "luistervraag",
+    "round": "Ronde 1: Intro's & Klassiekers",
     "points": 1,
     "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Shanice - I Love Your Smile",
+    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "answer": "Ray Parker Jr. - Ghostbusters",
     "options": [
-      "Madonna - Material Girl",
-      "CeCe Peniston - Finally",
-      "SHQQ - Bobbelen",
-      "Shanice - I Love Your Smile"
+      "Ray Parker Jr. - Ghostbusters",
+      "DJ Matrix - Sarà perché ti amo",
+      "Gusttavo Lima - Balada",
+      "smashup - Messy x Dreams"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/69mFxANpGyq9s69LqH3d9G"
+    "audioCue": "00:00 - 00:15",
+    "spotifyUrl": "https://open.spotify.com/track/3m0y8qLoznUYi73SUBP8GI"
   },
   {
     "id": 2,
     "type": "luistervraag",
+    "round": "Ronde 1: Intro's & Klassiekers",
     "points": 1,
     "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Simply Red - Fairground",
+    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "answer": "Miami Sound Machine - Conga!",
     "options": [
-      "Frans Bauer - Van Brabant naar Bordeaux",
-      "Gala - Freed From Desire",
-      "Simply Red - Fairground",
-      "Get Into My Car - Get Outta My Dreams"
+      "Miami Sound Machine - Conga!",
+      "Gordon - Ik Bel Je Zomaar Even Op",
+      "HUGEL - Movin' To The Sun",
+      "Liam Conner - Cry (Just a Little)"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/1cPcbT9kuGAMCAwI9W8vAL"
+    "audioCue": "00:00 - 00:15",
+    "spotifyUrl": "https://open.spotify.com/track/3FdHgoJbH3DXNtGLh56pFu"
   },
   {
     "id": 3,
     "type": "luistervraag",
+    "round": "Ronde 1: Intro's & Klassiekers",
     "points": 1,
     "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Righeira - Vamos a la Playa",
+    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "answer": "Technotronic - Pump Up The Jam",
     "options": [
-      "Justė - Just A Little (feat. Sam Harper)",
-      "Righeira - Vamos a la Playa",
-      "Miami Sound Machine - Conga!",
-      "Raymon Hermans - M'n Favoriet"
+      "Ray Parker Jr. - Ghostbusters",
+      "Flamman & Abraxas - Good to Go",
+      "Anita Meyer - Why Tell Me Why",
+      "Technotronic - Pump Up The Jam"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/0fdKj0gnGKvwXFCEJBMcVh"
+    "audioCue": "00:00 - 00:15",
+    "spotifyUrl": "https://open.spotify.com/track/21qnJAMtzC6S5SESuqQLEK"
   },
   {
     "id": 4,
     "type": "luistervraag",
+    "round": "Ronde 1: Intro's & Klassiekers",
     "points": 1,
     "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Paul Simon - You Can Call Me Al",
+    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "answer": "ABBA - Dancing Queen",
     "options": [
-      "Paul Simon - You Can Call Me Al",
-      "2 Brothers On The 4th Floor - Never Alone",
-      "smashup - Stereo Love X Where Have You Been",
-      "Mart Hoogkamer - In Spanje"
+      "Simply Red - Fairground",
+      "Whitney Houston - How Will I Know",
+      "ABBA - Dancing Queen",
+      "Charly Lownoise & Mental Theo - Your Smile - Radio Edit"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/0qxYx4F3vm1AOnfux6dDxP"
+    "audioCue": "00:00 - 00:15",
+    "spotifyUrl": "https://open.spotify.com/track/0GjEhVFGZW8afUYGChu3Rr"
   },
   {
     "id": 5,
     "type": "luistervraag",
+    "round": "Ronde 1: Intro's & Klassiekers",
     "points": 1,
     "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "DeBarge - Rhythm Of The Night",
+    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "answer": "Madonna - Material Girl",
     "options": [
-      "Django Wagner - Kali - Kali",
-      "W&W - Danza Kuduro - Remix",
-      "Cascada - Everytime We Touch - Radio Edit",
-      "DeBarge - Rhythm Of The Night"
+      "Charly Lownoise - Stars",
+      "Luke Muzzic - Apologize x Titanium",
+      "La Fuente - Ratata",
+      "Madonna - Material Girl"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/5yGTQzYbEdY6B9RFZJypgt"
+    "audioCue": "00:00 - 00:15",
+    "spotifyUrl": "https://open.spotify.com/track/7bkyXSi4GtVfD7itZRUR3e"
   },
   {
     "id": 6,
     "type": "luistervraag",
+    "round": "Ronde 1: Intro's & Klassiekers",
     "points": 1,
     "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Whitney Houston - How Will I Know",
+    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "answer": "Righeira - Vamos a la Playa",
     "options": [
-      "Shouse - Love Tonight (David Guetta Remix Edit)",
-      "Jaden Bojsen - Let's Go",
+      "Kav Verhouzer - Stap Voor Stap",
       "Whitney Houston - How Will I Know",
-      "Dave Mak - Llorando Se Fue (Lambada)"
+      "Cyndi Lauper - Girls Just Want to Have Fun",
+      "Righeira - Vamos a la Playa"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/5tdKaKLnC4SgtDZ6RlWeal"
+    "audioCue": "00:00 - 00:15",
+    "spotifyUrl": "https://open.spotify.com/track/0fdKj0gnGKvwXFCEJBMcVh"
   },
   {
     "id": 7,
     "type": "luistervraag",
+    "round": "Ronde 1: Intro's & Klassiekers",
     "points": 1,
     "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Dolly Dots - Love Me Just a Little Bit More (Totally Hooked on You)",
+    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "answer": "MC Hammer - U Can't Touch This",
     "options": [
-      "Charly Lownoise - Stars",
-      "Dolly Dots - Love Me Just a Little Bit More (Totally Hooked on You)",
-      "smashup - Stereo Love X Where Have You Been",
-      "Robert van Hemert - Moët Dat Nou"
+      "ABBA - Dancing Queen",
+      "Rutger van Barneveld - Zwoele Zomernachten",
+      "Technotronic - Pump Up The Jam - Edit",
+      "MC Hammer - U Can't Touch This"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/1vXlbimYzL1wBy7xgpBoYz"
+    "audioCue": "00:00 - 00:15",
+    "spotifyUrl": "https://open.spotify.com/track/1B75hgRqe7A4fwee3g3Wmu"
   },
   {
     "id": 8,
     "type": "luistervraag",
+    "round": "Ronde 1: Intro's & Klassiekers",
     "points": 1,
     "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Miami Sound Machine - Conga!",
+    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "answer": "DeBarge - Rhythm Of The Night",
     "options": [
-      "Miami Sound Machine - Conga!",
-      "PAWSA - Dirty Cash (Money Talks)",
-      "Dune - Are You Ready to Fly - Radio Mix",
-      "Cedric Gervais - We Are Family"
+      "Jaden Bojsen - Let's Go",
+      "Cyndi Lauper - Girls Just Want to Have Fun",
+      "Zout - Zoet",
+      "DeBarge - Rhythm Of The Night"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/3FdHgoJbH3DXNtGLh56pFu"
+    "audioCue": "00:00 - 00:15",
+    "spotifyUrl": "https://open.spotify.com/track/5yGTQzYbEdY6B9RFZJypgt"
   },
   {
     "id": 9,
     "type": "luistervraag",
+    "round": "Ronde 1: Intro's & Klassiekers",
     "points": 1,
     "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Michael Jackson - Wanna Be Startin' Somethin'",
+    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "answer": "Vengaboys - We like to Party! (The Vengabus) Six Flags",
     "options": [
-      "HUGEL - Jamaican (Bam Bam)",
-      "Creeds - Push Up - Main Edit",
-      "Freddy Moreira - Kaolo Beat",
-      "Michael Jackson - Wanna Be Startin' Somethin'"
+      "Vengaboys - We like to Party! (The Vengabus) Six Flags",
+      "CeCe Peniston - Finally",
+      "Yves Berendse - Zin In Jou",
+      "smashup - Stereo Love X Where Have You Been"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/1hu2s7qkm5bo03eODpRQO3"
+    "audioCue": "00:00 - 00:15",
+    "spotifyUrl": "https://open.spotify.com/track/77j9HOrxUpWcjwra9jgvio"
   },
   {
     "id": 10,
     "type": "luistervraag",
+    "round": "Ronde 1: Intro's & Klassiekers",
     "points": 1,
     "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Alice Deejay - Better Off Alone",
+    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "answer": "Boney M. - Ma Baker",
     "options": [
-      "Charly Lownoise - Stars",
-      "Nasty - Een Moment Zonder Jou",
-      "Alice Deejay - Better Off Alone",
-      "Mart Hoogkamer - In Spanje"
+      "2 Brothers On The 4th Floor - Come Take My Hand",
+      "Topic - Sorry Papi",
+      "Boney M. - Ma Baker",
+      "Billy Joel - Uptown Girl"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/5XVjNRubJUW0iPhhSWpLCj"
+    "audioCue": "00:00 - 00:15",
+    "spotifyUrl": "https://open.spotify.com/track/1BqnZOkYJbvYLOhN0qPJDm"
   },
   {
     "id": 11,
-    "type": "luistervraag",
+    "type": "artiest",
+    "round": "Ronde 2: Hollandse Meezingers",
     "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Rene Froger - Nobody Else - 2.0",
+    "timerSec": 25,
+    "question": "Welke artiest zingt de Nederlandse meezinger 'Van Brabant naar Bordeaux'?",
+    "answer": "Frans Bauer",
     "options": [
-      "Def Rhymz - Schudden",
-      "Rene Froger - Nobody Else - 2.0",
-      "Party Animals - Total Confusion - Mash-Up 2004",
-      "Quintino - Das Armas"
+      "Senna",
+      "Sonny Wern",
+      "Seal",
+      "Frans Bauer"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/0wT75Em0j2PkWp7Ii6yIew"
-  },
-  {
-    "id": 12,
-    "type": "luistervraag",
-    "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Frans Bauer - Van Brabant naar Bordeaux",
-    "options": [
-      "Frans Bauer - Van Brabant naar Bordeaux",
-      "Ronnie Flex - Energie",
-      "The Sunclub - Fiesta De Los Tamborileros",
-      "Seal - Crazy"
-    ],
-    "images": [],
-    "audioCue": "00:00 - 00:25",
+    "audioCue": "00:30 - 00:50",
     "spotifyUrl": "https://open.spotify.com/track/6jSvbOJNCvgeTBQS0LVlRk"
   },
   {
-    "id": 13,
-    "type": "luistervraag",
+    "id": 12,
+    "type": "titel",
+    "round": "Ronde 2: Hollandse Meezingers",
     "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Yves Berendse - Zin In Jou",
+    "timerSec": 25,
+    "question": "Welk nummer van Sven Versteeg staat er in de playlist?",
+    "answer": "Blikkendag",
     "options": [
-      "Paul Elstak - Luv U More",
-      "2 - 1",
-      "Boney M. - Ma Baker",
-      "Yves Berendse - Zin In Jou"
+      "Energie",
+      "In Spanje",
+      "Blikkendag",
+      "M'n Favoriet"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/4VoBLFH8kEzhAuViTMHVDR"
+    "audioCue": "00:25 - 00:45",
+    "spotifyUrl": "https://open.spotify.com/track/58UAQKAuiIYgixJ01BVBZc"
+  },
+  {
+    "id": 13,
+    "type": "artiest",
+    "round": "Ronde 2: Hollandse Meezingers",
+    "points": 1,
+    "timerSec": 25,
+    "question": "Welke artiest zingt de Nederlandse meezinger 'Kali - Kali'?",
+    "answer": "Django Wagner",
+    "options": [
+      "Django Wagner",
+      "Def Rhymz",
+      "Alice Deejay",
+      "Whigfield"
+    ],
+    "images": [],
+    "audioCue": "00:30 - 00:50",
+    "spotifyUrl": "https://open.spotify.com/track/4eyGhxR256IUS9BQbuGEGb"
   },
   {
     "id": 14,
-    "type": "luistervraag",
+    "type": "titel",
+    "round": "Ronde 2: Hollandse Meezingers",
     "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Senna - Kleine Vogel",
+    "timerSec": 25,
+    "question": "Welk nummer van Yves Berendse staat er in de playlist?",
+    "answer": "Terug In De Tijd",
     "options": [
-      "Outliers - That's The Way It Is",
-      "Frenna - ZAAZAA",
-      "Senna - Kleine Vogel",
-      "Charly Lownoise & Mental Theo - Wonderfull Days - Radio Edit"
+      "Volare/ Piove - Live In Caprera",
+      "Fiesta De Los Tamborileros",
+      "Better Off Alone",
+      "Terug In De Tijd"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/5uqIZbI2Y5skxb6jzyY6TG"
+    "audioCue": "00:25 - 00:45",
+    "spotifyUrl": "https://open.spotify.com/track/6vl3Gxg0Vd5vIOFF3XJObT"
   },
   {
     "id": 15,
-    "type": "luistervraag",
+    "type": "artiest",
+    "round": "Ronde 2: Hollandse Meezingers",
     "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Dave Mak - Llorando Se Fue (Lambada)",
+    "timerSec": 25,
+    "question": "Welke artiest zingt de Nederlandse meezinger 'Kadootje - Party DJ W Remix'?",
+    "answer": "Jeffrey Heesen",
     "options": [
-      "Simply Red - Fairground",
-      "Dave Mak - Llorando Se Fue (Lambada)",
-      "Quintino - Das Armas",
-      "Nasty - Een Moment Zonder Jou"
+      "Nasty",
+      "Boney M.",
+      "Paul Simon",
+      "Jeffrey Heesen"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/5xKjvOO3TX8A9UsurpAOb2"
+    "audioCue": "00:30 - 00:50",
+    "spotifyUrl": "https://open.spotify.com/track/4eiYjPFY5sHzyPPSNUI3SK"
   },
   {
     "id": 16,
-    "type": "luistervraag",
+    "type": "titel",
+    "round": "Ronde 2: Hollandse Meezingers",
     "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Umur Anil Gokdag - Girls Like You",
+    "timerSec": 25,
+    "question": "Welk nummer van Effe Serieus staat er in de playlist?",
+    "answer": "Baila de Gasolina",
     "options": [
-      "Umur Anil Gokdag - Girls Like You",
-      "Topic - Sorry Papi",
-      "Yes-R - Leipe Mocro Flavour - Remix",
-      "DeBarge - Rhythm Of The Night"
+      "Save Me Tonight",
+      "Nobody Else - 2.0",
+      "Baila de Gasolina",
+      "Ma Baker"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/3ownkCQfzqA9ScelTSzyQa"
+    "audioCue": "00:25 - 00:45",
+    "spotifyUrl": "https://open.spotify.com/track/43TPlT0l0HXLtKUOUoY3gY"
   },
   {
     "id": 17,
-    "type": "luistervraag",
+    "type": "artiest",
+    "round": "Ronde 2: Hollandse Meezingers",
     "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Luke Muzzic - We Found Love x I Gotta Feeling",
+    "timerSec": 25,
+    "question": "Welke artiest zingt de Nederlandse meezinger 'In Spanje'?",
+    "answer": "Mart Hoogkamer",
     "options": [
-      "smashup - Messy x Dreams",
-      "Shanice - I Love Your Smile",
-      "Miami Sound Machine - Conga!",
-      "Luke Muzzic - We Found Love x I Gotta Feeling"
+      "Mart Hoogkamer",
+      "House Of Pain",
+      "Frans Bauer",
+      "Justė"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/3fzGNA2jCAhrb58ZgaCm45"
+    "audioCue": "00:30 - 00:50",
+    "spotifyUrl": "https://open.spotify.com/track/4opSg2AR63oSBkys9zq2qb"
   },
   {
     "id": 18,
-    "type": "luistervraag",
+    "type": "titel",
+    "round": "Ronde 2: Hollandse Meezingers",
     "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "2 Brothers On The 4th Floor - Come Take My Hand",
+    "timerSec": 25,
+    "question": "Welk nummer van Raymon Hermans staat er in de playlist?",
+    "answer": "M'n Favoriet",
     "options": [
-      "Whitney Houston - I Wanna Dance with Somebody (Who Loves Me)",
-      "Rene Froger - Nobody Else - 2.0",
-      "2 Brothers On The 4th Floor - Come Take My Hand",
-      "Rick Astley - Never Gonna Give You Up - 2022 Remaster"
+      "Sorry Papi",
+      "Big Girls Don't Cry - House",
+      "M'n Favoriet",
+      "Zwoele Zomernachten"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/6JyxQWqDiiT0NFlNCla1DM"
+    "audioCue": "00:25 - 00:45",
+    "spotifyUrl": "https://open.spotify.com/track/7bGbWjCRBpbzJrqoDo5y1b"
   },
   {
     "id": 19,
-    "type": "luistervraag",
+    "type": "artiest",
+    "round": "Ronde 2: Hollandse Meezingers",
     "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "Trafassi - Pum Pum (Sexy Body '07)",
+    "timerSec": 25,
+    "question": "Welke artiest zingt de Nederlandse meezinger 'Ik Bel Je Zomaar Even Op'?",
+    "answer": "Gordon",
     "options": [
-      "Senna - Kleine Vogel",
-      "Trafassi - Pum Pum (Sexy Body '07)",
-      "Def Rhymz - Schudden",
-      "ABBA - Gimme! Gimme! Gimme! (A Man After Midnight)"
+      "Gordon",
+      "The Sunclub",
+      "2 Brothers On The 4th Floor",
+      "Ronnie Flex"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/2Lt36pwBB5vdPrelBXOprw"
+    "audioCue": "00:30 - 00:50",
+    "spotifyUrl": "https://open.spotify.com/track/6VkX27oCx01OhDjI8ESv2U"
   },
   {
     "id": 20,
-    "type": "luistervraag",
+    "type": "titel",
+    "round": "Ronde 2: Hollandse Meezingers",
     "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welk nummer uit de playlist hoor je hier?",
-    "answer": "W&W - Danza Kuduro - Remix",
+    "timerSec": 25,
+    "question": "Welk nummer van Def Rhymz staat er in de playlist?",
+    "answer": "Schudden",
     "options": [
-      "W&W - Danza Kuduro - Remix",
-      "Shanice - I Love Your Smile",
-      "Michael Jackson - Wanna Be Startin' Somethin'",
-      "Luke Muzzic - We Found Love x I Gotta Feeling"
+      "Omlaag",
+      "Truly Madly Deeply",
+      "Pum Pum (Sexy Body '07)",
+      "Schudden"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:25",
-    "spotifyUrl": "https://open.spotify.com/track/6XMCVXop0owqRXdfGAaKqW"
+    "audioCue": "00:25 - 00:45",
+    "spotifyUrl": "https://open.spotify.com/track/2E3Vt7fF1tuvnkwc8Pqk7B"
   },
   {
     "id": 21,
-    "type": "artiest",
-    "points": 1,
+    "type": "decennium",
+    "round": "Ronde 3: Terug in de Tijd",
+    "points": 2,
     "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Wie is de artiest van 'Tomorrow People'?",
-    "answer": "Ziggy Marley & The Melody Makers",
+    "question": "Uit welk decennium komt deze uitvoering van 'I Wanna Dance with Somebody (Who Loves Me)' (Whitney Houston) volgens de playlist-gegevens?",
+    "answer": "1980's",
     "options": [
-      "DeBarge",
-      "Miami Sound Machine",
-      "Ziggy Marley & The Melody Makers",
-      "Simply Red"
+      "2000's",
+      "1990's",
+      "1970's",
+      "1980's"
     ],
     "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/07QZEz7d4OS6vmS1iiwJCc"
+    "audioCue": "00:15 - 00:35",
+    "spotifyUrl": "https://open.spotify.com/track/2tUBqZG2AbRi7Q0BIrVrEj"
   },
   {
     "id": 22,
-    "type": "artiest",
-    "points": 1,
+    "type": "jaar",
+    "round": "Ronde 3: Terug in de Tijd",
+    "points": 2,
     "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Wie is de artiest van 'Vamos a la Playa'?",
-    "answer": "Righeira",
+    "question": "In welk jaar werd deze versie van 'You Can Call Me Al' door Paul Simon uitgebracht (volgens ISRC)?",
+    "answer": "2010",
     "options": [
-      "Sven Versteeg",
-      "Righeira",
-      "Get Into My Car",
-      "MC Hammer"
+      "2010",
+      "2006",
+      "2013",
+      "2012"
     ],
     "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/0fdKj0gnGKvwXFCEJBMcVh"
+    "audioCue": "00:20 - 00:40",
+    "spotifyUrl": "https://open.spotify.com/track/0qxYx4F3vm1AOnfux6dDxP"
   },
   {
     "id": 23,
-    "type": "artiest",
-    "points": 1,
+    "type": "decennium",
+    "round": "Ronde 3: Terug in de Tijd",
+    "points": 2,
     "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Wie is de artiest van 'Girls Just Want to Have Fun'?",
-    "answer": "Cyndi Lauper",
+    "question": "Uit welk decennium komt deze uitvoering van 'Uptown Girl' (Billy Joel) volgens de playlist-gegevens?",
+    "answer": "1980's",
     "options": [
-      "Cyndi Lauper",
-      "CeCe Peniston",
-      "Yves Berendse",
-      "SHQQ"
+      "1980's",
+      "1970's",
+      "2000's",
+      "1990's"
+    ],
+    "images": [],
+    "audioCue": "00:15 - 00:35",
+    "spotifyUrl": "https://open.spotify.com/track/5zA8vzDGqPl2AzZkEYQGKh"
+  },
+  {
+    "id": 24,
+    "type": "jaar",
+    "round": "Ronde 3: Terug in de Tijd",
+    "points": 2,
+    "timerSec": 30,
+    "question": "In welk jaar werd deze versie van 'Believe' door Cher uitgebracht (volgens ISRC)?",
+    "answer": "1998",
+    "options": [
+      "1998",
+      "2000",
+      "2003",
+      "1996"
+    ],
+    "images": [],
+    "audioCue": "00:20 - 00:40",
+    "spotifyUrl": "https://open.spotify.com/track/2goLsvvODILDzeeiT4dAoR"
+  },
+  {
+    "id": 25,
+    "type": "decennium",
+    "round": "Ronde 3: Terug in de Tijd",
+    "points": 2,
+    "timerSec": 30,
+    "question": "Uit welk decennium komt deze uitvoering van 'Better Off Alone' (Alice Deejay) volgens de playlist-gegevens?",
+    "answer": "1990's",
+    "options": [
+      "1980's",
+      "2000's",
+      "1970's",
+      "1990's"
+    ],
+    "images": [],
+    "audioCue": "00:15 - 00:35",
+    "spotifyUrl": "https://open.spotify.com/track/5XVjNRubJUW0iPhhSWpLCj"
+  },
+  {
+    "id": 26,
+    "type": "jaar",
+    "round": "Ronde 3: Terug in de Tijd",
+    "points": 2,
+    "timerSec": 30,
+    "question": "In welk jaar werd deze versie van 'Never Gonna Give You Up - 2022 Remaster' door Rick Astley uitgebracht (volgens ISRC)?",
+    "answer": "2021",
+    "options": [
+      "2017",
+      "2024",
+      "2019",
+      "2021"
+    ],
+    "images": [],
+    "audioCue": "00:20 - 00:40",
+    "spotifyUrl": "https://open.spotify.com/track/0yNttAVwMr39qyODHNIkrY"
+  },
+  {
+    "id": 27,
+    "type": "decennium",
+    "round": "Ronde 3: Terug in de Tijd",
+    "points": 2,
+    "timerSec": 30,
+    "question": "Uit welk decennium komt deze uitvoering van 'Kung Fu Fighting' (Carl Douglas) volgens de playlist-gegevens?",
+    "answer": "1970's",
+    "options": [
+      "1990's",
+      "1980's",
+      "2000's",
+      "1970's"
+    ],
+    "images": [],
+    "audioCue": "00:15 - 00:35",
+    "spotifyUrl": "https://open.spotify.com/track/7K8QsHbmUpSX37oOCL4e2g"
+  },
+  {
+    "id": 28,
+    "type": "jaar",
+    "round": "Ronde 3: Terug in de Tijd",
+    "points": 2,
+    "timerSec": 30,
+    "question": "In welk jaar werd deze versie van 'Freed From Desire' door Gala uitgebracht (volgens ISRC)?",
+    "answer": "1997",
+    "options": [
+      "1995",
+      "2002",
+      "1993",
+      "1997"
+    ],
+    "images": [],
+    "audioCue": "00:20 - 00:40",
+    "spotifyUrl": "https://open.spotify.com/track/3u5N55tHf7hXATSQrjBh2q"
+  },
+  {
+    "id": 29,
+    "type": "decennium",
+    "round": "Ronde 3: Terug in de Tijd",
+    "points": 2,
+    "timerSec": 30,
+    "question": "Uit welk decennium komt deze uitvoering van 'Love Me Just a Little Bit More (Totally Hooked on You)' (Dolly Dots) volgens de playlist-gegevens?",
+    "answer": "1980's",
+    "options": [
+      "1980's",
+      "1970's",
+      "1990's",
+      "2000's"
+    ],
+    "images": [],
+    "audioCue": "00:15 - 00:35",
+    "spotifyUrl": "https://open.spotify.com/track/1vXlbimYzL1wBy7xgpBoYz"
+  },
+  {
+    "id": 30,
+    "type": "jaar",
+    "round": "Ronde 3: Terug in de Tijd",
+    "points": 2,
+    "timerSec": 30,
+    "question": "In welk jaar werd deze versie van 'Crazy' door Seal uitgebracht (volgens ISRC)?",
+    "answer": "1990",
+    "options": [
+      "1990",
+      "1995",
+      "1992",
+      "1988"
+    ],
+    "images": [],
+    "audioCue": "00:20 - 00:40",
+    "spotifyUrl": "https://open.spotify.com/track/2F9jMklOJOl65znIH4kc8C"
+  },
+  {
+    "id": 31,
+    "type": "album",
+    "round": "Ronde 4: Album & Mash-up Detective",
+    "points": 2,
+    "timerSec": 35,
+    "question": "Op welk album staat het nummer 'Karma Chameleon - Remastered 2002' van Culture Club in deze playlist?",
+    "answer": "Colour By Numbers (Remastered / Expanded Edition)",
+    "options": [
+      "Inner Child",
+      "That's The Way It Is",
+      "Colour By Numbers (Remastered / Expanded Edition)",
+      "Big Girls Don't Cry (House)"
+    ],
+    "images": [],
+    "audioCue": "",
+    "spotifyUrl": "https://open.spotify.com/track/2wSAWEYUHkt92X4SBAPqZE"
+  },
+  {
+    "id": 32,
+    "type": "odd_one_out",
+    "round": "Ronde 4: Album & Mash-up Detective",
+    "points": 2,
+    "timerSec": 40,
+    "question": "Welke van deze 4 nummers komt van het album 'Abba'?",
+    "answer": "ABBA - Mamma Mia",
+    "options": [
+      "HUGEL - Jamaican (Bam Bam)",
+      "ABBA - Mamma Mia",
+      "Rick Astley - Never Gonna Give You Up - 2022 Remaster",
+      "2 - 1"
+    ],
+    "images": [],
+    "audioCue": "",
+    "spotifyUrl": "https://open.spotify.com/track/2TxCwUlqaOH3TIyJqGgR91"
+  },
+  {
+    "id": 33,
+    "type": "album",
+    "round": "Ronde 4: Album & Mash-up Detective",
+    "points": 2,
+    "timerSec": 35,
+    "question": "Op welk album staat het nummer 'Finally' van CeCe Peniston in deze playlist?",
+    "answer": "Finally",
+    "options": [
+      "Pump Up The Jam",
+      "Cheerio",
+      "Finally",
+      "Jamaican (Bam Bam)"
+    ],
+    "images": [],
+    "audioCue": "",
+    "spotifyUrl": "https://open.spotify.com/track/0uqvSVhGgQTIdj9G51vhvv"
+  },
+  {
+    "id": 34,
+    "type": "odd_one_out",
+    "round": "Ronde 4: Album & Mash-up Detective",
+    "points": 2,
+    "timerSec": 40,
+    "question": "Welke van deze 4 nummers komt van het album 'Thriller'?",
+    "answer": "Michael Jackson - Wanna Be Startin' Somethin'",
+    "options": [
+      "Ronnie Flex - Energie",
+      "Michael Jackson - Wanna Be Startin' Somethin'",
+      "Ray Parker Jr. - Ghostbusters",
+      "Don Diablo - King Of My Castle - Don Diablo Edit"
+    ],
+    "images": [],
+    "audioCue": "",
+    "spotifyUrl": "https://open.spotify.com/track/1hu2s7qkm5bo03eODpRQO3"
+  },
+  {
+    "id": 35,
+    "type": "album",
+    "round": "Ronde 4: Album & Mash-up Detective",
+    "points": 2,
+    "timerSec": 35,
+    "question": "Op welk album staat het nummer 'Fairground' van Simply Red in deze playlist?",
+    "answer": "The Greatest Hits",
+    "options": [
+      "The Greatest Hits",
+      "Let's Go",
+      "Love For Sale",
+      "Bobbelen"
+    ],
+    "images": [],
+    "audioCue": "",
+    "spotifyUrl": "https://open.spotify.com/track/1cPcbT9kuGAMCAwI9W8vAL"
+  },
+  {
+    "id": 36,
+    "type": "odd_one_out",
+    "round": "Ronde 4: Album & Mash-up Detective",
+    "points": 2,
+    "timerSec": 40,
+    "question": "Welke van deze 4 nummers komt van het album 'Inner Child'?",
+    "answer": "Shanice - I Love Your Smile",
+    "options": [
+      "Frenna - ZAAZAA",
+      "Shanice - I Love Your Smile",
+      "Raymon Hermans - M'n Favoriet",
+      "Gordon - Ik Bel Je Zomaar Even Op"
+    ],
+    "images": [],
+    "audioCue": "",
+    "spotifyUrl": "https://open.spotify.com/track/69mFxANpGyq9s69LqH3d9G"
+  },
+  {
+    "id": 37,
+    "type": "album",
+    "round": "Ronde 4: Album & Mash-up Detective",
+    "points": 2,
+    "timerSec": 35,
+    "question": "Op welk album staat het nummer 'Girls Just Want to Have Fun' van Cyndi Lauper in deze playlist?",
+    "answer": "She's So Unusual",
+    "options": [
+      "Sound Of Fiesta (Vamos A La Playa) [feat. Shaggy]",
+      "She's So Unusual",
+      "Bloomingdale Best Of",
+      "Jamaican (Bam Bam)"
     ],
     "images": [],
     "audioCue": "",
     "spotifyUrl": "https://open.spotify.com/track/4y1LsJpmMti1PfRQV9AWWe"
   },
   {
-    "id": 24,
-    "type": "artiest",
-    "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Wie is de artiest van 'Gimme! Gimme! Gimme! (A Man After Midnight)'?",
-    "answer": "ABBA",
-    "options": [
-      "Yves Berendse",
-      "Umur Anil Gokdag",
-      "Trafassi",
-      "ABBA"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/3vkQ5DAB1qQMYO4Mr9zJN6"
-  },
-  {
-    "id": 25,
-    "type": "artiest",
-    "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Wie is de artiest van 'Conga!'?",
-    "answer": "Miami Sound Machine",
-    "options": [
-      "PAWSA",
-      "Shouse",
-      "Miami Sound Machine",
-      "Liam Conner"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/3FdHgoJbH3DXNtGLh56pFu"
-  },
-  {
-    "id": 26,
-    "type": "artiest",
-    "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Wie is de artiest van 'Think of You - Radio Edit'?",
-    "answer": "Whigfield",
-    "options": [
-      "La Fuente",
-      "Whigfield",
-      "Roberto Ferrante",
-      "Idaly"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/4cjHy6TwppuNZ05yrP8Fic"
-  },
-  {
-    "id": 27,
-    "type": "artiest",
-    "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Wie is de artiest van 'Calling out your name - Live'?",
-    "answer": "Tino Martin",
-    "options": [
-      "Tino Martin",
-      "Effe Serieus",
-      "Farruko",
-      "Elvis Crespo"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/4He50dhbXLCfXqyzfqtbQY"
-  },
-  {
-    "id": 28,
-    "type": "artiest",
-    "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Wie is de artiest van 'Zin In Jou'?",
-    "answer": "Yves Berendse",
-    "options": [
-      "Vengaboys",
-      "Creeds",
-      "Charly Lownoise & Mental Theo",
-      "Yves Berendse"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/4VoBLFH8kEzhAuViTMHVDR"
-  },
-  {
-    "id": 29,
-    "type": "artiest",
-    "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Wie is de artiest van 'M'n Favoriet'?",
-    "answer": "Raymon Hermans",
-    "options": [
-      "W&W",
-      "Ian Asher",
-      "Raymon Hermans",
-      "Paul Elstak"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/7bGbWjCRBpbzJrqoDo5y1b"
-  },
-  {
-    "id": 30,
-    "type": "artiest",
-    "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Wie is de artiest van 'Levels x We Found Love - Medley'?",
-    "answer": "smashup",
-    "options": [
-      "K-Liber",
-      "smashup",
-      "Jennifer Lopez",
-      "Technotronic"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/0BNNTfDFYWAwvT5S9hzmTT"
-  },
-  {
-    "id": 31,
-    "type": "artiest",
-    "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Wie is de artiest van 'Come Take My Hand'?",
-    "answer": "2 Brothers On The 4th Floor",
-    "options": [
-      "2 Brothers On The 4th Floor",
-      "The Sunclub",
-      "Mason Trent",
-      "Yves Berendse"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/6JyxQWqDiiT0NFlNCla1DM"
-  },
-  {
-    "id": 32,
-    "type": "artiest",
-    "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Wie is de artiest van 'Dirty Cash (Money Talks)'?",
-    "answer": "PAWSA",
-    "options": [
-      "Nasty",
-      "Def Rhymz",
-      "Seal",
-      "PAWSA"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/2VyvDGdcVY04cNYou9MFVX"
-  },
-  {
-    "id": 33,
-    "type": "artiest",
-    "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Wie is de artiest van 'Just A Little (feat. Sam Harper)'?",
-    "answer": "Justė",
-    "options": [
-      "Ray Parker Jr.",
-      "ABBA",
-      "Justė",
-      "KAROL G"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/0H24VNZsFn9zoFycCHYQu3"
-  },
-  {
-    "id": 34,
-    "type": "artiest",
-    "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Wie is de artiest van 'God is A DJ'?",
-    "answer": "Faithless",
-    "options": [
-      "Michael Jackson",
-      "Faithless",
-      "Righeira",
-      "Whitney Houston"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/4exGSaz6lVTxxZVF1xVD4k"
-  },
-  {
-    "id": 35,
-    "type": "artiest",
-    "points": 1,
-    "timerSec": 30,
-    "round": "Fiske Sjakie 2026",
-    "question": "Wie is de artiest van 'Zwoele Zomernachten'?",
-    "answer": "Rutger van Barneveld",
-    "options": [
-      "Rutger van Barneveld",
-      "Anita Meyer",
-      "Whigfield",
-      "Django Wagner"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/6gtGFybqydN4OMfy8M6M4b"
-  },
-  {
-    "id": 36,
-    "type": "album_odd_one_out",
-    "points": 2,
-    "timerSec": 45,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welke track hoort NIET bij het album 'Hits'?",
-    "answer": "Seal - Crazy",
-    "options": [
-      "Seal - Crazy",
-      "Shanice - I Love Your Smile",
-      "Whigfield - Think of You - Radio Edit",
-      "Gala - Freed From Desire"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/2F9jMklOJOl65znIH4kc8C"
-  },
-  {
-    "id": 37,
-    "type": "album_odd_one_out",
-    "points": 2,
-    "timerSec": 45,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welke track hoort NIET bij het album 'Graceland (25th Anniversary Deluxe Edition)'?",
-    "answer": "Paul Simon - You Can Call Me Al",
-    "options": [
-      "Madonna - Material Girl",
-      "Yves Berendse - Terug In De Tijd",
-      "Justė - Just A Little (feat. Sam Harper)",
-      "Paul Simon - You Can Call Me Al"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/0qxYx4F3vm1AOnfux6dDxP"
-  },
-  {
     "id": 38,
-    "type": "album_odd_one_out",
+    "type": "odd_one_out",
+    "round": "Ronde 4: Album & Mash-up Detective",
     "points": 2,
-    "timerSec": 45,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welke track hoort NIET bij het album 'Voulez-Vous'?",
+    "timerSec": 40,
+    "question": "Welke van deze 4 nummers komt van het album 'Voulez-Vous'?",
     "answer": "ABBA - Gimme! Gimme! Gimme! (A Man After Midnight)",
     "options": [
-      "Dave Mak - Llorando Se Fue (Lambada)",
-      "Mart Hoogkamer - In Spanje",
-      "ABBA - Gimme! Gimme! Gimme! (A Man After Midnight)",
-      "Get Into My Car - Get Outta My Dreams"
+      "Whitney Houston - How Will I Know",
+      "House Of Pain - Jump Around - 30 Years Remaster",
+      "Robert van Hemert - Mona Lisa",
+      "ABBA - Gimme! Gimme! Gimme! (A Man After Midnight)"
     ],
     "images": [],
     "audioCue": "",
@@ -685,398 +685,398 @@
   },
   {
     "id": 39,
-    "type": "album_odd_one_out",
+    "type": "album",
+    "round": "Ronde 4: Album & Mash-up Detective",
     "points": 2,
-    "timerSec": 45,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welke track hoort NIET bij het album 'Please Hammer Don't Hurt 'Em'?",
-    "answer": "MC Hammer - U Can't Touch This",
+    "timerSec": 35,
+    "question": "Op welk album staat het nummer 'How Will I Know' van Whitney Houston in deze playlist?",
+    "answer": "Whitney Houston",
     "options": [
-      "Cascada - Everytime We Touch - Radio Edit",
-      "MC Hammer - U Can't Touch This",
-      "Miami Sound Machine - Conga!",
-      "smashup - I Follow Rivers x Meet Me Halfway - Medley Version"
+      "Apologize x Titanium (Edit)",
+      "Whitney Houston",
+      "Finally",
+      "Whitney"
     ],
     "images": [],
     "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/1B75hgRqe7A4fwee3g3Wmu"
+    "spotifyUrl": "https://open.spotify.com/track/5tdKaKLnC4SgtDZ6RlWeal"
   },
   {
     "id": 40,
-    "type": "album_odd_one_out",
+    "type": "odd_one_out",
+    "round": "Ronde 4: Album & Mash-up Detective",
     "points": 2,
-    "timerSec": 45,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welke track hoort NIET bij het album 'Nobody Else (2.0)'?",
-    "answer": "Rene Froger - Nobody Else - 2.0",
+    "timerSec": 40,
+    "question": "Welke van deze 4 nummers komt van het album 'Conscious Party'?",
+    "answer": "Ziggy Marley & The Melody Makers - Tomorrow People",
     "options": [
-      "Rene Froger - Nobody Else - 2.0",
-      "2 Brothers On The 4th Floor - Never Alone",
-      "Umur Anil Gokdag - Girls Like You",
-      "Jennifer Lopez - Save Me Tonight"
+      "Ronnie Flex - Energie",
+      "Seal - Crazy",
+      "Ziggy Marley & The Melody Makers - Tomorrow People",
+      "Frenna - ZAAZAA"
     ],
     "images": [],
     "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/0wT75Em0j2PkWp7Ii6yIew"
+    "spotifyUrl": "https://open.spotify.com/track/07QZEz7d4OS6vmS1iiwJCc"
   },
   {
     "id": 41,
-    "type": "album_odd_one_out",
+    "type": "dance_snelle_ronde",
+    "round": "Ronde 5: 90's, Dance & Hakken",
     "points": 2,
-    "timerSec": 45,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welke track hoort NIET bij het album 'Zuur'?",
-    "answer": "Zout - Zoet",
+    "timerSec": 20,
+    "question": "Snelle ronde! Welke dance-knaller uit de lijst hoor je hier (20 seconden)?",
+    "answer": "2 Brothers On The 4th Floor - Never Alone",
     "options": [
-      "Django Wagner - Kali - Kali",
-      "Gusttavo Lima - Balada",
-      "Rutger van Barneveld - Zwoele Zomernachten",
-      "Zout - Zoet"
+      "Yes-R - Leipe Mocro Flavour - Remix",
+      "2 Brothers On The 4th Floor - Never Alone",
+      "2 Brothers On The 4th Floor - Come Take My Hand",
+      "Miami Sound Machine - Conga!"
     ],
     "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/Playlist"
+    "audioCue": "00:45 - 01:05",
+    "spotifyUrl": "https://open.spotify.com/track/4cqiLvFRDuV8ClE61eMmZx"
   },
   {
     "id": 42,
-    "type": "album_odd_one_out",
+    "type": "dance_snelle_ronde",
+    "round": "Ronde 5: 90's, Dance & Hakken",
     "points": 2,
-    "timerSec": 45,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welke track hoort NIET bij het album 'Kadootje (Party DJ W Remix)'?",
-    "answer": "Jeffrey Heesen - Kadootje - Party DJ W Remix",
-    "options": [
-      "Justė - Just A Little (feat. Sam Harper)",
-      "Vengaboys - We like to Party! (The Vengabus) Six Flags",
-      "Jeffrey Heesen - Kadootje - Party DJ W Remix",
-      "Dave Mak - Llorando Se Fue (Lambada)"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/4eiYjPFY5sHzyPPSNUI3SK"
-  },
-  {
-    "id": 43,
-    "type": "album_odd_one_out",
-    "points": 2,
-    "timerSec": 45,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welke track hoort NIET bij het album 'Come Take My Hand'?",
+    "timerSec": 20,
+    "question": "Snelle ronde! Welke dance-knaller uit de lijst hoor je hier (20 seconden)?",
     "answer": "2 Brothers On The 4th Floor - Come Take My Hand",
     "options": [
-      "Creeds - Push Up - Main Edit",
+      "Outliers - That's The Way It Is",
+      "Rene Froger - Nobody Else - 2.0",
       "2 Brothers On The 4th Floor - Come Take My Hand",
-      "smashup - Stereo Love X Where Have You Been",
-      "Effe Serieus - Baila de Gasolina"
+      "smashup - Levels x We Found Love - Medley"
     ],
     "images": [],
-    "audioCue": "",
+    "audioCue": "00:45 - 01:05",
     "spotifyUrl": "https://open.spotify.com/track/6JyxQWqDiiT0NFlNCla1DM"
   },
   {
-    "id": 44,
-    "type": "album_odd_one_out",
+    "id": 43,
+    "type": "dance_snelle_ronde",
+    "round": "Ronde 5: 90's, Dance & Hakken",
     "points": 2,
-    "timerSec": 45,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welke track hoort NIET bij het album 'Sound Of Fiesta (Vamos A La Playa) [feat. Shaggy]'?",
-    "answer": "Roberto Ferrante - Sound Of Fiesta (Vamos A La Playa) - [feat. Shaggy]",
+    "timerSec": 20,
+    "question": "Snelle ronde! Welke dance-knaller uit de lijst hoor je hier (20 seconden)?",
+    "answer": "Faithless - God is A DJ",
     "options": [
-      "Roberto Ferrante - Sound Of Fiesta (Vamos A La Playa) - [feat. Shaggy]",
-      "PAWSA - Dirty Cash (Money Talks)",
-      "Party Animals - Total Confusion - Mash-Up 2004",
-      "Charly Lownoise & Mental Theo - Wonderfull Days - Radio Edit"
+      "Michael Jackson - Wanna Be Startin' Somethin'",
+      "Faithless - God is A DJ",
+      "Jeffrey Heesen - Bailando",
+      "Mart Hoogkamer - In Spanje"
     ],
     "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/2qivp26tdiMFpJRVMziLb9"
+    "audioCue": "00:45 - 01:05",
+    "spotifyUrl": "https://open.spotify.com/track/4exGSaz6lVTxxZVF1xVD4k"
+  },
+  {
+    "id": 44,
+    "type": "dance_snelle_ronde",
+    "round": "Ronde 5: 90's, Dance & Hakken",
+    "points": 2,
+    "timerSec": 20,
+    "question": "Snelle ronde! Welke dance-knaller uit de lijst hoor je hier (20 seconden)?",
+    "answer": "Paul Elstak - Luv U More",
+    "options": [
+      "Charly Lownoise - Hardcore Feelings",
+      "Paul Elstak - Luv U More",
+      "Gusttavo Lima - Balada",
+      "Charly Lownoise - Stars"
+    ],
+    "images": [],
+    "audioCue": "00:45 - 01:05",
+    "spotifyUrl": "https://open.spotify.com/track/5qk3GbGn5saq7ZyKdQctdW"
   },
   {
     "id": 45,
-    "type": "album_odd_one_out",
+    "type": "dance_snelle_ronde",
+    "round": "Ronde 5: 90's, Dance & Hakken",
     "points": 2,
-    "timerSec": 45,
-    "round": "Fiske Sjakie 2026",
-    "question": "Welke track hoort NIET bij het album 'Love Tonight (David Guetta Remix)'?",
-    "answer": "Shouse - Love Tonight (David Guetta Remix Edit)",
+    "timerSec": 20,
+    "question": "Snelle ronde! Welke dance-knaller uit de lijst hoor je hier (20 seconden)?",
+    "answer": "Charly Lownoise & Mental Theo - Wonderfull Days - Radio Edit",
     "options": [
-      "HUGEL - Jamaican (Bam Bam)",
-      "Bizzey - Traag",
-      "Gregor Salto - Para Voce",
-      "Shouse - Love Tonight (David Guetta Remix Edit)"
+      "Rutger van Barneveld - Zwoele Zomernachten",
+      "Charly Lownoise & Mental Theo - Wonderfull Days - Radio Edit",
+      "Def Rhymz - Schudden",
+      "Idaly - POPULAIR"
     ],
     "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/2prnn41CblB8B4yWACDljP"
+    "audioCue": "00:45 - 01:05",
+    "spotifyUrl": "https://open.spotify.com/track/5SmgLRXmz9IJZ5fRATuY40"
   },
   {
     "id": 46,
-    "type": "volgorde_3",
-    "points": 3,
-    "timerSec": 90,
-    "round": "Fiske Sjakie 2026",
-    "question": "Zet deze 3 tracks op volgorde uit de playlist: Crazy, I Love Your Smile, Tomorrow People.",
-    "answer": "I Love Your Smile - Tomorrow People - Crazy",
+    "type": "dance_snelle_ronde",
+    "round": "Ronde 5: 90's, Dance & Hakken",
+    "points": 2,
+    "timerSec": 20,
+    "question": "Snelle ronde! Welke dance-knaller uit de lijst hoor je hier (20 seconden)?",
+    "answer": "Flamman & Abraxas - Good to Go",
     "options": [
-      "I Love Your Smile - Tomorrow People - Crazy",
-      "Tomorrow People - I Love Your Smile - Crazy",
-      "Crazy - Tomorrow People - I Love Your Smile",
-      "I Love Your Smile - Crazy - Tomorrow People"
+      "Flamman & Abraxas - Good to Go",
+      "Get Into My Car - Get Outta My Dreams",
+      "Jaden Bojsen - Let's Go",
+      "Stevie Wonder - Part-Time Lover - 12\" Version"
     ],
     "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/69mFxANpGyq9s69LqH3d9G"
+    "audioCue": "00:45 - 01:05",
+    "spotifyUrl": "https://open.spotify.com/track/2RCbxyV1Fanhd44oJU0xHe"
   },
   {
     "id": 47,
-    "type": "volgorde_3",
-    "points": 3,
-    "timerSec": 90,
-    "round": "Fiske Sjakie 2026",
-    "question": "Zet deze 3 tracks op volgorde uit de playlist: Rhythm Of The Night, Uptown Girl, Girls Just Want to Have Fun.",
-    "answer": "Uptown Girl - Girls Just Want to Have Fun - Rhythm Of The Night",
+    "type": "dance_snelle_ronde",
+    "round": "Ronde 5: 90's, Dance & Hakken",
+    "points": 2,
+    "timerSec": 20,
+    "question": "Snelle ronde! Welke dance-knaller uit de lijst hoor je hier (20 seconden)?",
+    "answer": "Charly Lownoise - Hardcore Feelings",
     "options": [
-      "Girls Just Want to Have Fun - Uptown Girl - Rhythm Of The Night",
-      "Rhythm Of The Night - Girls Just Want to Have Fun - Uptown Girl",
-      "Uptown Girl - Rhythm Of The Night - Girls Just Want to Have Fun",
-      "Uptown Girl - Girls Just Want to Have Fun - Rhythm Of The Night"
+      "Whitney Houston - I Wanna Dance with Somebody (Who Loves Me)",
+      "Charly Lownoise - Hardcore Feelings",
+      "DJ Larita - Cheerio Summer Mix",
+      "Zout - Zoet"
+    ],
+    "images": [],
+    "audioCue": "00:45 - 01:05",
+    "spotifyUrl": "https://open.spotify.com/track/3hE8uQOjzxvIBXPH3mIS2V"
+  },
+  {
+    "id": 48,
+    "type": "dance_snelle_ronde",
+    "round": "Ronde 5: 90's, Dance & Hakken",
+    "points": 2,
+    "timerSec": 20,
+    "question": "Snelle ronde! Welke dance-knaller uit de lijst hoor je hier (20 seconden)?",
+    "answer": "Cascada - Everytime We Touch - Radio Edit",
+    "options": [
+      "Raymon Hermans - M'n Favoriet",
+      "Cascada - Everytime We Touch - Radio Edit",
+      "Justen de Wildt - Cheerio",
+      "Trafassi - Pum Pum (Sexy Body '07)"
+    ],
+    "images": [],
+    "audioCue": "00:45 - 01:05",
+    "spotifyUrl": "https://open.spotify.com/track/7JsVDwOfhQTvrMRJOJzNuv"
+  },
+  {
+    "id": 49,
+    "type": "dance_snelle_ronde",
+    "round": "Ronde 5: 90's, Dance & Hakken",
+    "points": 2,
+    "timerSec": 20,
+    "question": "Snelle ronde! Welke dance-knaller uit de lijst hoor je hier (20 seconden)?",
+    "answer": "Dune - Are You Ready to Fly - Radio Mix",
+    "options": [
+      "Dune - Are You Ready to Fly - Radio Mix",
+      "Paul Elstak - Luv U More",
+      "Shanice - I Love Your Smile",
+      "CeCe Peniston - Finally"
+    ],
+    "images": [],
+    "audioCue": "00:45 - 01:05",
+    "spotifyUrl": "https://open.spotify.com/track/6V9KsnGcteAK9BFG6SGkU4"
+  },
+  {
+    "id": 50,
+    "type": "dance_snelle_ronde",
+    "round": "Ronde 5: 90's, Dance & Hakken",
+    "points": 2,
+    "timerSec": 20,
+    "question": "Snelle ronde! Welke dance-knaller uit de lijst hoor je hier (20 seconden)?",
+    "answer": "Milk Inc. - Walk on Water - H2O Radio Mix",
+    "options": [
+      "Milk Inc. - Walk on Water - H2O Radio Mix",
+      "Nasty - Een Moment Zonder Jou",
+      "Django Wagner - Kali - Kali",
+      "2 Brothers On The 4th Floor - Come Take My Hand"
+    ],
+    "images": [],
+    "audioCue": "00:45 - 01:05",
+    "spotifyUrl": "https://open.spotify.com/track/6Phug5Bw0QShaFvRMeBVzZ"
+  },
+  {
+    "id": 51,
+    "type": "volgorde_3",
+    "round": "Finale: De Grote Finale",
+    "points": 3,
+    "timerSec": 60,
+    "question": "Zet deze 3 tracks in de exacte volgorde van de playlist: Rhythm Of The Night, Uptown Girl, Girls Just Want to Have Fun.",
+    "answer": "Uptown Girl → Girls Just Want to Have Fun → Rhythm Of The Night",
+    "options": [
+      "Uptown Girl → Girls Just Want to Have Fun → Rhythm Of The Night",
+      "Uptown Girl → Rhythm Of The Night → Girls Just Want to Have Fun",
+      "Girls Just Want to Have Fun → Uptown Girl → Rhythm Of The Night",
+      "Rhythm Of The Night → Girls Just Want to Have Fun → Uptown Girl"
     ],
     "images": [],
     "audioCue": "",
     "spotifyUrl": "https://open.spotify.com/track/5zA8vzDGqPl2AzZkEYQGKh"
   },
   {
-    "id": 48,
-    "type": "volgorde_3",
-    "points": 3,
-    "timerSec": 90,
-    "round": "Fiske Sjakie 2026",
-    "question": "Zet deze 3 tracks op volgorde uit de playlist: Pump Up The Jam, Mamma Mia, Conga!.",
-    "answer": "Mamma Mia - Conga! - Pump Up The Jam",
-    "options": [
-      "Pump Up The Jam - Conga! - Mamma Mia",
-      "Mamma Mia - Pump Up The Jam - Conga!",
-      "Mamma Mia - Conga! - Pump Up The Jam",
-      "Conga! - Mamma Mia - Pump Up The Jam"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/2TxCwUlqaOH3TIyJqGgR91"
-  },
-  {
-    "id": 49,
-    "type": "volgorde_3",
-    "points": 3,
-    "timerSec": 90,
-    "round": "Fiske Sjakie 2026",
-    "question": "Zet deze 3 tracks op volgorde uit de playlist: Blikkendag, Nobody Else - 2.0, Calling out your name - Live.",
-    "answer": "Nobody Else - 2.0 - Calling out your name - Live - Blikkendag",
-    "options": [
-      "Nobody Else - 2.0 - Blikkendag - Calling out your name - Live",
-      "Nobody Else - 2.0 - Calling out your name - Live - Blikkendag",
-      "Calling out your name - Live - Nobody Else - 2.0 - Blikkendag",
-      "Blikkendag - Calling out your name - Live - Nobody Else - 2.0"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/0wT75Em0j2PkWp7Ii6yIew"
-  },
-  {
-    "id": 50,
-    "type": "volgorde_3",
-    "points": 3,
-    "timerSec": 90,
-    "round": "Fiske Sjakie 2026",
-    "question": "Zet deze 3 tracks op volgorde uit de playlist: Llorando Se Fue (Lambada), Jouw Blik, M'n Favoriet.",
-    "answer": "Jouw Blik - M'n Favoriet - Llorando Se Fue (Lambada)",
-    "options": [
-      "Jouw Blik - M'n Favoriet - Llorando Se Fue (Lambada)",
-      "M'n Favoriet - Jouw Blik - Llorando Se Fue (Lambada)",
-      "Llorando Se Fue (Lambada) - M'n Favoriet - Jouw Blik",
-      "Jouw Blik - Llorando Se Fue (Lambada) - M'n Favoriet"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/3kkb0mHyZJTFGrzaUscnkh"
-  },
-  {
-    "id": 51,
-    "type": "volgorde_3",
-    "points": 3,
-    "timerSec": 90,
-    "round": "Fiske Sjakie 2026",
-    "question": "Zet deze 3 tracks op volgorde uit de playlist: Freed From Desire, I Follow Rivers x Meet Me Halfway - Medley Version, Come Take My Hand.",
-    "answer": "I Follow Rivers x Meet Me Halfway - Medley Version - Come Take My Hand - Freed From Desire",
-    "options": [
-      "Come Take My Hand - I Follow Rivers x Meet Me Halfway - Medley Version - Freed From Desire",
-      "Freed From Desire - Come Take My Hand - I Follow Rivers x Meet Me Halfway - Medley Version",
-      "I Follow Rivers x Meet Me Halfway - Medley Version - Freed From Desire - Come Take My Hand",
-      "I Follow Rivers x Meet Me Halfway - Medley Version - Come Take My Hand - Freed From Desire"
-    ],
-    "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/35CXS5il66nJkKjAiSzyQl"
-  },
-  {
     "id": 52,
     "type": "volgorde_3",
+    "round": "Finale: De Grote Finale",
     "points": 3,
-    "timerSec": 90,
-    "round": "Fiske Sjakie 2026",
-    "question": "Zet deze 3 tracks op volgorde uit de playlist: Save Me Tonight, New Religion, Just A Little (feat. Sam Harper).",
-    "answer": "New Religion - Just A Little (feat. Sam Harper) - Save Me Tonight",
+    "timerSec": 60,
+    "question": "Zet deze 3 tracks in de exacte volgorde van de playlist: Nobody Else - 2.0, Never Alone, King Of My Castle - Don Diablo Edit.",
+    "answer": "Never Alone → King Of My Castle - Don Diablo Edit → Nobody Else - 2.0",
     "options": [
-      "Save Me Tonight - Just A Little (feat. Sam Harper) - New Religion",
-      "New Religion - Save Me Tonight - Just A Little (feat. Sam Harper)",
-      "New Religion - Just A Little (feat. Sam Harper) - Save Me Tonight",
-      "Just A Little (feat. Sam Harper) - New Religion - Save Me Tonight"
+      "Never Alone → Nobody Else - 2.0 → King Of My Castle - Don Diablo Edit",
+      "King Of My Castle - Don Diablo Edit → Never Alone → Nobody Else - 2.0",
+      "Nobody Else - 2.0 → King Of My Castle - Don Diablo Edit → Never Alone",
+      "Never Alone → King Of My Castle - Don Diablo Edit → Nobody Else - 2.0"
     ],
     "images": [],
     "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/2Lb9ww5vZAnveWnrFQfAKR"
+    "spotifyUrl": "https://open.spotify.com/track/4cqiLvFRDuV8ClE61eMmZx"
   },
   {
     "id": 53,
     "type": "volgorde_3",
+    "round": "Finale: De Grote Finale",
     "points": 3,
-    "timerSec": 90,
-    "round": "Fiske Sjakie 2026",
-    "question": "Zet deze 3 tracks op volgorde uit de playlist: Mona Lisa, In Spanje, Zwoele Zomernachten.",
-    "answer": "In Spanje - Zwoele Zomernachten - Mona Lisa",
+    "timerSec": 60,
+    "question": "Zet deze 3 tracks in de exacte volgorde van de playlist: We Found Love x I Gotta Feeling, Levels x We Found Love - Medley, Cry (Just a Little).",
+    "answer": "Levels x We Found Love - Medley → Cry (Just a Little) → We Found Love x I Gotta Feeling",
     "options": [
-      "In Spanje - Mona Lisa - Zwoele Zomernachten",
-      "In Spanje - Zwoele Zomernachten - Mona Lisa",
-      "Zwoele Zomernachten - In Spanje - Mona Lisa",
-      "Mona Lisa - Zwoele Zomernachten - In Spanje"
+      "We Found Love x I Gotta Feeling → Cry (Just a Little) → Levels x We Found Love - Medley",
+      "Levels x We Found Love - Medley → Cry (Just a Little) → We Found Love x I Gotta Feeling",
+      "Cry (Just a Little) → Levels x We Found Love - Medley → We Found Love x I Gotta Feeling",
+      "Levels x We Found Love - Medley → We Found Love x I Gotta Feeling → Cry (Just a Little)"
     ],
     "images": [],
     "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/4opSg2AR63oSBkys9zq2qb"
+    "spotifyUrl": "https://open.spotify.com/track/0BNNTfDFYWAwvT5S9hzmTT"
   },
   {
     "id": 54,
     "type": "volgorde_3",
+    "round": "Finale: De Grote Finale",
     "points": 3,
-    "timerSec": 90,
-    "round": "Fiske Sjakie 2026",
-    "question": "Zet deze 3 tracks op volgorde uit de playlist: Stap Voor Stap, We like to Party! (The Vengabus) Six Flags, Are You Ready to Fly - Radio Mix.",
-    "answer": "We like to Party! (The Vengabus) Six Flags - Are You Ready to Fly - Radio Mix - Stap Voor Stap",
+    "timerSec": 60,
+    "question": "Zet deze 3 tracks in de exacte volgorde van de playlist: God is A DJ, Movin' To The Sun, Love Tonight (David Guetta Remix Edit).",
+    "answer": "Movin' To The Sun → Love Tonight (David Guetta Remix Edit) → God is A DJ",
     "options": [
-      "We like to Party! (The Vengabus) Six Flags - Are You Ready to Fly - Radio Mix - Stap Voor Stap",
-      "Are You Ready to Fly - Radio Mix - We like to Party! (The Vengabus) Six Flags - Stap Voor Stap",
-      "Stap Voor Stap - Are You Ready to Fly - Radio Mix - We like to Party! (The Vengabus) Six Flags",
-      "We like to Party! (The Vengabus) Six Flags - Stap Voor Stap - Are You Ready to Fly - Radio Mix"
+      "Movin' To The Sun → Love Tonight (David Guetta Remix Edit) → God is A DJ",
+      "Movin' To The Sun → God is A DJ → Love Tonight (David Guetta Remix Edit)",
+      "Love Tonight (David Guetta Remix Edit) → Movin' To The Sun → God is A DJ",
+      "God is A DJ → Love Tonight (David Guetta Remix Edit) → Movin' To The Sun"
     ],
     "images": [],
     "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/77j9HOrxUpWcjwra9jgvio"
+    "spotifyUrl": "https://open.spotify.com/track/25DgjoTlKK8KjstM4cZ8L2"
   },
   {
     "id": 55,
     "type": "volgorde_3",
+    "round": "Finale: De Grote Finale",
     "points": 3,
-    "timerSec": 90,
-    "round": "Fiske Sjakie 2026",
-    "question": "Zet deze 3 tracks op volgorde uit de playlist: Hardcore Feelings, Good to Go, Luv U More.",
-    "answer": "Good to Go - Luv U More - Hardcore Feelings",
+    "timerSec": 60,
+    "question": "Zet deze 3 tracks in de exacte volgorde van de playlist: Energie, Stap Voor Stap, Y Que Fue?.",
+    "answer": "Stap Voor Stap → Y Que Fue? → Energie",
     "options": [
-      "Luv U More - Good to Go - Hardcore Feelings",
-      "Hardcore Feelings - Luv U More - Good to Go",
-      "Good to Go - Hardcore Feelings - Luv U More",
-      "Good to Go - Luv U More - Hardcore Feelings"
+      "Y Que Fue? → Stap Voor Stap → Energie",
+      "Stap Voor Stap → Energie → Y Que Fue?",
+      "Stap Voor Stap → Y Que Fue? → Energie",
+      "Energie → Y Que Fue? → Stap Voor Stap"
     ],
     "images": [],
     "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/2RCbxyV1Fanhd44oJU0xHe"
+    "spotifyUrl": "https://open.spotify.com/track/11kUvSPQThp2rjB3tAs3W9"
   },
   {
     "id": 56,
     "type": "match_artiest_titel",
+    "round": "Finale: De Grote Finale",
     "points": 4,
-    "timerSec": 120,
-    "round": "Finale - Fiske Sjakie 2026",
-    "question": "Koppel artiest en track: A=W&W, B=Milk Inc., C=Jennifer Lopez, D=MC Miker & DJ Sven",
-    "answer": "A-Ritmo De La Noche (Vamos A La Playa), B-Walk on Water - H2O Radio Mix, C-Dance Again, D-Holiday Rap - Version 1986",
+    "timerSec": 90,
+    "question": "Koppel elke artiest aan het juiste nummer: 1=Speedy J | 2=Party Animals | 3=Charly Lownoise | 4=Charly Lownoise & Mental Theo",
+    "answer": "1=Pullover | 2=Have You Ever Been Mellow - Flamman & Abraxas Radio Mix | 3=Stars | 4=Wonderfull Days - Radio Edit",
     "options": [
-      "A-Ritmo De La Noche (Vamos A La Playa), B-Walk on Water - H2O Radio Mix, C-Dance Again, D-Holiday Rap - Version 1986",
-      "A-Walk on Water - H2O Radio Mix, B-Dance Again, C-Holiday Rap - Version 1986, D-Ritmo De La Noche (Vamos A La Playa)",
-      "A-Dance Again, B-Holiday Rap - Version 1986, C-Ritmo De La Noche (Vamos A La Playa), D-Walk on Water - H2O Radio Mix",
-      "A-Holiday Rap - Version 1986, B-Ritmo De La Noche (Vamos A La Playa), C-Walk on Water - H2O Radio Mix, D-Dance Again"
+      "1=Stars | 2=Wonderfull Days - Radio Edit | 3=Pullover | 4=Have You Ever Been Mellow - Flamman & Abraxas Radio Mix",
+      "1=Have You Ever Been Mellow - Flamman & Abraxas Radio Mix | 2=Stars | 3=Wonderfull Days - Radio Edit | 4=Pullover",
+      "1=Wonderfull Days - Radio Edit | 2=Pullover | 3=Have You Ever Been Mellow - Flamman & Abraxas Radio Mix | 4=Stars",
+      "1=Pullover | 2=Have You Ever Been Mellow - Flamman & Abraxas Radio Mix | 3=Stars | 4=Wonderfull Days - Radio Edit"
     ],
     "images": [],
     "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/3APyTiWzqQtT8vd0kRz6lo"
+    "spotifyUrl": "https://open.spotify.com/track/2a2r4065X3yXCTGQn2mTqD"
   },
   {
     "id": 57,
     "type": "match_artiest_titel",
+    "round": "Finale: De Grote Finale",
     "points": 4,
-    "timerSec": 120,
-    "round": "Finale - Fiske Sjakie 2026",
-    "question": "Koppel artiest en track: A=Cedric Gervais, B=Gregor Salto, C=2, D=Ian Asher",
-    "answer": "A-We Are Family, B-Para Voce, C-1, D-Let's Go (Magalenha)",
+    "timerSec": 90,
+    "question": "Koppel elke artiest aan het juiste nummer: 1=Milk Inc. | 2=Jennifer Lopez | 3=MC Miker & DJ Sven | 4=Bass Chaserz",
+    "answer": "1=Walk on Water - H2O Radio Mix | 2=Dance Again | 3=Holiday Rap - Version 1986 | 4=Acid Dream",
     "options": [
-      "A-We Are Family, B-Para Voce, C-1, D-Let's Go (Magalenha)",
-      "A-Para Voce, B-1, C-Let's Go (Magalenha), D-We Are Family",
-      "A-1, B-Let's Go (Magalenha), C-We Are Family, D-Para Voce",
-      "A-Let's Go (Magalenha), B-We Are Family, C-Para Voce, D-1"
+      "1=Holiday Rap - Version 1986 | 2=Acid Dream | 3=Walk on Water - H2O Radio Mix | 4=Dance Again",
+      "1=Walk on Water - H2O Radio Mix | 2=Dance Again | 3=Holiday Rap - Version 1986 | 4=Acid Dream",
+      "1=Dance Again | 2=Holiday Rap - Version 1986 | 3=Acid Dream | 4=Walk on Water - H2O Radio Mix",
+      "1=Acid Dream | 2=Walk on Water - H2O Radio Mix | 3=Dance Again | 4=Holiday Rap - Version 1986"
     ],
     "images": [],
     "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/0XxPbVN8z9kyqarkrsl43J"
+    "spotifyUrl": "https://open.spotify.com/track/6Phug5Bw0QShaFvRMeBVzZ"
   },
   {
     "id": 58,
     "type": "match_artiest_titel",
+    "round": "Finale: De Grote Finale",
     "points": 4,
-    "timerSec": 120,
-    "round": "Finale - Fiske Sjakie 2026",
-    "question": "Koppel artiest en track: A=Topic, B=The Sunclub, C=Ali B, D=Freddy Moreira",
-    "answer": "A-Sorry Papi, B-Fiesta De Los Tamborileros, C-Rampeneren, D-Kaolo Beat",
+    "timerSec": 90,
+    "question": "Koppel elke artiest aan het juiste nummer: 1=Gregor Salto | 2=2 | 3=Ian Asher | 4=DJ Matrix",
+    "answer": "1=Para Voce | 2=1 | 3=Let's Go (Magalenha) | 4=Sarà perché ti amo",
     "options": [
-      "A-Sorry Papi, B-Fiesta De Los Tamborileros, C-Rampeneren, D-Kaolo Beat",
-      "A-Fiesta De Los Tamborileros, B-Rampeneren, C-Kaolo Beat, D-Sorry Papi",
-      "A-Rampeneren, B-Kaolo Beat, C-Sorry Papi, D-Fiesta De Los Tamborileros",
-      "A-Kaolo Beat, B-Sorry Papi, C-Fiesta De Los Tamborileros, D-Rampeneren"
+      "1=Sarà perché ti amo | 2=Para Voce | 3=1 | 4=Let's Go (Magalenha)",
+      "1=Para Voce | 2=1 | 3=Let's Go (Magalenha) | 4=Sarà perché ti amo",
+      "1=1 | 2=Let's Go (Magalenha) | 3=Sarà perché ti amo | 4=Para Voce",
+      "1=Let's Go (Magalenha) | 2=Sarà perché ti amo | 3=Para Voce | 4=1"
     ],
     "images": [],
     "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/6AM517ngyZ0EDgnkCHXLgk"
+    "spotifyUrl": "https://open.spotify.com/track/3Qz9XrTxByFeNHxhArap5v"
   },
   {
     "id": 59,
     "type": "match_artiest_titel",
+    "round": "Finale: De Grote Finale",
     "points": 4,
-    "timerSec": 120,
-    "round": "Finale - Fiske Sjakie 2026",
-    "question": "Koppel artiest en track: A=Outliers, B=smashup, C=smashup, D=Honey Daze",
-    "answer": "A-Time After Time, B-Messy x Dreams, C-Mwaki x Espresso, D-Big Girls Don't Cry - House",
+    "timerSec": 90,
+    "question": "Koppel elke artiest aan het juiste nummer: 1=The Sunclub | 2=Ali B | 3=Freddy Moreira | 4=Outliers",
+    "answer": "1=Fiesta De Los Tamborileros | 2=Rampeneren | 3=Kaolo Beat | 4=That's The Way It Is",
     "options": [
-      "A-Time After Time, B-Messy x Dreams, C-Mwaki x Espresso, D-Big Girls Don't Cry - House",
-      "A-Messy x Dreams, B-Mwaki x Espresso, C-Big Girls Don't Cry - House, D-Time After Time",
-      "A-Mwaki x Espresso, B-Big Girls Don't Cry - House, C-Time After Time, D-Messy x Dreams",
-      "A-Big Girls Don't Cry - House, B-Time After Time, C-Messy x Dreams, D-Mwaki x Espresso"
+      "1=That's The Way It Is | 2=Fiesta De Los Tamborileros | 3=Rampeneren | 4=Kaolo Beat",
+      "1=Rampeneren | 2=Kaolo Beat | 3=That's The Way It Is | 4=Fiesta De Los Tamborileros",
+      "1=Fiesta De Los Tamborileros | 2=Rampeneren | 3=Kaolo Beat | 4=That's The Way It Is",
+      "1=Kaolo Beat | 2=That's The Way It Is | 3=Fiesta De Los Tamborileros | 4=Rampeneren"
     ],
     "images": [],
     "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/78f4MKZ8VI7CBrexqM3Aam"
+    "spotifyUrl": "https://open.spotify.com/track/47Qly9aQYXcqDH17aDoDin"
   },
   {
     "id": 60,
     "type": "match_artiest_titel",
+    "round": "Finale: De Grote Finale",
     "points": 4,
-    "timerSec": 120,
-    "round": "Finale - Fiske Sjakie 2026",
-    "question": "Koppel artiest en track: A=Nasty, B=Boney M., C=Rick Astley, D=Gordon",
-    "answer": "A-Een Moment Zonder Jou, B-Ma Baker, C-Never Gonna Give You Up - 2022 Remaster, D-Ik Bel Je Zomaar Even Op",
+    "timerSec": 90,
+    "question": "Koppel elke artiest aan het juiste nummer: 1=smashup | 2=smashup | 3=Honey Daze | 4=Mason Trent",
+    "answer": "1=Messy x Dreams | 2=Mwaki x Espresso | 3=Big Girls Don't Cry - House | 4=Truly Madly Deeply",
     "options": [
-      "A-Een Moment Zonder Jou, B-Ma Baker, C-Never Gonna Give You Up - 2022 Remaster, D-Ik Bel Je Zomaar Even Op",
-      "A-Ma Baker, B-Never Gonna Give You Up - 2022 Remaster, C-Ik Bel Je Zomaar Even Op, D-Een Moment Zonder Jou",
-      "A-Never Gonna Give You Up - 2022 Remaster, B-Ik Bel Je Zomaar Even Op, C-Een Moment Zonder Jou, D-Ma Baker",
-      "A-Ik Bel Je Zomaar Even Op, B-Een Moment Zonder Jou, C-Ma Baker, D-Never Gonna Give You Up - 2022 Remaster"
+      "1=Truly Madly Deeply | 2=Messy x Dreams | 3=Mwaki x Espresso | 4=Big Girls Don't Cry - House",
+      "1=Mwaki x Espresso | 2=Big Girls Don't Cry - House | 3=Truly Madly Deeply | 4=Messy x Dreams",
+      "1=Messy x Dreams | 2=Mwaki x Espresso | 3=Big Girls Don't Cry - House | 4=Truly Madly Deeply",
+      "1=Big Girls Don't Cry - House | 2=Truly Madly Deeply | 3=Messy x Dreams | 4=Mwaki x Espresso"
     ],
     "images": [],
     "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/2GqX3HmpznOfXWzreN6K57"
+    "spotifyUrl": "https://open.spotify.com/track/21YmCza3hFkHrEelIztj5j"
   }
 ]

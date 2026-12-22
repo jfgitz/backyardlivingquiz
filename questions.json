@@ -990,7 +990,7 @@
     "spotifyUrl": "https://open.spotify.com/track/7JsVDwOfhQTvrMRJOJzNuv"
   },
   {
-    "id": 56,
+       "id": 56,
     "type": "luistervraag",
     "round": "Finale: De Grote Finale",
     "points": 1,
@@ -1000,7 +1000,7 @@
     "options": [
       "John West - Cheerio",
       "Jeffrey Heesen - Cheerio",
-      "Rene Froger - Cheerio,
+      "Rene Froger - Cheerio",
       "Justen de Wildt - Cheerio"
     ],
     "images": [],

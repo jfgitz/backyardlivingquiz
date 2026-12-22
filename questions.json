@@ -26,9 +26,9 @@
     "question": "Welke artiest zingt de Nederlandse meezinger 'Van Brabant naar Bordeaux'?",
     "answer": "Frans Bauer",
     "options": [
-      "Senna",
-      "Sonny Wern",
-      "Seal",
+      "Donny",
+      "Rene Froger",
+      "Grad Damen",
       "Frans Bauer"
     ],
     "images": [],
@@ -47,7 +47,7 @@
       "Yes-R - Leipe Mocro Flavour - Remix",
       "2 Brothers On The 4th Floor - Never Alone",
       "2 Brothers On The 4th Floor - Come Take My Hand",
-      "Miami Sound Machine - Conga!"
+      "tiësto - The Business!"
     ],
     "images": [],
     "audioCue": "00:45 - 01:05",
@@ -81,9 +81,9 @@
     "answer": "Frenna",
     "options": [
       "Seal",
-      "Umur Anil Gokdag",
+      "Ali B",
       "Frenna",
-      "Whigfield"
+      "Pierre Kartner"
     ],
     "images": [],
     "audioCue": "00:25 - 00:45",
@@ -131,7 +131,7 @@
     "round": "Ronde 1: Gemixte Muziekronde",
     "points": 1,
     "timerSec": 30,
-    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "question": "Je hoort de eerste seconden van een nummer. Welke artiest en titel zijn dit?",
     "answer": "Ray Parker Jr. - Ghostbusters",
     "options": [
       "Ray Parker Jr. - Ghostbusters",
@@ -153,9 +153,9 @@
     "answer": "smashup - Levels x We Found Love - Medley",
     "options": [
       "smashup - Levels x We Found Love - Medley",
-      "Whitney Houston - How Will I Know",
-      "ABBA - Dancing Queen",
-      "Boney M. - Ma Baker"
+      "smashup - Levels x I Follow Rivers - Medley",
+      "smashup - Levels x Somebody that i used to Know - Medley",
+      "smashup - We Found Love x I Follow Rivers - Medley"
     ],
     "images": [],
     "audioCue": "00:00 - 00:25",
@@ -262,8 +262,8 @@
     "options": [
       "Django Wagner",
       "Def Rhymz",
-      "Alice Deejay",
-      "Whigfield"
+      "Jan Smit",
+      "Antoon"
     ],
     "images": [],
     "audioCue": "00:30 - 00:50",
@@ -281,7 +281,7 @@
       "Outliers - That's The Way It Is",
       "Rene Froger - Nobody Else - 2.0",
       "2 Brothers On The 4th Floor - Come Take My Hand",
-      "smashup - Levels x We Found Love - Medley"
+      "Don Diablo - King Of My Castle - Don Diablo Edit"
     ],
     "images": [],
     "audioCue": "00:45 - 01:05",
@@ -314,10 +314,10 @@
     "question": "Welk nummer hoor je hier van Robert van Hemert?",
     "answer": "Mona Lisa",
     "options": [
-      "Llorando Se Fue (Lambada)",
-      "Think of You - Radio Edit",
+      "Als de morgen is gekomen",
+      "Blikkendag",
       "Mona Lisa",
-      "Sound Of Fiesta (Vamos A La Playa) - [feat. Shaggy]"
+      "Houdini"
     ],
     "images": [],
     "audioCue": "00:20 - 00:40",
@@ -365,7 +365,7 @@
     "round": "Ronde 3: Gemixte Muziekronde",
     "points": 1,
     "timerSec": 30,
-    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "question": "Je hoort de eerste seconden van een nummer. Welke artiest en titel zijn dit?",
     "answer": "Miami Sound Machine - Conga!",
     "options": [
       "Miami Sound Machine - Conga!",
@@ -404,10 +404,10 @@
     "question": "Welke van deze 4 nummers komt van het album 'Thriller'?",
     "answer": "Michael Jackson - Wanna Be Startin' Somethin'",
     "options": [
-      "Ronnie Flex - Energie",
+      "Michael Jackson - Stranger in Moscow",
       "Michael Jackson - Wanna Be Startin' Somethin'",
-      "Ray Parker Jr. - Ghostbusters",
-      "Don Diablo - King Of My Castle - Don Diablo Edit"
+      "Michael Jackson - Ben",
+      "Michael Jackson - Earth Song"
     ],
     "images": [],
     "audioCue": "",
@@ -437,12 +437,12 @@
     "round": "Ronde 3: Gemixte Muziekronde",
     "points": 1,
     "timerSec": 25,
-    "question": "Welk nummer van Yves Berendse staat er?",
+    "question": "Welk nummer van Yves Berendse hoor je?",
     "answer": "Terug In De Tijd",
     "options": [
-      "Volare/ Piove - Live In Caprera",
-      "Fiesta De Los Tamborileros",
-      "Better Off Alone",
+      "Verlangen",
+      "Alleen met jou",
+      "Zin in jou",
       "Terug In De Tijd"
     ],
     "images": [],
@@ -455,12 +455,12 @@
     "round": "Ronde 3: Gemixte Muziekronde",
     "points": 3,
     "timerSec": 30,
-    "question": "Versie-valkuil! Welke uitvoering van 'Holiday Rap' (MC Miker & DJ Sven) staat er?",
+    "question": "Versie-valkuil! Welke uitvoering van 'Holiday Rap' (MC Miker & DJ Sven) hoor je?",
     "answer": "Version 1986",
     "options": [
       "Party Remix",
       "Version 1986",
-      "2004 Mash-Up",
+      "2034 Mash-Up",
       "Radio Edit"
     ],
     "images": [],
@@ -474,12 +474,12 @@
     "points": 2,
     "timerSec": 35,
     "question": "Op welk album staat het nummer 'Fairground' van Simply Red?",
-    "answer": "The Greatest Hits",
+    "answer": "Life",
     "options": [
-      "The Greatest Hits",
-      "Let's Go",
-      "Love For Sale",
-      "Bobbelen"
+      "Life",
+      "Let it Go",
+      "Beat It",
+      "bohemian rhapsody"
     ],
     "images": [],
     "audioCue": "",
@@ -491,7 +491,7 @@
     "round": "Ronde 3: Gemixte Muziekronde",
     "points": 1,
     "timerSec": 25,
-    "question": "Welke artiest zingt de Nederlandse meezinger 'Kadootje - Party DJ W Remix'?",
+    "question": "Welke artiest zingt de Nederlandse meezinger 'Kadootje?",
     "answer": "Jeffrey Heesen",
     "options": [
       "Nasty",
@@ -527,7 +527,7 @@
     "round": "Ronde 3: Gemixte Muziekronde",
     "points": 2,
     "timerSec": 30,
-    "question": "Uit welk decennium komt deze uitvoering van 'Better Off Alone' (Alice Deejay)?",
+    "question": "Uit welk decennium komt deze uitvoering van 'Better Off Alone'?",
     "answer": "1990's",
     "options": [
       "1980's",
@@ -545,13 +545,13 @@
     "round": "Ronde 4: Gemixte Muziekronde",
     "points": 2,
     "timerSec": 30,
-    "question": "In welk jaar werd deze versie van 'Never Gonna Give You Up - 2022 Remaster' door Rick Astley uitgebracht?",
-    "answer": "2021",
+    "question": "In welk jaar werd deze versie van 'Never Gonna Give You Up ?",
+    "answer": "1987",
     "options": [
-      "2017",
-      "2024",
-      "2019",
-      "2021"
+      "1977",
+      "1987",
+      "1997",
+      "2007"
     ],
     "images": [],
     "audioCue": "00:20 - 00:40",
@@ -563,7 +563,7 @@
     "round": "Ronde 4: Gemixte Muziekronde",
     "points": 1,
     "timerSec": 30,
-    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "question": "Je hoort de eerste seconden van een nummer. Welke artiest en titel zijn dit?",
     "answer": "Technotronic - Pump Up The Jam",
     "options": [
       "Ray Parker Jr. - Ghostbusters",
@@ -599,7 +599,7 @@
     "round": "Ronde 4: Gemixte Muziekronde",
     "points": 1,
     "timerSec": 25,
-    "question": "Welk nummer van Effe Serieus staat er?",
+    "question": "Welk nummer van Effe Serieus hoor je?",
     "answer": "Baila de Gasolina",
     "options": [
       "Save Me Tonight",
@@ -639,9 +639,9 @@
     "answer": "Mart Hoogkamer",
     "options": [
       "Mart Hoogkamer",
-      "House Of Pain",
+      "Gordon",
       "Frans Bauer",
-      "Justė"
+      "Jan Smit"
     ],
     "images": [],
     "audioCue": "00:30 - 00:50",
@@ -707,7 +707,7 @@
     "round": "Ronde 4: Gemixte Muziekronde",
     "points": 1,
     "timerSec": 30,
-    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "question": "Je hoort de eerste seconden van een nummer. Welke artiest en titel zijn dit?",
     "answer": "ABBA - Dancing Queen",
     "options": [
       "Simply Red - Fairground",
@@ -746,8 +746,8 @@
     "question": "Welk nummer van Raymon Hermans staat er?",
     "answer": "M'n Favoriet",
     "options": [
-      "Sorry Papi",
-      "Big Girls Don't Cry - House",
+      "Zwart Wit",
+      "Energie",
       "M'n Favoriet",
       "Zwoele Zomernachten"
     ],
@@ -764,10 +764,10 @@
     "question": "Op welk album staat het nummer 'How Will I Know' van Whitney Houston?",
     "answer": "Whitney Houston",
     "options": [
-      "Apologize x Titanium (Edit)",
+      "Apologize",
       "Whitney Houston",
       "Finally",
-      "Whitney"
+      "Whitney Wittewel"
     ],
     "images": [],
     "audioCue": "",
@@ -783,8 +783,8 @@
     "answer": "Gordon",
     "options": [
       "Gordon",
-      "The Sunclub",
-      "2 Brothers On The 4th Floor",
+      "Frans Duits",
+      "Frans Bauer",
       "Ronnie Flex"
     ],
     "images": [],
@@ -851,12 +851,12 @@
     "round": "Ronde 5: Gemixte Muziekronde",
     "points": 1,
     "timerSec": 30,
-    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "question": "Je hoort de eerste seconden van een nummer. Welke artiest en titel zijn dit?",
     "answer": "Madonna - Material Girl",
     "options": [
-      "Charly Lownoise - Stars",
-      "Luke Muzzic - Apologize x Titanium",
-      "La Fuente - Ratata",
+      "Madonna - Voque",
+      "Madonna - Holiday",
+      "Madonna - Like a Virgin",
       "Madonna - Material Girl"
     ],
     "images": [],
@@ -887,12 +887,12 @@
     "round": "Ronde 5: Gemixte Muziekronde",
     "points": 1,
     "timerSec": 25,
-    "question": "Welk nummer van Def Rhymz staat er?",
+    "question": "Welk nummer van Def Rhymz hoor je?",
     "answer": "Schudden",
     "options": [
       "Omlaag",
-      "Truly Madly Deeply",
-      "Pum Pum (Sexy Body '07)",
+      "Doekoe",
+      "Pump it",
       "Schudden"
     ],
     "images": [],
@@ -911,7 +911,7 @@
       "Flamman & Abraxas - Good to Go",
       "Get Into My Car - Get Outta My Dreams",
       "Jaden Bojsen - Let's Go",
-      "Stevie Wonder - Part-Time Lover - 12\" Version"
+      "Stevie Wonder - Part-Time Lover" Version"
     ],
     "images": [],
     "audioCue": "00:45 - 01:05",
@@ -923,7 +923,7 @@
     "round": "Finale: De Grote Finale",
     "points": 1,
     "timerSec": 30,
-    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "question": "Je hoort de eerste seconden van een nummer. Welke artiest en titel zijn dit?",
     "answer": "Righeira - Vamos a la Playa",
     "options": [
       "Kav Verhouzer - Stap Voor Stap",
@@ -944,10 +944,10 @@
     "question": "Snelle ronde! Welke dance-knaller hoor je hier (20 seconden)?",
     "answer": "Charly Lownoise - Hardcore Feelings",
     "options": [
-      "Whitney Houston - I Wanna Dance with Somebody (Who Loves Me)",
+      "Charly Lownoise - Wonderful Days",
       "Charly Lownoise - Hardcore Feelings",
-      "DJ Larita - Cheerio Summer Mix",
-      "Zout - Zoet"
+      "Charly Lownoise - Stars",
+      "Charly Lownoise - Fantasy World"
     ],
     "images": [],
     "audioCue": "00:45 - 01:05",
@@ -959,7 +959,7 @@
     "round": "Finale: De Grote Finale",
     "points": 1,
     "timerSec": 30,
-    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "question": "Je hoort de eerste seconden van een nummer. Welke artiest en titel zijn dit?",
     "answer": "MC Hammer - U Can't Touch This",
     "options": [
       "ABBA - Dancing Queen",
@@ -995,7 +995,7 @@
     "round": "Finale: De Grote Finale",
     "points": 1,
     "timerSec": 30,
-    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "question": "Je hoort de eerste seconden van een nummer. Welke artiest en titel zijn dit?",
     "answer": "DeBarge - Rhythm Of The Night",
     "options": [
       "Jaden Bojsen - Let's Go",
@@ -1031,7 +1031,7 @@
     "round": "Finale: De Grote Finale",
     "points": 1,
     "timerSec": 30,
-    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
+    "question": "Je hoort de eerste seconden van een nummer. Welke artiest en titel zijn dit?",
     "answer": "Vengaboys - We like to Party! (The Vengabus) Six Flags",
     "options": [
       "Vengaboys - We like to Party! (The Vengabus) Six Flags",
@@ -1063,20 +1063,20 @@
   },
   {
     "id": 60,
-    "type": "luistervraag",
-    "round": "Finale: De Grote Finale",
-    "points": 1,
+  "type": "mashup_jacht",
+    "round": "Ronde Gemixte Muziekronde",
+    "points": 3,
     "timerSec": 30,
-    "question": "Je hoort de eerste seconden van een nummer uit de playlist. Welke artiest en titel zijn dit?",
-    "answer": "Boney M. - Ma Baker",
+    "question": "Mash-up jacht! Welke van deze tracks is een mash-up?",
+    "answer": "smashup - We Found Love x I gotta Feeling",
     "options": [
-      "2 Brothers On The 4th Floor - Come Take My Hand",
-      "Topic - Sorry Papi",
-      "Boney M. - Ma Baker",
-      "Billy Joel - Uptown Girl"
+      "smashup - Levels x We Found Love",
+      "smashup - I gotta Feeling x I Follow Rivers",
+      "smashup - We Found Love x Levels",
+      "smashup - We Found Love x I gotta Feeling"
     ],
     "images": [],
-    "audioCue": "00:00 - 00:15",
-    "spotifyUrl": "https://open.spotify.com/track/1BqnZOkYJbvYLOhN0qPJDm"
+    "audioCue": "00:00 - 00:25",
+    "spotifyUrl": "https://open.spotify.com/track/3fzGNA2jCAhrb58ZgaCm45"
   }
 ]

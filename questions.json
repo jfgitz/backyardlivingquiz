@@ -1,21 +1,21 @@
 [
   {
     "id": 1,
-    "type": "album",
-    "round": "Ronde 1: Gemixte Muziekronde",
-    "points": 2,
-    "timerSec": 35,
-    "question": "Op welk album staat het nummer 'Karma Chameleon - Remastered 2002' van Culture Club?",
-    "answer": "Colour By Numbers (Remastered / Expanded Edition)",
+   "type": "mashup_jacht",
+    "round": "Ronde Gemixte Muziekronde",
+    "points": 3,
+    "timerSec": 60,
+    "question": "Mash-up jacht! Welke van deze tracks is de mash-up?",
+    "answer": "I Follow Rivers x Meet Me Halfway",
     "options": [
-      "Inner Child",
-      "That's The Way It Is",
-      "Colour By Numbers (Remastered / Expanded Edition)",
-      "Big Girls Don't Cry (House)"
+      "I Follow Rivers x Levels",
+      "I Follow Rivers x Meet Me Halfway",
+      "We Found Love x Levels",
+      "We Found Love x I gotta Feeling"
     ],
     "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/2wSAWEYUHkt92X4SBAPqZE"
+    "audioCue": "00:00 - 00:25",
+    "spotifyUrl": "https://open.spotify.com/track/35CXS5il66nJkKjAiSzyQl"
   },
   {
     "id": 2,

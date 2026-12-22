@@ -235,21 +235,21 @@
   },
   {
     "id": 14,
-    "type": "album",
+    "type": "dance_snelle_ronde",
     "round": "Ronde 2: Gemixte Muziekronde",
     "points": 2,
-    "timerSec": 35,
-    "question": "Op welk album staat het nummer 'Finally' van CeCe Peniston?",
-    "answer": "Finally",
+    "timerSec": 20,
+    "question": "Snelle ronde! Welke dance-knaller hoor je hier (20 seconden)?",
+    "answer": "Whitney Houston - How Will I Know",
     "options": [
-      "Pump Up The Jam",
-      "Cheerio",
-      "Finally",
-      "Jamaican (Bam Bam)"
+      "Outliers - That's The Way It Is",
+      "Madonna - Material Girl",
+      "Whitney Houston - How Will I Know",
+      "Senna - Kleine vogel"
     ],
     "images": [],
-    "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/0uqvSVhGgQTIdj9G51vhvv"
+    "audioCue": "00:45 - 01:05",
+    "spotifyUrl": "https://open.spotify.com/track/5tdKaKLnC4SgtDZ6RlWeal"
   },
   {
     "id": 15,
@@ -479,7 +479,7 @@
       "Life",
       "Let it Go",
       "Beat It",
-      "bohemian rhapsody"
+      "Bohemian rhapsody"
     ],
     "images": [],
     "audioCue": "",
@@ -510,16 +510,16 @@
     "points": 2,
     "timerSec": 20,
     "question": "Snelle ronde! Welke dance-knaller hoor je hier (20 seconden)?",
-    "answer": "Faithless - God is A DJ",
+    "answer": "La Fuente - Ratata",
     "options": [
-      "Michael Jackson - Wanna Be Startin' Somethin'",
-      "Faithless - God is A DJ",
-      "Jeffrey Heesen - Bailando",
-      "Mart Hoogkamer - In Spanje"
+      "La Fuente - RatjeRatje'",
+      "La Fuente - I Want You",
+      "La Fuente - Ratata",
+      "La Fuente - I Want More"
     ],
     "images": [],
     "audioCue": "00:45 - 01:05",
-    "spotifyUrl": "https://open.spotify.com/track/4exGSaz6lVTxxZVF1xVD4k"
+    "spotifyUrl": "https://open.spotify.com/track/3uN27f0O5xfPmEtw1JoroP"
   },
   {
     "id": 30,
@@ -743,7 +743,7 @@
     "round": "Ronde 5: Gemixte Muziekronde",
     "points": 1,
     "timerSec": 25,
-    "question": "Welk nummer van Raymon Hermans staat er?",
+    "question": "Welk nummer van Raymon Hermans hoor je?",
     "answer": "M'n Favoriet",
     "options": [
       "Zwart Wit",
@@ -815,7 +815,7 @@
     "round": "Ronde 5: Gemixte Muziekronde",
     "points": 2,
     "timerSec": 30,
-    "question": "Uit welk decennium komt deze uitvoering van 'Love Me Just a Little Bit More (Totally Hooked on You)' (Dolly Dots)?",
+    "question": "Uit welk decennium komt deze uitvoering van 'Love Me Just a Little Bit More (Dolly Dots)?",
     "answer": "1980's",
     "options": [
       "1980's",
@@ -924,16 +924,16 @@
     "points": 1,
     "timerSec": 30,
     "question": "Je hoort de eerste seconden van een nummer. Welke artiest en titel zijn dit?",
-    "answer": "Righeira - Vamos a la Playa",
+    "answer": "Elvis Crespo - Suavemente",
     "options": [
       "Kav Verhouzer - Stap Voor Stap",
       "Whitney Houston - How Will I Know",
       "Cyndi Lauper - Girls Just Want to Have Fun",
-      "Righeira - Vamos a la Playa"
+      "Elvis Crespo - Suavemente"
     ],
     "images": [],
     "audioCue": "00:00 - 00:15",
-    "spotifyUrl": "https://open.spotify.com/track/0fdKj0gnGKvwXFCEJBMcVh"
+    "spotifyUrl": "https://open.spotify.com/track/7cpFmkNmh3MM0WqXPSbs9f"
   },
   {
     "id": 53,
@@ -960,16 +960,16 @@
     "points": 1,
     "timerSec": 30,
     "question": "Je hoort de eerste seconden van een nummer. Welke artiest en titel zijn dit?",
-    "answer": "MC Hammer - U Can't Touch This",
+    "answer": "Rutger van Barneveld - Zwoele Zomernachten",
     "options": [
       "ABBA - Dancing Queen",
       "Rutger van Barneveld - Zwoele Zomernachten",
-      "Technotronic - Pump Up The Jam - Edit",
-      "MC Hammer - U Can't Touch This"
+      "Jeffrey Heesen - Bailando",
+      "Mart Hoogkamer - In Spanje"
     ],
     "images": [],
     "audioCue": "00:00 - 00:15",
-    "spotifyUrl": "https://open.spotify.com/track/1B75hgRqe7A4fwee3g3Wmu"
+    "spotifyUrl": "https://open.spotify.com/track/6gtGFybqydN4OMfy8M6M4b"
   },
   {
     "id": 55,
@@ -996,16 +996,16 @@
     "points": 1,
     "timerSec": 30,
     "question": "Je hoort de eerste seconden van een nummer. Welke artiest en titel zijn dit?",
-    "answer": "DeBarge - Rhythm Of The Night",
+    "answer": "Justen de Wildt - Cheerio",
     "options": [
-      "Jaden Bojsen - Let's Go",
-      "Cyndi Lauper - Girls Just Want to Have Fun",
-      "Zout - Zoet",
-      "DeBarge - Rhythm Of The Night"
+      "John West - Cheerio",
+      "Jeffrey Heesen - Cheerio",
+      "Rene Froger - Cheerio,
+      "Justen de Wildt - Cheerio"
     ],
     "images": [],
     "audioCue": "00:00 - 00:15",
-    "spotifyUrl": "https://open.spotify.com/track/5yGTQzYbEdY6B9RFZJypgt"
+    "spotifyUrl": "https://open.spotify.com/track/3L9mOOGtByXTKSQOyyko9o"
   },
   {
     "id": 57,

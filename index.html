@@ -806,6 +806,7 @@
     const tvDebug = document.getElementById("tvDebug");
     const joinUrl = `${window.location.origin}${window.location.pathname}?mode=team`;
     let questionBank = [];
+    let teamQuestionBank = [];
     let currentQuestionIndex = 0;
     let timerInterval = null;
     let teamTimerInterval = null;
@@ -836,14 +837,54 @@
     }
     function normalizeOptionsList(rawOptions) {
       if (Array.isArray(rawOptions)) {
-        return rawOptions.map((o) => String(o ?? "").trim());
+        return rawOptions.map((o) => {
+          if (o && typeof o === "object") {
+            return String(o.text ?? o.label ?? o.value ?? o.answer ?? o.title ?? "").trim();
+          }
+          return String(o ?? "").trim();
+        });
       }
       if (rawOptions && typeof rawOptions === "object") {
-        return LETTERS.map((letter) =>
-          String(rawOptions[letter] ?? rawOptions[letter.toLowerCase()] ?? "").trim()
-        ).filter((val, idx) => val.length > 0 || idx < 4);
+        return LETTERS.map((letter) => {
+          const val = rawOptions[letter] ?? rawOptions[letter.toLowerCase()];
+          if (val && typeof val === "object") {
+            return String(val.text ?? val.label ?? val.value ?? val.answer ?? val.title ?? "").trim();
+          }
+          return String(val ?? "").trim();
+        }).filter((val, idx) => val.length > 0 || idx < 4);
       }
       return [];
+    }
+    function extractOptionsFromSource(raw) {
+      if (!raw || typeof raw !== "object") return [];
+      const candidate =
+        raw.options ??
+        raw.choices ??
+        raw.answers ??
+        raw.opties ??
+        raw.antwoorden ??
+        raw.keuzes ??
+        null;
+      const list = normalizeOptionsList(candidate);
+      if (list.some(Boolean)) return list;
+      const byKeys = [
+        raw.A ?? raw.a ?? raw.optionA ?? raw.choiceA,
+        raw.B ?? raw.b ?? raw.optionB ?? raw.choiceB,
+        raw.C ?? raw.c ?? raw.optionC ?? raw.choiceC,
+        raw.D ?? raw.d ?? raw.optionD ?? raw.choiceD
+      ].map((v) => String(v ?? "").trim());
+      return byKeys.some(Boolean) ? byKeys : [];
+    }
+    function getOptionsForState(state) {
+      const direct = extractOptionsFromSource(state);
+      if (direct.some(Boolean)) return direct;
+      const matchById = teamQuestionBank.find((q) => String(q.id) === String(state?.id));
+      if (matchById?.options?.some(Boolean)) return matchById.options;
+      const qText = normalizeText(state?.question);
+      const matchByText = qText
+        ? teamQuestionBank.find((q) => normalizeText(q.question) === qText)
+        : null;
+      return matchByText?.options || [];
     }
     function getCorrectLetter(expected, options = []) {
       const list = normalizeOptionsList(options);
@@ -874,7 +915,7 @@
         answer: String(raw?.answer ?? ""),
         points: Number.isFinite(Number(raw?.points)) ? Number(raw.points) : 1,
         timerSec: Number.isFinite(Number(raw?.timerSec)) ? Number(raw.timerSec) : 30,
-        options: normalizeOptionsList(raw?.options),
+        options: extractOptionsFromSource(raw),
         images: Array.isArray(raw?.images) ? raw.images.map(String).filter(Boolean) : [],
         audioCue: String(raw?.audioCue ?? ""),
         spotifyUrl: String(raw?.spotifyUrl ?? "")
@@ -888,7 +929,6 @@
       const itemsToRender = interactive
         ? LETTERS.map((letter, idx) => ({ letter, text: options[idx] ?? "" }))
         : options.map((opt, i) => ({ letter: LETTERS[i] || String(i + 1), text: opt }));
-
       itemsToRender.forEach(({ letter, text }) => {
         const card = document.createElement("div");
         card.className = "tv-option-card";
@@ -1090,7 +1130,7 @@
       if (!state) return;
       const points = Number.isFinite(Number(state.points)) ? Number(state.points) : 1;
       const timerSec = Number.isFinite(Number(state.timerSec)) ? Number(state.timerSec) : 30;
-      const options = normalizeOptionsList(state.options);
+      const options = extractOptionsFromSource(state);
       const images = Array.isArray(state.images) ? state.images : [];
       document.getElementById("displayRound").textContent = state.round || "";
       document.getElementById("displayQuestion").textContent = state.question || "";
@@ -1290,6 +1330,20 @@
         const teamSubmissions = latestTeams?.[teamKey]?.submissions;
         return Boolean(teamSubmissions && teamSubmissions[String(questionId)]);
       }
+      loadQuestionsFromRepo("./questions.json")
+        .then(() => {
+          teamQuestionBank = questionBank;
+          if (latestState) {
+            const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
+            const isLobby = !latestState || view === "lobby";
+            if (!isLobby && !isSpecialTvView(view)) {
+              const fallbackOpts = getOptionsForState(latestState);
+              const locked = isQuestionLocked(latestState.id ?? null);
+              renderOptionCards(optionsBox, fallbackOpts, "grid", true, locked);
+            }
+          }
+        })
+        .catch(() => {});
       function applyTeamLockUi() {
         const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
         const isActiveQuestion = Boolean(latestState) && view === "question" && !isSpecialTvView(view);
@@ -1546,7 +1600,7 @@
           });
         }
         const locked = isLobby || isQuestionLocked(nextQuestionId);
-        const opts = isLobby ? [] : normalizeOptionsList(latestState.options);
+        const opts = isLobby ? [] : getOptionsForState(latestState);
         renderOptionCards(document.getElementById("teamOptionsBox"), opts, "grid", true, locked);
         const chosen = extractLetter(document.getElementById("teamAnswerInput").value);
         document.querySelectorAll(".letter-btn").forEach((b) => {

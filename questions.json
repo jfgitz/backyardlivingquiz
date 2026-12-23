@@ -114,12 +114,12 @@
     "points": 2,
     "timerSec": 30,
     "question": "In welk jaar werd deze versie van 'You Can Call Me Al' door Paul Simon uitgebracht?",
-    "answer": "2010",
+    "answer": "1986",
     "options": [
-      "2010",
-      "2006",
-      "2013",
-      "2012"
+      "1986",
+      "1996",
+      "1984",
+      "1994"
     ],
     "images": [],
     "audioCue": "00:20 - 00:40",

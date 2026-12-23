@@ -6,1780 +6,781 @@
   <title>Backyard Living Music Quiz</title>
   <style>
     :root {
-      --neon: #00f5d4;
-      --accent: #ff4fd8;
-      --bg: #141118;
-      --panel: rgba(12, 14, 24, 0.94);
+      --bg: #0b0d16;
+      --panel: #141118;
+      --panel-2: #1b1724;
+      --text: #f7f8ff;
+      --muted: #a6adc8;
+      --cyan: #00f5d4;
+      --magenta: #ff4fd8;
+      --gold: #ffd166;
+      --danger: #ff5c77;
+      --border: rgba(255, 255, 255, 0.14);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 2rem;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: #fff;
-      overflow-x: hidden;
-    }
-
-    body.mode-tv {
-      padding: 0;
       min-height: 100vh;
-      background: #0b0d16;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(0, 245, 212, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 18%, rgba(255, 79, 216, 0.14), transparent 42%),
+        var(--bg);
+      color: var(--text);
     }
 
-    .layout {
-      max-width: 1280px;
+    .wrap {
+      max-width: 1180px;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
+      padding: 20px;
     }
 
-    body.mode-tv .layout {
-      max-width: none;
-      width: 100vw;
-      min-height: 100vh;
-      gap: 0;
-    }
-
-    .active-banner {
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: clamp(1rem, 2.2vh, 2rem);
-      padding: clamp(1.5rem, 3.2vh, 3rem) clamp(1.75rem, 4vw, 4rem);
+    .card {
+      background: rgba(20, 17, 24, 0.92);
+      border: 1px solid var(--border);
       border-radius: 18px;
-      background: radial-gradient(circle at 50% 0%, rgba(0, 245, 212, 0.14), transparent 55%), var(--panel);
-      border: 2px solid rgba(0, 245, 212, 0.45);
-      box-shadow: 0 0 32px rgba(0, 245, 212, 0.12);
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    body.mode-tv .active-banner {
-      min-height: 100vh;
-      width: 100vw;
-      border-radius: 0;
-      border: none;
-      box-shadow: none;
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
-    .active-banner.is-visible { display: flex; }
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(0, 245, 212, 0.55);
+      background: rgba(0, 245, 212, 0.14);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-    .active-header {
+    .btn:hover:not(:disabled) {
+      background: rgba(0, 245, 212, 0.25);
+    }
+
+    .btn.secondary {
+      border-color: rgba(255, 79, 216, 0.55);
+      background: rgba(255, 79, 216, 0.14);
+    }
+
+    .btn.danger {
+      border-color: rgba(255, 92, 119, 0.65);
+      background: rgba(255, 92, 119, 0.16);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    input, select {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+
+    input { width: 100%; }
+
+    /* ===== TV MODUS ===== */
+    .tv-topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
     }
 
-    .tv-round {
-      font-size: clamp(1.1rem, 2vw, 1.85rem);
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--neon);
-      font-weight: 800;
-    }
-
-    .tv-meta {
-      display: flex;
-      gap: 0.9rem;
-      flex-wrap: wrap;
-    }
-
-    .badge-points,
-    .badge-timer {
-      padding: 0.55rem 1.25rem;
+    .tv-pill {
+      padding: 8px 14px;
       border-radius: 999px;
+      border: 1px solid rgba(0, 245, 212, 0.5);
+      background: rgba(0, 245, 212, 0.12);
       font-weight: 800;
-      font-size: clamp(1.15rem, 2.1vw, 1.85rem);
-      background: rgba(255, 255, 255, 0.14);
-      border: 2px solid rgba(255, 255, 255, 0.24);
+      font-size: 1.25rem;
     }
 
-    .badge-timer {
-      border-color: var(--accent);
-      color: #ffd6f5;
+    .tv-question-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 22px;
     }
 
-    .tv-question {
-      margin: auto 0;
-      font-size: clamp(2.1rem, 4.8vw, 4.5rem);
-      font-weight: 900;
-      line-height: 1.14;
-      text-wrap: balance;
+    .tv-question-layout.has-media {
+      grid-template-columns: 1fr minmax(180px, 260px);
+      gap: 28px;
     }
 
-    .tv-images {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
+    .tv-question-text {
+      font-size: clamp(1.8rem, 3.6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
     }
 
-    .tv-cover-img,
-    .tv-cover-fallback {
-      width: clamp(150px, 24vh, 270px);
+    .tv-neon-cover {
+      width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-      border-radius: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .tv-cover-fallback {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      border: 1px solid rgba(0, 245, 212, 0.55);
+      box-shadow: 0 0 24px rgba(255, 79, 216, 0.25);
+      background: #07080f;
     }
 
     .tv-options {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(0.85rem, 1.8vh, 1.4rem);
-      width: 100%;
+      gap: 14px;
     }
 
-    .team-panel .tv-options {
-      grid-template-columns: 1fr;
-      gap: 0.45rem;
-    }
-
-    .tv-option-card {
-      display: flex;
-      align-items: center;
-      gap: clamp(0.9rem, 1.6vw, 1.4rem);
-      padding: clamp(1rem, 2.2vh, 1.65rem) clamp(1.2rem, 2vw, 1.8rem);
+    .tv-option {
+      padding: 18px 20px;
       border-radius: 16px;
-      font-size: clamp(1.35rem, 2.6vw, 2.45rem);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-size: 1.35rem;
       font-weight: 700;
-      line-height: 1.18;
-      background: rgba(255, 255, 255, 0.09);
-      border: 2px solid rgba(255, 255, 255, 0.22);
-      min-height: clamp(74px, 12vh, 130px);
     }
 
-    .team-panel .tv-option-card {
-      min-height: 0;
-      padding: 0.55rem 0.8rem;
-      gap: 0.65rem;
-      font-size: 0.96rem;
-      line-height: 1.2;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    .tv-option.is-correct {
+      border-color: var(--cyan);
+      box-shadow: 0 0 22px rgba(0, 245, 212, 0.35);
     }
 
-    .team-panel .tv-option-card.is-locked {
-      cursor: not-allowed;
-      opacity: 0.72;
-    }
-
-    .team-panel .tv-option-card.is-selected {
-      border-color: var(--neon);
-      background: rgba(0, 245, 212, 0.24);
-      box-shadow: 0 0 0 2px rgba(0, 245, 212, 0.35), 0 0 18px rgba(0, 245, 212, 0.25);
-      transform: translateX(3px);
-    }
-
-    .opt-letter {
-      flex: 0 0 auto;
-      width: clamp(2.5rem, 4.4vw, 3.8rem);
-      height: clamp(2.5rem, 4.4vw, 3.8rem);
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: clamp(1.35rem, 2.4vw, 2.1rem);
-      color: #141118;
-      background: var(--neon);
-    }
-
-    .team-panel .opt-letter {
-      width: 1.75rem;
-      height: 1.75rem;
-      font-size: 0.95rem;
-      border-radius: 7px;
-    }
-
-    .team-panel .tv-option-card.is-selected .opt-letter {
-      background: #ffffff;
-      color: #0b0d16;
-    }
-
-    .letter-picker {
+    .tv-leaderboard {
+      margin-top: 20px;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.55rem;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
     }
 
-    .letter-btn {
-      padding: 0.95rem 0.5rem;
-      font-size: 1.3rem;
-      font-weight: 900;
+    .tv-team {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 14px;
       border-radius: 12px;
-      border: 2px solid rgba(255, 255, 255, 0.26);
-      background: rgba(255, 255, 255, 0.08);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
-    }
-
-    .letter-btn:disabled {
-      cursor: not-allowed;
-      opacity: 0.55;
-      transform: none;
-      box-shadow: none;
-    }
-
-    .letter-btn.is-selected {
-      border-color: #ffffff;
-      background: var(--neon);
-      color: #0b0d16;
-      box-shadow: 0 0 22px rgba(0, 245, 212, 0.65);
-      transform: translateY(-2px);
-    }
-
-    .btn-send-answer {
-      padding: 1.05rem 1.35rem;
-      font-size: 1.2rem;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      border-radius: 14px;
-      border: 2px solid var(--neon);
-      background: linear-gradient(135deg, rgba(0, 245, 212, 0.28), rgba(255, 79, 216, 0.25));
-      color: #ffffff;
-      box-shadow: 0 6px 24px rgba(0, 245, 212, 0.18);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
-    }
-
-    .btn-send-answer.is-ready {
-      background: linear-gradient(135deg, var(--neon), #7affea);
-      color: #0b0d16;
-      border-color: #ffffff;
-      box-shadow: 0 0 28px rgba(0, 245, 212, 0.55);
-      transform: scale(1.01);
-    }
-
-    .btn-send-answer:disabled {
-      cursor: not-allowed;
-      opacity: 0.55;
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.2);
-      color: rgba(255, 255, 255, 0.72);
-      box-shadow: none;
-      transform: none;
-    }
-
-    .tv-answer {
-      padding: clamp(1.1rem, 2.2vh, 1.7rem) clamp(1.4rem, 2.5vw, 2.2rem);
-      border-radius: 16px;
-      font-size: clamp(1.6rem, 3.4vw, 3rem);
-      font-weight: 900;
-      background: rgba(0, 245, 212, 0.18);
-      border: 3px solid var(--neon);
-      color: #b8fff4;
-    }
-
-    /* ================= TUSSENSTAND & PODIUM DIA'S ================= */
-    .tv-podium {
-      display: none;
-      position: relative;
-      overflow: hidden;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 1.2rem;
-      min-height: 76vh;
-      padding: 3rem 2rem;
-      border-radius: 24px;
-      background: var(--panel);
-      border: 3px solid rgba(255, 255, 255, 0.25);
-    }
-
-    body.mode-tv .tv-podium {
-      min-height: 100vh;
-      width: 100vw;
-      border-radius: 0;
-      border: none;
-    }
-
-    .tv-podium.is-visible { display: flex; }
-
-    .tv-podium.mode-standings {
-      background: radial-gradient(circle at 50% 10%, rgba(0, 245, 212, 0.22) 0%, rgba(255, 79, 216, 0.12) 45%, #111422 100%);
-      border-color: var(--neon);
-      box-shadow: 0 0 64px rgba(0, 245, 212, 0.22);
-    }
-
-    .standings-list {
-      width: 100%;
-      max-width: 1040px;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .standings-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding: 1.1rem 1.75rem;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: clamp(1.35rem, 2.6vw, 2.2rem);
-      font-weight: 800;
-    }
-
-    .standings-row.is-rank-1 {
-      background: linear-gradient(90deg, rgba(255, 215, 0, 0.3), rgba(255, 215, 0, 0.12));
-      border-color: #ffd700;
-      color: #fff3a1;
-      transform: scale(1.02);
-    }
-
-    .standings-row.is-rank-2 {
-      background: linear-gradient(90deg, rgba(229, 233, 240, 0.24), rgba(229, 233, 240, 0.08));
-      border-color: #dce2ec;
-    }
-
-    .standings-row.is-rank-3 {
-      background: linear-gradient(90deg, rgba(205, 127, 50, 0.26), rgba(205, 127, 50, 0.08));
-      border-color: #cd7f32;
-    }
-
-    .standings-pos {
-      color: var(--neon);
-      margin-right: 0.9rem;
-    }
-
-    .tv-podium.mode-rest {
-      background: linear-gradient(160deg, #1b1824 0%, #10131e 100%);
-      border-color: rgba(0, 245, 212, 0.45);
-    }
-
-    .rest-list {
-      width: 100%;
-      max-width: 960px;
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-    }
-
-    .rest-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 1.6rem;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: clamp(1.3rem, 2.4vw, 2rem);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
       font-weight: 700;
     }
 
-    .rest-rank {
-      color: var(--neon);
-      margin-right: 1rem;
+    /* ===== HOST MODUS (?mode=host) ===== */
+    .host-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
     }
 
-    .tv-podium.mode-third {
-      background: radial-gradient(circle at top, #5e3819 0%, #2a180a 60%, #140b04 100%);
-      border-color: #cd7f32;
-      box-shadow: 0 0 60px rgba(205, 127, 50, 0.35);
-    }
-
-    .tv-podium.mode-third .podium-badge {
-      background: linear-gradient(135deg, #f0b27a, #cd7f32, #8c4d18);
-      color: #1f0e02;
-    }
-
-    .tv-podium.mode-third .podium-name {
-      color: #f5c38f;
-      font-size: clamp(3rem, 7vw, 5.8rem);
-      text-shadow: 0 0 28px rgba(205, 127, 50, 0.55);
-    }
-
-    .tv-podium.mode-second {
-      background: radial-gradient(circle at 50% 20%, #8f98a6 0%, #3d4450 45%, #161920 100%);
-      border-color: #e5e9f0;
-      box-shadow: 0 0 90px rgba(229, 233, 240, 0.45), inset 0 0 60px rgba(255, 255, 255, 0.18);
-    }
-
-    .tv-podium.mode-second .podium-badge {
-      background: linear-gradient(135deg, #ffffff, #cfd6e0, #8a94a6, #f5f7fa);
-      color: #1b2029;
-      box-shadow: 0 0 32px rgba(255, 255, 255, 0.55);
-    }
-
-    .tv-podium.mode-second .podium-name {
-      color: #f5f8fc;
-      font-size: clamp(3.5rem, 8.2vw, 6.8rem);
-      letter-spacing: 0.02em;
-      text-shadow: 0 0 35px rgba(255, 255, 255, 0.75), 0 6px 18px rgba(0, 0, 0, 0.6);
-      animation: silverPulse 2.2s ease-in-out infinite;
-    }
-
-    @keyframes silverPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
-    }
-
-    .tv-podium.mode-first {
-      background: radial-gradient(circle at 50% 25%, #fff29a 0%, #f5c518 32%, #b8860b 68%, #4d3500 100%);
-      border: 6px solid #fff3a1;
-      color: #2b1a00;
-      box-shadow: 0 0 120px rgba(255, 215, 0, 0.8), inset 0 0 80px rgba(255, 250, 200, 0.45);
-    }
-
-    .tv-podium.mode-first .podium-badge {
-      background: linear-gradient(135deg, #fffbe0, #ffd700, #c89600, #fff4a8);
-      color: #2b1a00;
-      border: 2px solid #fffbe0;
-      box-shadow: 0 0 40px rgba(255, 240, 130, 0.9);
-      font-size: clamp(1.3rem, 2.5vw, 2rem);
-    }
-
-    .tv-podium.mode-first .podium-title {
-      color: #3a2300;
-      text-shadow: 0 2px 0 rgba(255, 250, 200, 0.8);
-    }
-
-    .tv-podium.mode-first .podium-name {
-      color: #241500;
-      font-size: clamp(4.2rem, 10.5vw, 9rem);
-      font-weight: 900;
-      line-height: 1.05;
-      text-transform: uppercase;
-      text-shadow:
-        0 3px 0 #fff4a3,
-        0 6px 24px rgba(255, 255, 255, 0.9),
-        0 10px 35px rgba(80, 50, 0, 0.45);
-      animation: goldBounce 1.4s ease-in-out infinite;
-    }
-
-    .tv-podium.mode-first .podium-score {
-      background: rgba(43, 26, 0, 0.85);
-      color: #ffd700;
-      border: 2px solid #fff4a3;
-    }
-
-    @keyframes goldBounce {
-      0%, 100% { transform: scale(1) rotate(-1deg); }
-      50% { transform: scale(1.07) rotate(1deg); }
-    }
-
-    .podium-badge {
-      padding: 0.6rem 1.8rem;
-      border-radius: 999px;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-size: clamp(1.1rem, 2vw, 1.5rem);
-      position: relative;
-      z-index: 2;
-    }
-
-    .podium-title {
-      margin: 0;
-      font-size: clamp(1.9rem, 3.8vw, 3.2rem);
-      font-weight: 800;
-      position: relative;
-      z-index: 2;
-    }
-
-    .podium-icon {
-      font-size: clamp(4rem, 9vw, 7rem);
-      line-height: 1;
-      position: relative;
-      z-index: 2;
-    }
-
-    .podium-name {
-      margin: 0.25rem 0;
-      font-weight: 900;
-      word-break: break-word;
-      position: relative;
-      z-index: 2;
-    }
-
-    .podium-score {
-      padding: 0.65rem 1.8rem;
-      border-radius: 999px;
-      font-size: clamp(1.5rem, 3vw, 2.4rem);
-      font-weight: 800;
-      background: rgba(255, 255, 255, 0.15);
-      position: relative;
-      z-index: 2;
-    }
-
-    .garland-row {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: space-around;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .garland-flag {
-      width: 0;
-      height: 0;
-      border-left: 24px solid transparent;
-      border-right: 24px solid transparent;
-      border-top: 44px solid #ffd700;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
-      animation: flagSway 2.2s ease-in-out infinite alternate;
-    }
-
-    .garland-flag:nth-child(even) {
-      border-top-color: #fff6b3;
-      animation-delay: 0.4s;
-    }
-
-    @keyframes flagSway {
-      from { transform: rotate(-6deg); }
-      to { transform: rotate(6deg); }
-    }
-
-    .confetti-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .confetti-piece {
-      position: absolute;
-      top: -20px;
-      width: 14px;
-      height: 22px;
-      opacity: 0.92;
-      border-radius: 3px;
-      animation: confettiFall linear infinite;
-    }
-
-    @keyframes confettiFall {
-      0% { transform: translateY(-20px) rotate(0deg); }
-      100% { transform: translateY(95vh) rotate(720deg); }
-    }
-
-    /* ================= LOBBY / TEAM / HOST ================= */
-    .tv-lobby,
-    .team-panel,
-    .host-panel {
-      display: none;
-      flex-direction: column;
-      gap: 1rem;
-      padding: 2rem;
-      border-radius: 18px;
-      background: var(--panel);
-      border: 2px solid rgba(255, 79, 216, 0.45);
-    }
-
-    body.mode-tv .tv-lobby {
-      min-height: 100vh;
-      width: 100vw;
-      border-radius: 0;
-      border: none;
-      justify-content: center;
-    }
-
-    .tv-lobby {
-      align-items: center;
-      text-align: center;
-    }
-
-    .tv-lobby.is-visible,
-    .team-panel.is-visible,
-    .host-panel.is-visible {
-      display: flex;
-    }
-
-    .qr-box {
-      padding: 1rem;
-      border-radius: 16px;
-      background: #fff;
-      color: #000;
-    }
-
-    .qr-url {
-      font-size: 1.15rem;
-      opacity: 0.85;
-      word-break: break-all;
-    }
-
-    .team-header-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-      padding: 0.7rem 0.95rem;
-      border-radius: 12px;
-      background: rgba(0, 245, 212, 0.12);
-      border: 1px solid rgba(0, 245, 212, 0.35);
-    }
-
-    .team-identity {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .team-meta-right {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .team-timer-pill {
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 900;
-      border: 1px solid var(--accent);
-      color: #ffd6f5;
-      background: rgba(255, 79, 216, 0.14);
-    }
-
-    .team-score-bar {
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: var(--neon);
-    }
-
-    .team-setup-box {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .team-panel input {
-      padding: 0.7rem 0.9rem;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-size: 1rem;
-    }
-
-    .team-question-box {
-      padding: 0.75rem 0.85rem;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.06);
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .team-panel .tv-round {
-      font-size: 0.82rem;
-    }
-
-    #teamQuestionLabel {
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1.25;
-    }
-
-    .team-status {
-      min-height: 1.2rem;
-      color: var(--neon);
-      font-weight: 700;
-      font-size: 0.98rem;
-      text-align: center;
-    }
-
-    .team-status.is-expired {
-      color: #ff9ce6;
-    }
-
-    .host-controls {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    button {
-      padding: 0.75rem 1.15rem;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    button:hover { border-color: var(--neon); }
-
-    .btn-small {
-      padding: 0.35rem 0.65rem;
-      font-size: 0.8rem;
-    }
-
-    .btn-standings { border-color: var(--neon); background: rgba(0, 245, 212, 0.18); color: #b8fff4; }
-    .btn-bronze { border-color: #cd7f32; background: rgba(205, 127, 50, 0.25); }
-    .btn-silver { border-color: #dce2ec; background: rgba(220, 226, 236, 0.22); }
-    .btn-gold { border-color: #ffd700; background: rgba(255, 215, 0, 0.28); color: #fff5a8; }
-
-    .btn-danger {
-      border-color: rgba(255, 79, 216, 0.6);
-      background: rgba(255, 79, 216, 0.16);
-    }
-
-    .btn-danger:hover { border-color: var(--accent); }
-
-    .host-preview,
-    .host-teams {
-      padding: 0.9rem 1.1rem;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-
-    .team-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.65rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      flex-wrap: wrap;
-    }
-
-    .team-row:last-child { border-bottom: 0; }
-
-    .team-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .tv-debug {
-      position: fixed;
-      right: 12px;
-      bottom: 10px;
-      z-index: 50;
-      padding: 0.35rem 0.65rem;
-      border-radius: 8px;
-      background: rgba(0, 0, 0, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: rgba(255, 255, 255, 0.78);
-      font-size: 0.78rem;
-      pointer-events: none;
-    }
-
-    @media (max-width: 900px) {
-      .tv-options {
+    @media (max-width: 860px) {
+      .host-grid,
+      .tv-question-layout.has-media {
         grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 720px) {
-      body { padding: 0.65rem; }
-      body.mode-tv { padding: 0; }
-      .team-panel {
-        padding: 0.85rem;
-        gap: 0.65rem;
-      }
+    .host-team-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
     }
+
+    /* ===== TEAM MOBIEL (?mode=team) ===== */
+    .team-wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .team-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .team-score-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    .team-timer-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 1px solid rgba(0, 245, 212, 0.55);
+      background: rgba(0, 245, 212, 0.14);
+      color: var(--cyan);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .team-timer-pill.is-urgent {
+      color: #fff;
+      background: rgba(255, 79, 216, 0.45);
+      border-color: #ff4fd8;
+      box-shadow: 0 0 18px rgba(255, 79, 216, 0.85);
+      animation: timerUrgentPulse 0.65s ease-in-out infinite alternate;
+    }
+
+    .team-timer-pill.is-locked {
+      opacity: 0.72;
+      border-color: rgba(255, 255, 255, 0.35);
+      animation: none;
+    }
+
+    @keyframes timerUrgentPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    .team-question-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .team-neon-thumb {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(0, 245, 212, 0.55);
+      box-shadow: 0 0 12px rgba(255, 79, 216, 0.35);
+      background: #07080f;
+    }
+
+    .team-question-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .team-options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .team-option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .team-option-btn.is-selected {
+      border-color: var(--cyan);
+      background: rgba(0, 245, 212, 0.18);
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.35);
+    }
+
+    .team-option-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .team-submit-btn {
+      width: 100%;
+      padding: 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 79, 216, 0.75);
+      background: linear-gradient(135deg, rgba(255, 79, 216, 0.35), rgba(0, 245, 212, 0.25));
+      color: #fff;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .team-submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .error-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 92, 119, 0.6);
+      background: rgba(255, 92, 119, 0.14);
+      color: #ffd6de;
+    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <main class="layout">
-    <section class="tv-lobby" id="tvLobby">
-      <h1 style="font-size:clamp(2.2rem,5vw,4.5rem);margin:0;">Backyard Living Music Quiz</h1>
-      <p style="font-size:clamp(1.2rem,2.2vw,1.8rem);margin:0;">Scan de QR-code met je telefoon, vul je teamnaam in en stuur jullie antwoorden door.</p>
-      <div id="tvQrContainer" class="qr-box"></div>
-      <div id="tvJoinUrl" class="qr-url"></div>
-    </section>
-
-    <section class="active-banner" id="tvBanner">
-      <div class="active-header">
-        <div id="displayRound" class="tv-round">Wachten op quiz...</div>
-        <div id="displayMeta" class="tv-meta"></div>
+  <div id="tvView" class="wrap hidden">
+    <div class="card">
+      <div class="tv-topbar">
+        <div>
+          <div class="muted" id="tvRoundLabel">Ronde 1 · Vraag 1</div>
+        </div>
+        <div class="tv-pill" id="tvTimer">30s</div>
       </div>
 
-      <h2 id="displayQuestion" class="tv-question">Klaar voor Backyard Living Music Quiz</h2>
+      <div class="tv-question-layout" id="tvQuestionLayout"></div>
+      <div class="tv-options" id="tvOptions"></div>
+      <div class="tv-leaderboard" id="tvLeaderboard"></div>
+      <div id="tvError" class="error-banner hidden"></div>
+    </div>
+  </div>
 
-      <div id="displayImages" class="tv-images" style="display:none;"></div>
-      <div id="displayOptions" class="tv-options" style="display:none;"></div>
-      <div id="displayAnswer" class="tv-answer" style="display:none;"></div>
-    </section>
-
-    <section class="tv-podium" id="tvPodium">
-      <div id="podiumGarland" class="garland-row" style="display:none;"></div>
-      <div id="podiumConfetti" class="confetti-layer" style="display:none;"></div>
-      <div id="podiumContent" style="position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:1.1rem;"></div>
-    </section>
-
-    <section class="team-panel" id="teamPanel">
-      <div class="team-header-bar">
-        <div class="team-identity" id="teamNameDisplay">Nog geen teamnaam</div>
-        <div class="team-meta-right">
-          <div class="team-timer-pill" id="teamTimerDisplay">--s</div>
-          <div class="team-score-bar" id="teamScoreDisplay">0 pt</div>
-          <button id="btnEditTeam" class="btn-small" type="button" style="display:none;">Wijzig</button>
+  <div id="hostView" class="wrap hidden">
+    <div class="card" style="margin-bottom: 16px;">
+      <div class="row" style="justify-content: space-between;">
+        <div>
+          <h2 style="margin: 0 0 4px;">Hostpaneel</h2>
+          <div class="muted" id="hostQuestionInfo">Vraag laden...</div>
+        </div>
+        <div class="row">
+          <select id="hostQuestionSelect" aria-label="Kies vraag"></select>
+          <button class="btn" id="hostPrevBtn">Vorige</button>
+          <button class="btn" id="hostNextBtn">Volgende</button>
+          <button class="btn secondary" id="hostCloseBtn">Antwoord sluiten</button>
+          <button class="btn" id="hostRevealBtn">Toon antwoord op TV</button>
+          <button class="btn danger" id="hostResetScoresBtn">Reset scores</button>
         </div>
       </div>
+    </div>
 
-      <div class="team-setup-box" id="teamSetupBox">
-        <label for="teamNameInput">Teamnaam</label>
-        <input id="teamNameInput" type="text" maxlength="40" placeholder="Bijv. De Muziekkenners" />
-        <button id="btnSaveTeam" type="button">Team opslaan</button>
+    <div class="host-grid">
+      <div class="card">
+        <h3 style="margin-top: 0;">Inzendingen &amp; punten</h3>
+        <div id="hostTeamsList"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top: 0;">Actieve vraag</h3>
+        <div id="hostQuestionPreview" class="muted"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="teamView" class="team-wrap hidden">
+    <div class="card" id="teamSetupCard" style="margin-bottom: 12px;">
+      <h3 style="margin: 0 0 8px;">Team aanmelden</h3>
+      <div class="row">
+        <input id="teamNameInput" type="text" placeholder="Bijv. De Achtertuin Legends" maxlength="32" />
+        <button class="btn" id="teamSaveBtn">Opslaan</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="team-header">
+        <div>
+          <div style="font-weight: 800;" id="teamNameDisplay">Team</div>
+          <div class="team-score-badge" id="teamScoreDisplay">0 pt</div>
+        </div>
+        <div class="team-timer-pill" id="teamTimerPill">30s</div>
       </div>
 
-      <div class="team-question-box">
-        <div id="teamRoundLabel" class="tv-round"></div>
-        <div id="teamQuestionLabel">Wachten op de quizmaster...</div>
-        <div id="teamOptionsBox" class="tv-options" style="display:none;"></div>
-      </div>
-
-      <div class="letter-picker" id="letterPicker" aria-label="Kies letter A, B, C of D">
-        <button type="button" class="letter-btn" data-letter="A">A</button>
-        <button type="button" class="letter-btn" data-letter="B">B</button>
-        <button type="button" class="letter-btn" data-letter="C">C</button>
-        <button type="button" class="letter-btn" data-letter="D">D</button>
-      </div>
-
-      <input id="teamAnswerInput" type="hidden" maxlength="40" />
-      <button id="btnSendAnswer" class="btn-send-answer" type="button">Antwoord versturen</button>
-      <div id="teamStatus" class="team-status"></div>
-    </section>
-
-    <section class="host-panel" id="hostPanel">
-      <h2>Quizmaster-bediening</h2>
-      <div class="host-controls">
-        <button id="btnShowLobby" type="button">QR-lobby tonen</button>
-        <button id="btnPrev" type="button">Vorige</button>
-        <button id="btnShowQ" type="button">Toon vraag op TV</button>
-        <button id="btnShowA" type="button">Toon antwoord</button>
-        <button id="btnNext" type="button">Volgende</button>
-        <button id="btnReloadJson" type="button">Herlaad questions.json</button>
-        <button id="btnResetTeams" class="btn-danger" type="button">Reset scores &amp; teams</button>
-      </div>
-
-      <div class="host-controls">
-        <button id="btnStandings20" class="btn-standings" type="button">Tussenstand na vraag 20</button>
-        <button id="btnStandings40" class="btn-standings" type="button">Tussenstand na vraag 40</button>
-      </div>
-
-      <div class="host-controls">
-        <button id="btnPodiumRest" type="button">Uitslag: Plek 4+</button>
-        <button id="btnPodiumThird" class="btn-bronze" type="button">Uitslag: 3e (Brons)</button>
-        <button id="btnPodiumSecond" class="btn-silver" type="button">Uitslag: 2e (Zilver)</button>
-        <button id="btnPodiumFirst" class="btn-gold" type="button">Uitslag: 1e (GOUD!)</button>
-      </div>
-
-      <div class="host-preview" id="hostPreview">Vragen laden...</div>
-      <div class="host-preview" id="hostSpotify">Spotify-link verschijnt bij een vraag.</div>
-      <div class="host-teams" id="hostTeams">Nog geen teamantwoorden binnen.</div>
-    </section>
-  </main>
-
-  <div class="tv-debug" id="tvDebug" style="display:none;"></div>
+      <div id="teamQuestionHeader"></div>
+      <div class="team-options" id="teamOptions"></div>
+      <button class="team-submit-btn" id="teamSubmitBtn">Versturen</button>
+      <div class="muted" id="teamLockStatus" style="margin-top: 10px; text-align: center;"></div>
+    </div>
+  </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import {
+      getDatabase, ref, onValue, set, update, get, remove
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    const firebaseConfig = {
-      databaseURL: "https://backyardlivingquiz-default-rtdb.europe-west1.firebasedatabase.app"
-    };
+    const DB_URL = "https://backyardlivingquiz-default-rtdb.europe-west1.firebasedatabase.app";
+    const BASE_PATH = "quizzes/backyardlivingquiz";
 
-    const app = initializeApp(firebaseConfig);
+    const app = initializeApp({ databaseURL: DB_URL });
     const db = getDatabase(app);
-    const stateRef = ref(db, "quizzes/backyardlivingquiz/state");
-    const teamsRef = ref(db, "quizzes/backyardlivingquiz/teams");
 
-    const LETTERS = ["A", "B", "C", "D"];
+    const stateRef = ref(db, `${BASE_PATH}/state`);
+    const teamsRef = ref(db, `${BASE_PATH}/teams`);
+    const awardedRef = ref(db, `${BASE_PATH}/awarded`);
+
+    const COVERS_DIR = "covers";
+    const NEON_POOL = [
+      `${COVERS_DIR}/neon-note.jpg`,
+      `${COVERS_DIR}/neon-drums.jpg`,
+      `${COVERS_DIR}/neon-radio.jpg`,
+      `${COVERS_DIR}/neon-phone.jpg`,
+      `${COVERS_DIR}/neon-guitar.jpg`
+    ];
+
+    function hashString(str) {
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = ((hash << 5) - hash) + str.charCodeAt(i);
+        hash |= 0;
+      }
+      return Math.abs(hash);
+    }
+
+    function normalizeCoverPath(path) {
+      if (!path) return null;
+      return String(path).replace(/^(?:\.\/)?(?:assets\/neon|covers)\//i, `${COVERS_DIR}/`);
+    }
+
+    function getQuestionNeonImage(question) {
+      if (!question) return null;
+      if (Array.isArray(question.images) && question.images.length > 0 && question.images[0]) {
+        return normalizeCoverPath(question.images[0]);
+      }
+      const key = String(question.id || question.prompt || "");
+      if (!key || NEON_POOL.length === 0) return null;
+      const h = hashString(key);
+      if (h % 10 >= 4) return null;
+      return NEON_POOL[h % NEON_POOL.length];
+    }
+
     const params = new URLSearchParams(window.location.search);
     const mode = params.get("mode") || "tv";
-    const isHost = mode === "host";
-    const isTeam = mode === "team";
-    const isTv = !isHost && !isTeam;
 
-    if (isTv) {
-      document.body.classList.add("mode-tv");
+    document.getElementById("tvView").classList.toggle("hidden", mode !== "tv");
+    document.getElementById("hostView").classList.toggle("hidden", mode !== "host");
+    document.getElementById("teamView").classList.toggle("hidden", mode !== "team");
+
+    let questions = [];
+    let currentState = {
+      questionIndex: 0,
+      timerSec: 30,
+      endsAt: null,
+      submissionsOpen: true,
+      revealAnswer: false
+    };
+    let teamsData = {};
+    let awardedData = {};
+    let selectedOption = null;
+
+    const STORAGE_TEAM_ID = "blq_team_id";
+    const STORAGE_TEAM_NAME = "blq_team_name";
+    let teamId = localStorage.getItem(STORAGE_TEAM_ID);
+    if (!teamId) {
+      teamId = "team_" + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem(STORAGE_TEAM_ID, teamId);
     }
 
-    const tvLobby = document.getElementById("tvLobby");
-    const tvBanner = document.getElementById("tvBanner");
-    const tvPodium = document.getElementById("tvPodium");
-    const podiumGarland = document.getElementById("podiumGarland");
-    const podiumConfetti = document.getElementById("podiumConfetti");
-    const podiumContent = document.getElementById("podiumContent");
-    const teamPanel = document.getElementById("teamPanel");
-    const hostPanel = document.getElementById("hostPanel");
-    const tvDebug = document.getElementById("tvDebug");
-
-    const joinUrl = `${window.location.origin}${window.location.pathname}?mode=team`;
-
-    let questionBank = [];
-    let currentQuestionIndex = 0;
-    let timerInterval = null;
-    let teamTimerInterval = null;
-    let latestState = null;
-    let latestTeams = {};
-    let lastRenderedQuestionId = null;
-    let lockedQuestionId = null;
-
-    function escapeHtml(value) {
-      return String(value ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
-
-    function normalizeText(str) {
-      return String(str || "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9\s-]/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-    }
-
-    function extractLetter(submitted) {
-      const cleaned = normalizeText(submitted).replace(/^[.:)\-\s]+|[.:)\-\s]+$/g, "");
-      const m = cleaned.match(/^([abcd])$/);
-      return m ? m[1].toUpperCase() : null;
-    }
-
-    function getCorrectLetter(expected, options = []) {
-      const exp = normalizeText(expected);
-      if (!exp || !Array.isArray(options)) return null;
-      const idx = options.findIndex((o) => normalizeText(o) === exp);
-      return idx >= 0 && idx < LETTERS.length ? LETTERS[idx] : null;
-    }
-
-    function getRemainingSeconds(state) {
-      if (!state || state.view === "lobby" || state.showLobby === true) return null;
-      const duration = Number(state.timerSec);
-      const startedAt = Number(state.timerStartedAt);
-      if (!Number.isFinite(duration) || duration <= 0 || !Number.isFinite(startedAt)) return null;
-      const elapsed = Math.floor((Date.now() - startedAt) / 1000);
-      return Math.max(0, duration - elapsed);
-    }
-
-    function getSpotifyLinkForQuestion(q) {
-      if (q?.spotifyUrl) return q.spotifyUrl;
-      const query = encodeURIComponent(q?.answer || q?.question || "Muziekquiz");
-      return `https://open.spotify.com/search/${query}`;
-    }
-
-    function normalizeQuestion(raw, idx = 0) {
-      return {
-        id: raw?.id ?? idx + 1,
-        type: String(raw?.type ?? "luistervraag"),
-        round: String(raw?.round ?? "Muziekquiz"),
-        question: String(raw?.question ?? ""),
-        answer: String(raw?.answer ?? ""),
-        points: Number.isFinite(Number(raw?.points)) ? Number(raw.points) : 1,
-        timerSec: Number.isFinite(Number(raw?.timerSec)) ? Number(raw.timerSec) : 30,
-        options: Array.isArray(raw?.options) ? raw.options.map(String) : [],
-        images: Array.isArray(raw?.images) ? raw.images.map(String).filter(Boolean) : [],
-        audioCue: String(raw?.audioCue ?? ""),
-        spotifyUrl: String(raw?.spotifyUrl ?? "")
-      };
-    }
-
-    function renderOptionCards(container, options, displayMode = "grid", interactive = false, isLocked = false) {
-      container.innerHTML = "";
-      const answerInput = document.getElementById("teamAnswerInput");
-      const currentLetter = interactive ? extractLetter(answerInput?.value || "") : null;
-
-      options.forEach((opt, i) => {
-        const letter = LETTERS[i] || String(i + 1);
-        const card = document.createElement("div");
-        card.className = "tv-option-card";
-        if (interactive && currentLetter === letter) {
-          card.classList.add("is-selected");
-        }
-        if (interactive && isLocked) {
-          card.classList.add("is-locked");
-        }
-        card.innerHTML = `<span class="opt-letter">${escapeHtml(letter)}</span><span>${escapeHtml(opt)}</span>`;
-        if (interactive && !isLocked) {
-          card.addEventListener("click", () => {
-            if (answerInput) {
-              answerInput.value = letter;
-              answerInput.dispatchEvent(new Event("input"));
-            }
-          });
-        }
-        container.appendChild(card);
-      });
-      container.style.display = options.length ? displayMode : "none";
-    }
-
-    function getSortedTeams() {
-      return Object.entries(latestTeams || {})
-        .map(([key, t]) => ({
-          key,
-          name: String(t?.name || key),
-          score: Number(t?.score || 0)
-        }))
-        .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
-    }
-
-    function buildGoldEffects() {
-      podiumGarland.innerHTML = Array.from({ length: 16 })
-        .map(() => `<div class="garland-flag"></div>`)
-        .join("");
-
-      const colors = ["#ffd700", "#fff4a3", "#ffbf00", "#ffea75", "#ffffff", "#d4a017"];
-      podiumConfetti.innerHTML = Array.from({ length: 70 })
-        .map(() => {
-          const left = (Math.random() * 100).toFixed(2);
-          const dur = (3.2 + Math.random() * 3.5).toFixed(2);
-          const delay = (Math.random() * -5).toFixed(2);
-          const color = colors[Math.floor(Math.random() * colors.length)];
-          return `<div class="confetti-piece" style="left:${left}%;background:${color};animation-duration:${dur}s;animation-delay:${delay}s;"></div>`;
-        })
-        .join("");
-    }
-
-    function isSpecialTvView(view) {
-      return typeof view === "string" && (view.startsWith("podium_") || view.startsWith("standings_"));
-    }
-
-    function updateTvDebug() {
-      if (!isTv || !tvDebug) return;
-      tvDebug.style.display = "block";
-      const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
-      const teamCount = Object.keys(latestTeams || {}).length;
-      const ts = latestState?.updatedAt ? new Date(Number(latestState.updatedAt)).toLocaleTimeString("nl-NL") : "-";
-      tvDebug.textContent = `TV · view=${view} · teams=${teamCount} · sync=${ts}`;
-    }
-
-    function renderStandingsView(afterQuestion) {
-      const sorted = getSortedTeams();
-      tvPodium.className = "tv-podium mode-standings is-visible";
-      podiumGarland.style.display = "none";
-      podiumConfetti.style.display = "none";
-
-      const leaderText = sorted.length
-        ? `Aan kop: ${escapeHtml(sorted[0].name)} (${sorted[0].score} pt)`
-        : "Nog geen scores binnen (testmodus)";
-
-      const rowsHtml = sorted.length
-        ? sorted
-            .map((t, i) => {
-              const rank = i + 1;
-              const medal = rank === 1 ? "👑 " : rank === 2 ? "🥈 " : rank === 3 ? "🥉 " : "";
-              const cls = rank === 1 ? "is-rank-1" : rank === 2 ? "is-rank-2" : rank === 3 ? "is-rank-3" : "";
-              return `
-                <div class="standings-row ${cls}">
-                  <div><span class="standings-pos">#${rank}</span>${medal}${escapeHtml(t.name)}</div>
-                  <div>${t.score} pt</div>
-                </div>
-              `;
-            })
-            .join("")
-        : `<div class="standings-row" style="justify-content:center;">Nog geen teams geregistreerd.</div>`;
-
-      podiumContent.innerHTML = `
-        <div class="podium-badge" style="background:rgba(0,245,212,0.2);color:var(--neon);">Tussenstand na vraag ${afterQuestion}</div>
-        <h2 class="podium-title">${leaderText}</h2>
-        <div class="standings-list">${rowsHtml}</div>
-      `;
-    }
-
-    function renderPodiumView(view) {
-      if (view === "standings_20") {
-        renderStandingsView(20);
-        return;
-      }
-      if (view === "standings_40") {
-        renderStandingsView(40);
-        return;
-      }
-
-      const sorted = getSortedTeams();
-      tvPodium.className = "tv-podium is-visible";
-      podiumGarland.style.display = "none";
-      podiumConfetti.style.display = "none";
-
-      if (view === "podium_rest") {
-        tvPodium.classList.add("mode-rest");
-        const rest = sorted.slice(3);
-        const rowsHtml = rest.length
-          ? rest
-              .map(
-                (t, i) => `
-                  <div class="rest-row">
-                    <div><span class="rest-rank">#${i + 4}</span>${escapeHtml(t.name)}</div>
-                    <div>${t.score} pt</div>
-                  </div>
-                `
-              )
-              .join("")
-          : `<div class="rest-row" style="justify-content:center;">Geen teams onder plek 3 (nog geen teams).</div>`;
-
-        podiumContent.innerHTML = `
-          <div class="podium-badge" style="background:rgba(0,245,212,0.2);color:var(--neon);">Einduitslag</div>
-          <h2 class="podium-title">Plek 4 en lager</h2>
-          <div class="rest-list">${rowsHtml}</div>
-        `;
-      } else if (view === "podium_third") {
-        tvPodium.classList.add("mode-third");
-        const t = sorted[2];
-        podiumContent.innerHTML = `
-          <div class="podium-icon">🥉</div>
-          <div class="podium-badge">3e plaats — Brons</div>
-          <h2 class="podium-name">${escapeHtml(t ? t.name : "Nog geen 3e plaats")}</h2>
-          <div class="podium-score">${t ? `${t.score} punten` : "0 punten (test)"}</div>
-        `;
-      } else if (view === "podium_second") {
-        tvPodium.classList.add("mode-second");
-        const t = sorted[1];
-        podiumContent.innerHTML = `
-          <div class="podium-icon">🥈</div>
-          <div class="podium-badge">✨ 2e plaats — ZILVER ✨</div>
-          <h2 class="podium-name">${escapeHtml(t ? t.name : "Nog geen 2e plaats")}</h2>
-          <div class="podium-score">${t ? `${t.score} punten` : "0 punten (test)"}</div>
-        `;
-      } else if (view === "podium_first") {
-        tvPodium.classList.add("mode-first");
-        podiumGarland.style.display = "flex";
-        podiumConfetti.style.display = "block";
-        buildGoldEffects();
-        const t = sorted[0];
-        podiumContent.innerHTML = `
-          <div class="podium-icon">👑🏆👑</div>
-          <div class="podium-badge">🎉 1E PLAATS — GOUDEN WINNAAR 🎉</div>
-          <h2 class="podium-name">${escapeHtml(t ? t.name : "Nog geen winnaar")}</h2>
-          <div class="podium-score">${t ? `${t.score} punten` : "0 punten (test)"}</div>
-        `;
-      }
-    }
-
-    function renderTvQr() {
-      const box = document.getElementById("tvQrContainer");
-      const label = document.getElementById("tvJoinUrl");
-      if (!box || !label) return;
-      label.textContent = joinUrl;
-
-      const img = document.createElement("img");
-      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(joinUrl)}`;
-      img.alt = "QR-code om als team mee te doen";
-      img.width = 320;
-      img.height = 320;
-      img.onerror = () => {
-        box.innerHTML = `<strong>Open op je telefoon:</strong><br>${escapeHtml(joinUrl)}`;
-      };
-      box.replaceChildren(img);
-    }
-
-    function syncTvVisibility(state) {
-      if (!isTv) return;
-      const view = state?.view || (state?.question && state?.showLobby !== true ? "question" : "lobby");
-      const showSpecial = isSpecialTvView(view);
-
-      tvLobby.classList.toggle("is-visible", view === "lobby");
-      tvBanner.classList.toggle("is-visible", !showSpecial && view === "question");
-      tvPodium.classList.toggle("is-visible", showSpecial);
-
-      if (view === "lobby") {
-        clearInterval(timerInterval);
-        renderTvQr();
-      } else if (showSpecial) {
-        clearInterval(timerInterval);
-        renderPodiumView(view);
-      }
-      updateTvDebug();
-    }
-
-    function startTvTimer(durationSec, startedAt) {
-      clearInterval(timerInterval);
-      const elapsed = startedAt ? Math.floor((Date.now() - Number(startedAt)) / 1000) : 0;
-      let remaining = Math.max(0, Number(durationSec || 0) - elapsed);
-
-      const timerEl = document.getElementById("displayTimer");
-      const paint = () => { if (timerEl) timerEl.textContent = `${remaining}s`; };
-      paint();
-
-      if (remaining <= 0) return;
-      timerInterval = setInterval(() => {
-        remaining -= 1;
-        paint();
-        if (remaining <= 0) clearInterval(timerInterval);
-      }, 1000);
-    }
-
-    function renderTvState(state) {
-      if (!state) return;
-
-      const points = Number.isFinite(Number(state.points)) ? Number(state.points) : 1;
-      const timerSec = Number.isFinite(Number(state.timerSec)) ? Number(state.timerSec) : 30;
-      const options = Array.isArray(state.options) ? state.options : [];
-      const images = Array.isArray(state.images) ? state.images : [];
-
-      document.getElementById("displayRound").textContent = state.round || "";
-      document.getElementById("displayQuestion").textContent = state.question || "";
-
-      document.getElementById("displayMeta").innerHTML = `
-        <span class="badge-points">${points === 1 ? "1 punt" : `${points} punten`}</span>
-        <span class="badge-timer" id="displayTimer">${timerSec}s</span>
-      `;
-
-      const imagesEl = document.getElementById("displayImages");
-      imagesEl.innerHTML = "";
-      images.forEach((src, i) => {
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = `Album / illustratie ${i + 1}`;
-        img.loading = "lazy";
-        img.className = "tv-cover-img";
-        img.onerror = () => {
-          img.replaceWith(Object.assign(document.createElement("div"), {
-            className: "tv-cover-fallback",
-            textContent: `Cover ${i + 1} niet gevonden`
-          }));
-        };
-        imagesEl.appendChild(img);
-      });
-      imagesEl.style.display = images.length ? "flex" : "none";
-
-      renderOptionCards(document.getElementById("displayOptions"), options, "grid", false, false);
-
-      const answerEl = document.getElementById("displayAnswer");
-      const correctLetter = getCorrectLetter(state.answer, options);
-      answerEl.textContent = state.showAnswer
-        ? (correctLetter ? `${correctLetter} — ${state.answer || ""}` : (state.answer || ""))
-        : "";
-      answerEl.style.display = state.showAnswer && state.answer ? "block" : "none";
-
-      startTvTimer(timerSec, state.timerStartedAt);
-    }
-
-    function renderHostQuestionPreview() {
-      const preview = document.getElementById("hostPreview");
-      const spotifyEl = document.getElementById("hostSpotify");
-      if (!preview) return;
-      if (!questionBank.length) {
-        preview.textContent = "Geen vragen gevonden in questions.json.";
-        if (spotifyEl) spotifyEl.textContent = "Geen Spotify-link beschikbaar.";
-        return;
-      }
-      const q = questionBank[currentQuestionIndex];
-      const qNumber = currentQuestionIndex + 1;
-      const correctLetter = getCorrectLetter(q.answer, q.options);
-      const letterText = correctLetter ? ` (Letter: <strong>${correctLetter}</strong>)` : "";
-      const optsHtml = q.options.length
-        ? q.options.map((o, i) => `${LETTERS[i]}: ${escapeHtml(o)}`).join(" | ")
-        : "-";
-      const milestoneTip = qNumber === 20 || qNumber === 40
-        ? `<br><span style="color:var(--neon);font-weight:700;">Tip: na deze vraag staat de tussenstand na vraag ${qNumber} klaar!</span>`
-        : "";
-      preview.innerHTML = `
-        <strong>Vraag ${qNumber} / ${questionBank.length}</strong> (${q.points} pt, ${q.timerSec}s)<br>
-        ${escapeHtml(q.question)}<br>
-        <em>Opties:</em> ${optsHtml}<br>
-        <em>Antwoord:</em> ${escapeHtml(q.answer)}${letterText}<br>
-        <em>Audio:</em> ${escapeHtml(q.audioCue || "-")}${milestoneTip}
-      `;
-      if (spotifyEl) {
-        const url = getSpotifyLinkForQuestion(q);
-        spotifyEl.innerHTML = `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--neon);font-weight:700;">Open nummer in Spotify</a>`;
-      }
-    }
-
-    function renderHostTeams() {
-      const el = document.getElementById("hostTeams");
+    function showTvError(msg) {
+      const el = document.getElementById("tvError");
       if (!el) return;
-      const entries = Object.entries(latestTeams || {});
-      if (!entries.length) {
-        el.textContent = "Nog geen teamantwoorden binnen.";
-        return;
+      el.textContent = msg;
+      el.classList.toggle("hidden", !msg);
+    }
+
+    async function loadQuestions() {
+      try {
+        const res = await fetch("./questions.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        questions = await res.json();
+        showTvError("");
+        populateHostSelector();
+        renderAll();
+      } catch (err) {
+        showTvError(`Kon questions.json niet laden (${err.message}).`);
       }
-      el.innerHTML = entries
-        .sort(([, a], [, b]) => Number(b?.score || 0) - Number(a?.score || 0))
-        .map(([key, t]) => {
-          const score = Number(t?.score || 0);
-          const statusLabel = t?.timedOut
-            ? "Te laat (geen punten)"
-            : (t?.submitted ? "Antwoord binnen" : "Wachten");
-          return `
-            <div class="team-row">
-              <div>
-                <strong>${escapeHtml(t.name || key)}</strong> — <span>${score} pt</span>
-                <div>Vraag ${escapeHtml(t.questionId ?? "-")}: ${escapeHtml(t.answer || "(nog geen antwoord)")}</div>
-              </div>
-              <div class="team-actions">
-                <span>${escapeHtml(statusLabel)}</span>
-                <button type="button" data-approve-team="${escapeHtml(key)}">+${escapeHtml(latestState?.points ?? 1)} pt</button>
-                <button type="button" class="btn-danger" data-delete-team="${escapeHtml(key)}">Verwijder</button>
-              </div>
+    }
+
+    function populateHostSelector() {
+      const sel = document.getElementById("hostQuestionSelect");
+      if (!sel || !questions.length) return;
+      sel.innerHTML = questions.map((q, idx) =>
+        `<option value="${idx}">Vraag ${idx + 1}: ${q.prompt.slice(0, 42)}</option>`
+      ).join("");
+      sel.value = String(currentState.questionIndex || 0);
+      sel.onchange = () => setQuestionIndex(Number(sel.value));
+    }
+
+    function getActiveQuestion() {
+      if (!questions.length) return null;
+      const idx = Math.max(0, Math.min(questions.length - 1, currentState.questionIndex || 0));
+      return questions[idx];
+    }
+
+    function getRemainingSec() {
+      if (typeof currentState.endsAt === "number") {
+        return Math.max(0, Math.ceil((currentState.endsAt - Date.now()) / 1000));
+      }
+      return Math.max(0, Number(currentState.timerSec ?? 0));
+    }
+
+    function updateTeamTimerPill(remainingSec, isClosed) {
+      const pill = document.getElementById("teamTimerPill");
+      if (!pill) return;
+      const safeSec = Math.max(0, Math.ceil(remainingSec ?? 0));
+      pill.textContent = isClosed ? "Gesloten" : `${safeSec}s`;
+      const isUrgent = !isClosed && safeSec > 0 && safeSec <= 5;
+      pill.classList.toggle("is-urgent", isUrgent);
+      pill.classList.toggle("is-locked", Boolean(isClosed) || safeSec === 0);
+    }
+
+    function renderTv(q, remainingSec) {
+      if (!q) return;
+      document.getElementById("tvRoundLabel").textContent =
+        `Ronde ${q.round || 1} · Vraag ${(currentState.questionIndex || 0) + 1}/${questions.length}`;
+      document.getElementById("tvTimer").textContent =
+        currentState.submissionsOpen === false || remainingSec <= 0 ? "Gesloten" : `${remainingSec}s`;
+
+      const layout = document.getElementById("tvQuestionLayout");
+      const src = getQuestionNeonImage(q);
+      layout.classList.toggle("has-media", Boolean(src));
+      layout.innerHTML = `
+        <div class="tv-question-text">${q.prompt}</div>
+        ${src ? `<img class="tv-neon-cover" src="${src}" alt="" loading="lazy" onerror="this.remove();this.parentElement.classList.remove('has-media');" />` : ""}
+      `;
+
+      const optsEl = document.getElementById("tvOptions");
+      optsEl.innerHTML = (q.options || []).map((opt, i) => {
+        const letter = ["A", "B", "C", "D"][i] || String(i + 1);
+        const isCorrect = currentState.revealAnswer && (q.answer === letter || q.answer === opt);
+        return `<div class="tv-option ${isCorrect ? "is-correct" : ""}">${letter}. ${opt}</div>`;
+      }).join("");
+
+      const lbEl = document.getElementById("tvLeaderboard");
+      const sorted = Object.entries(teamsData || {})
+        .map(([id, t]) => ({ id, name: t.name || id, score: Number(t.score || 0) }))
+        .sort((a, b) => b.score - a.score);
+
+      lbEl.innerHTML = sorted.map((t) =>
+        `<div class="tv-team"><span>${t.name}</span><span>${t.score} pt</span></div>`
+      ).join("");
+    }
+
+    function renderHost(q) {
+      if (!q) return;
+      const sel = document.getElementById("hostQuestionSelect");
+      if (sel) sel.value = String(currentState.questionIndex || 0);
+
+      document.getElementById("hostQuestionInfo").textContent =
+        `Vraag ${(currentState.questionIndex || 0) + 1}/${questions.length} · Inzendingen: ${currentState.submissionsOpen === false ? "GESLOTEN" : "OPEN"}`;
+
+      const coverSrc = getQuestionNeonImage(q) || "geen";
+      document.getElementById("hostQuestionPreview").innerHTML = `
+        <div style="font-weight:700;margin-bottom:6px;">${q.prompt}</div>
+        <div>Juiste antwoord (alleen host): <strong>${q.answer ?? "-"}</strong></div>
+        <div class="muted" style="margin-top:6px;">Neon-cover: ${coverSrc}</div>
+      `;
+
+      const qKey = String(q.id ?? currentState.questionIndex);
+      const listEl = document.getElementById("hostTeamsList");
+      const entries = Object.entries(teamsData || {});
+
+      listEl.innerHTML = entries.length ? entries.map(([id, t]) => {
+        const sub = t.submissions?.[qKey];
+        const alreadyAwarded = Boolean(awardedData?.[qKey]?.[id]);
+        const ansText = sub ? `${sub.answer} (vergrendeld)` : "Geen antwoord";
+        return `
+          <div class="host-team-row">
+            <div>
+              <strong>${t.name || id}</strong>
+              <div class="muted">${ansText} · ${t.score || 0} pt</div>
             </div>
-          `;
-        })
-        .join("");
+            <button class="btn" data-award-team="${id}" data-score="${t.score || 0}" ${alreadyAwarded ? "disabled" : ""}>
+              ${alreadyAwarded ? "Toegekend" : "+1 pt"}
+            </button>
+          </div>
+        `;
+      }).join("") : `<div class="muted">Nog geen teams aangemeld.</div>`;
 
-      el.querySelectorAll("[data-approve-team]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const key = btn.getAttribute("data-approve-team");
-          const team = latestTeams[key] || {};
-          const qId = latestState?.id ?? team.questionId ?? null;
-          const pts = Number.isFinite(Number(latestState?.points)) ? Number(latestState.points) : 1;
-          const awarded = Array.isArray(team.awardedQuestionIds) ? team.awardedQuestionIds : [];
-          const nextAwarded = qId !== null && !awarded.includes(qId) ? [...awarded, qId] : awarded;
-
-          await update(ref(db, `quizzes/backyardlivingquiz/teams/${key}`), {
-            score: Number(team.score || 0) + pts,
-            awardedQuestionIds: nextAwarded,
-            confirmed: true,
-            lastResult: "handmatig-goed"
-          });
-        });
-      });
-
-      el.querySelectorAll("[data-delete-team]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const key = btn.getAttribute("data-delete-team");
-          const name = latestTeams[key]?.name || key;
-          if (!window.confirm(`Team "${name}" verwijderen?`)) return;
-          await remove(ref(db, `quizzes/backyardlivingquiz/teams/${key}`));
-        });
+      listEl.querySelectorAll("[data-award-team]").forEach((btn) => {
+        btn.onclick = async () => {
+          const tid = btn.getAttribute("data-award-team");
+          const score = Number(btn.getAttribute("data-score") || 0);
+          const awardRef = ref(db, `${BASE_PATH}/awarded/${qKey}/${tid}`);
+          const snap = await get(awardRef);
+          if (snap.exists()) return;
+          await set(awardRef, true);
+          await update(ref(db, `${BASE_PATH}/teams/${tid}`), { score: score + 1 });
+        };
       });
     }
 
-    async function loadQuestionsFromRepo(url = "./questions.json") {
-      const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) throw new Error(`Kon ${url} niet laden (${res.status})`);
-      const data = await res.json();
-      if (!Array.isArray(data)) throw new Error("questions.json moet een array zijn");
-      questionBank = data.map(normalizeQuestion);
-      currentQuestionIndex = 0;
-      renderHostQuestionPreview();
-    }
+    function renderTeam(q, remainingSec) {
+      const savedName = localStorage.getItem(STORAGE_TEAM_NAME) || "";
+      document.getElementById("teamSetupCard").classList.toggle("hidden", Boolean(savedName));
+      document.getElementById("teamNameDisplay").textContent = savedName || "Team";
 
-    async function pushCurrentQuestionToTv(showAnswer = false) {
-      if (!questionBank.length) return;
-      const q = normalizeQuestion(questionBank[currentQuestionIndex], currentQuestionIndex);
-      await set(stateRef, {
-        view: "question",
-        id: q.id,
-        type: q.type,
-        round: q.round,
-        question: q.question,
-        answer: q.answer,
-        points: q.points,
-        timerSec: q.timerSec,
-        options: q.options,
-        images: q.images,
-        audioCue: q.audioCue,
-        spotifyUrl: q.spotifyUrl,
-        showLobby: false,
-        showAnswer: Boolean(showAnswer),
-        timerStartedAt: Date.now(),
-        updatedAt: Date.now()
+      const myTeam = teamsData?.[teamId] || {};
+      document.getElementById("teamScoreDisplay").textContent = `${Number(myTeam.score || 0)} pt`;
+
+      if (!q) return;
+      const qKey = String(q.id ?? currentState.questionIndex);
+      const existingSub = myTeam.submissions?.[qKey];
+      const alreadySubmitted = Boolean(existingSub);
+
+      const src = getQuestionNeonImage(q);
+      document.getElementById("teamQuestionHeader").innerHTML = `
+        <div class="team-question-row">
+          ${src ? `<img class="team-neon-thumb" src="${src}" alt="" loading="lazy" onerror="this.remove();" />` : ""}
+          <div class="team-question-text">${q.prompt}</div>
+        </div>
+      `;
+
+      const isClosed = currentState.submissionsOpen === false || remainingSec <= 0;
+      const locked = alreadySubmitted || isClosed;
+
+      const optionsEl = document.getElementById("teamOptions");
+      const letters = ["A", "B", "C", "D"];
+      optionsEl.innerHTML = (q.options || []).map((opt, i) => {
+        const letter = letters[i] || String(i + 1);
+        const activeAnswer = alreadySubmitted ? existingSub.answer : selectedOption;
+        const isSelected = activeAnswer === letter;
+        return `
+          <button class="team-option-btn ${isSelected ? "is-selected" : ""}" data-letter="${letter}" ${locked ? "disabled" : ""}>
+            ${letter}. ${opt}
+          </button>
+        `;
+      }).join("");
+
+      optionsEl.querySelectorAll(".team-option-btn").forEach((btn) => {
+        btn.onclick = () => {
+          if (locked) return;
+          selectedOption = btn.getAttribute("data-letter");
+          renderTeam(q, remainingSec);
+        };
       });
-    }
 
-    async function pushSpecialViewToTv(view) {
-      await set(stateRef, {
-        ...(latestState || {}),
-        view,
-        showLobby: false,
-        showAnswer: false,
-        updatedAt: Date.now()
-      });
-    }
+      const submitBtn = document.getElementById("teamSubmitBtn");
+      const statusEl = document.getElementById("teamLockStatus");
+      submitBtn.disabled = locked || (!alreadySubmitted && !selectedOption);
 
-    let teamKey = localStorage.getItem("blq_team_key");
-    if (!teamKey) {
-      teamKey = `team_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      localStorage.setItem("blq_team_key", teamKey);
-    }
-
-    onValue(teamsRef, (snap) => {
-      latestTeams = snap.val() || {};
-      if (isHost) renderHostTeams();
-      if (isTv && isSpecialTvView(latestState?.view)) {
-        renderPodiumView(latestState.view);
-      }
-      if (isTeam) {
-        const team = latestTeams?.[teamKey];
-        const score = Number(team?.score || 0);
-        const savedName = team?.name || localStorage.getItem("blq_team_name") || "";
-        document.getElementById("teamScoreDisplay").textContent = `${score} pt`;
-        if (savedName) {
-          document.getElementById("teamNameDisplay").textContent = savedName;
-        }
-      }
-      updateTvDebug();
-    });
-
-    if (isTeam) {
-      teamPanel.classList.add("is-visible");
-
-      const setupBox = document.getElementById("teamSetupBox");
-      const nameDisplay = document.getElementById("teamNameDisplay");
-      const editBtn = document.getElementById("btnEditTeam");
-      const nameInput = document.getElementById("teamNameInput");
-      const answerInput = document.getElementById("teamAnswerInput");
-      const sendBtn = document.getElementById("btnSendAnswer");
-      const statusEl = document.getElementById("teamStatus");
-      const timerEl = document.getElementById("teamTimerDisplay");
-      const optionsBox = document.getElementById("teamOptionsBox");
-      const letterBtns = Array.from(document.querySelectorAll(".letter-btn"));
-
-      function isQuestionLocked(questionId) {
-        if (questionId === null || questionId === undefined) return true;
-        if (lockedQuestionId === questionId) return true;
-        const teamSubmissions = latestTeams?.[teamKey]?.submissions;
-        return Boolean(teamSubmissions && teamSubmissions[String(questionId)]);
+      if (alreadySubmitted) {
+        submitBtn.textContent = "Verstuurd (vergrendeld)";
+        statusEl.textContent = `Antwoord ${existingSub.answer} definitief opgeslagen.`;
+      } else if (isClosed) {
+        submitBtn.textContent = "Tijd verstreken";
+        statusEl.textContent = "Inzendingen gesloten.";
+      } else {
+        submitBtn.textContent = "Versturen";
+        statusEl.textContent = selectedOption ? `Gekozen: ${selectedOption} (nog aanpasbaar)` : "Kies A, B, C of D.";
       }
 
-      function applyTeamLockUi() {
-        const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
-        const isActiveQuestion = Boolean(latestState) && view === "question" && !isSpecialTvView(view);
-        const qId = isActiveQuestion ? (latestState.id ?? null) : null;
-        const remaining = getRemainingSeconds(latestState);
-        const timeExpired = isActiveQuestion && remaining !== null && remaining <= 0;
-        const locked = !isActiveQuestion || isQuestionLocked(qId);
-
-        letterBtns.forEach((b) => {
-          b.disabled = locked || timeExpired;
-        });
-
-        optionsBox.querySelectorAll(".tv-option-card").forEach((card) => {
-          card.classList.toggle("is-locked", locked || timeExpired);
-        });
-
-        const chosen = extractLetter(answerInput.value);
-        if (!isActiveQuestion) {
-          sendBtn.disabled = true;
-          sendBtn.classList.remove("is-ready");
-          sendBtn.textContent = "Antwoord versturen";
-          timerEl.textContent = "--s";
-          return;
-        }
-
-        timerEl.textContent = remaining === null ? "--s" : `${remaining}s`;
-
-        if (locked) {
-          const teamSub = latestTeams?.[teamKey]?.submissions?.[String(qId)];
-          const lockedLetter = teamSub?.answer || chosen || "";
-          sendBtn.disabled = true;
-          sendBtn.classList.remove("is-ready");
-          sendBtn.textContent = lockedLetter ? `Antwoord ${lockedLetter} staat vast` : "Antwoord staat vast";
-          return;
-        }
-
-        if (timeExpired) {
-          sendBtn.disabled = true;
-          sendBtn.classList.remove("is-ready");
-          sendBtn.textContent = "Tijd verstreken";
-          statusEl.textContent = "Tijd is verstreken — te laat om nog te versturen (geen punten).";
-          statusEl.classList.add("is-expired");
-          return;
-        }
-
-        statusEl.classList.remove("is-expired");
-        sendBtn.disabled = false;
-        if (chosen) {
-          sendBtn.classList.add("is-ready");
-          sendBtn.textContent = `Antwoord ${chosen} versturen`;
-        } else {
-          sendBtn.classList.remove("is-ready");
-          sendBtn.textContent = "Antwoord versturen";
-        }
-      }
-
-      function applyTeamSetupState(savedName) {
-        const clean = String(savedName || "").trim();
-        if (clean) {
-          nameDisplay.textContent = clean;
-          setupBox.style.display = "none";
-          editBtn.style.display = "inline-block";
-        } else {
-          nameDisplay.textContent = "Nog geen teamnaam";
-          setupBox.style.display = "flex";
-          editBtn.style.display = "none";
-        }
-      }
-
-      const initialName = localStorage.getItem("blq_team_name") || "";
-      nameInput.value = initialName;
-      applyTeamSetupState(initialName);
-
-      editBtn.addEventListener("click", () => {
-        setupBox.style.display = "flex";
-        editBtn.style.display = "none";
-        nameInput.focus();
-      });
-
-      function syncLetterButtons(val) {
-        const chosen = extractLetter(val);
-        letterBtns.forEach((b) => b.classList.toggle("is-selected", b.dataset.letter === chosen));
-        optionsBox.querySelectorAll(".tv-option-card").forEach((card, idx) => {
-          card.classList.toggle("is-selected", LETTERS[idx] === chosen);
-        });
-        applyTeamLockUi();
-      }
-
-      letterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const qId = latestState?.id ?? null;
-          if (isQuestionLocked(qId)) return;
-          const remaining = getRemainingSeconds(latestState);
-          if (remaining !== null && remaining <= 0) return;
-          answerInput.value = btn.dataset.letter;
-          syncLetterButtons(btn.dataset.letter);
-        });
-      });
-
-      answerInput.addEventListener("input", () => syncLetterButtons(answerInput.value));
-
-      document.getElementById("btnSaveTeam").addEventListener("click", async () => {
-        const name = nameInput.value.trim();
-        if (!name) {
-          statusEl.textContent = "Vul eerst een teamnaam in.";
-          return;
-        }
-        localStorage.setItem("blq_team_name", name);
-        const currentTeam = latestTeams?.[teamKey] || {};
-        await update(ref(db, `quizzes/backyardlivingquiz/teams/${teamKey}`), {
-          name,
-          score: Number(currentTeam.score || 0),
-          awardedQuestionIds: Array.isArray(currentTeam.awardedQuestionIds) ? currentTeam.awardedQuestionIds : [],
-          updatedAt: Date.now()
-        });
-        applyTeamSetupState(name);
-        statusEl.textContent = "";
-      });
-
-      sendBtn.addEventListener("click", async () => {
-        const savedName = (localStorage.getItem("blq_team_name") || nameInput.value || "").trim();
-        if (!savedName) {
-          statusEl.textContent = "Vul eerst een teamnaam in.";
-          setupBox.style.display = "flex";
-          return;
-        }
-
-        const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
-        const isActiveQuestion = Boolean(latestState) && view === "question" && !isSpecialTvView(view);
-        if (!isActiveQuestion) {
-          statusEl.textContent = "Er is nu geen actieve vraag open.";
-          return;
-        }
-
-        const questionId = latestState?.id ?? null;
-        if (isQuestionLocked(questionId)) {
-          statusEl.textContent = "Je antwoord voor deze vraag staat al vast.";
-          return;
-        }
-
-        const remaining = getRemainingSeconds(latestState);
-        if (remaining !== null && remaining <= 0) {
-          const currentTeam = latestTeams?.[teamKey] || {};
-          await update(ref(db, `quizzes/backyardlivingquiz/teams/${teamKey}`), {
-            name: savedName,
-            questionId,
-            timedOut: true,
-            submittedAt: Date.now()
-          });
-          statusEl.textContent = "Tijd is verstreken — te laat met verzenden (geen punten).";
-          statusEl.classList.add("is-expired");
-          applyTeamLockUi();
-          return;
-        }
-
-        const chosenLetter = extractLetter(answerInput.value);
-        if (!chosenLetter) {
-          statusEl.textContent = "Tik eerst op A, B, C of D en druk daarna op Versturen.";
-          return;
-        }
-
-        localStorage.setItem("blq_team_name", savedName);
-        applyTeamSetupState(savedName);
-
-        const currentTeam = latestTeams?.[teamKey] || {};
-        const prevScore = Number(currentTeam.score || 0);
-        const awardedIds = Array.isArray(currentTeam.awardedQuestionIds) ? currentTeam.awardedQuestionIds : [];
-
-        lockedQuestionId = questionId;
-        await update(ref(db, `quizzes/backyardlivingquiz/teams/${teamKey}`), {
-          name: savedName,
-          questionId,
-          answer: chosenLetter,
-          score: prevScore,
-          awardedQuestionIds: awardedIds,
-          submitted: true,
-          timedOut: false,
-          submittedAt: Date.now(),
-          [`submissions/${questionId}`]: {
-            answer: chosenLetter,
-            submittedAt: Date.now()
-          }
-        });
-
-        statusEl.classList.remove("is-expired");
-        statusEl.textContent = `Antwoord ${chosenLetter} verstuurd en vastgezet.`;
-        applyTeamLockUi();
-      });
-
-      teamTimerInterval = setInterval(() => {
-        applyTeamLockUi();
-      }, 500);
+      updateTeamTimerPill(remainingSec, isClosed);
     }
 
-    if (isHost) {
-      hostPanel.classList.add("is-visible");
-      loadQuestionsFromRepo("./questions.json").catch((err) => {
-        document.getElementById("hostPreview").textContent = err.message;
-      });
-
-      document.getElementById("btnShowLobby").addEventListener("click", async () => {
-        await set(stateRef, {
-          ...(latestState || {}),
-          view: "lobby",
-          showLobby: true,
-          showAnswer: false,
-          updatedAt: Date.now()
-        });
-      });
-
-      document.getElementById("btnPrev").addEventListener("click", () => {
-        if (!questionBank.length) return;
-        currentQuestionIndex = (currentQuestionIndex - 1 + questionBank.length) % questionBank.length;
-        renderHostQuestionPreview();
-      });
-
-      document.getElementById("btnNext").addEventListener("click", () => {
-        if (!questionBank.length) return;
-        currentQuestionIndex = (currentQuestionIndex + 1) % questionBank.length;
-        renderHostQuestionPreview();
-      });
-
-      document.getElementById("btnShowQ").addEventListener("click", () => pushCurrentQuestionToTv(false));
-      document.getElementById("btnShowA").addEventListener("click", () => pushCurrentQuestionToTv(true));
-      document.getElementById("btnReloadJson").addEventListener("click", () => {
-        loadQuestionsFromRepo("./questions.json").catch((err) => {
-          document.getElementById("hostPreview").textContent = err.message;
-        });
-      });
-      document.getElementById("btnResetTeams").addEventListener("click", async () => {
-        if (!window.confirm("Alle teams en scores wissen?")) return;
-        await set(teamsRef, {});
-      });
-
-      document.getElementById("btnStandings20").addEventListener("click", () => pushSpecialViewToTv("standings_20"));
-      document.getElementById("btnStandings40").addEventListener("click", () => pushSpecialViewToTv("standings_40"));
-
-      document.getElementById("btnPodiumRest").addEventListener("click", () => pushSpecialViewToTv("podium_rest"));
-      document.getElementById("btnPodiumThird").addEventListener("click", () => pushSpecialViewToTv("podium_third"));
-      document.getElementById("btnPodiumSecond").addEventListener("click", () => pushSpecialViewToTv("podium_second"));
-      document.getElementById("btnPodiumFirst").addEventListener("click", () => pushSpecialViewToTv("podium_first"));
+    function renderAll() {
+      const q = getActiveQuestion();
+      const remainingSec = getRemainingSec();
+      if (mode === "tv") renderTv(q, remainingSec);
+      if (mode === "host") renderHost(q);
+      if (mode === "team") renderTeam(q, remainingSec);
     }
+
+    document.getElementById("teamSaveBtn").onclick = async () => {
+      const input = document.getElementById("teamNameInput");
+      const name = input.value.trim();
+      if (!name) return;
+      localStorage.setItem(STORAGE_TEAM_NAME, name);
+      await update(ref(db, `${BASE_PATH}/teams/${teamId}`), { name });
+      renderAll();
+    };
+
+    document.getElementById("teamSubmitBtn").onclick = async () => {
+      const q = getActiveQuestion();
+      if (!q || !selectedOption) return;
+      const remainingSec = getRemainingSec();
+      if (currentState.submissionsOpen === false || remainingSec <= 0) return;
+
+      const qKey = String(q.id ?? currentState.questionIndex);
+      const subRef = ref(db, `${BASE_PATH}/teams/${teamId}/submissions/${qKey}`);
+      const snap = await get(subRef);
+      if (snap.exists()) return;
+
+      await set(subRef, { answer: selectedOption, submittedAt: Date.now() });
+      renderAll();
+    };
+
+    async function setQuestionIndex(nextIdx) {
+      const clamped = Math.max(0, Math.min(questions.length - 1, nextIdx));
+      const duration = Number(questions[clamped]?.durationSec || 30);
+      selectedOption = null;
+      await update(stateRef, {
+        questionIndex: clamped,
+        timerSec: duration,
+        endsAt: Date.now() + duration * 1000,
+        submissionsOpen: true,
+        revealAnswer: false
+      });
+    }
+
+    document.getElementById("hostPrevBtn").onclick = () => setQuestionIndex((currentState.questionIndex || 0) - 1);
+    document.getElementById("hostNextBtn").onclick = () => setQuestionIndex((currentState.questionIndex || 0) + 1);
+    document.getElementById("hostCloseBtn").onclick = () => {
+      const q = getActiveQuestion();
+      update(stateRef, {
+        submissionsOpen: false,
+        lockedQuestionId: String(q?.id ?? currentState.questionIndex),
+        lockedAt: Date.now()
+      });
+    };
+    document.getElementById("hostRevealBtn").onclick = () => {
+      update(stateRef, { revealAnswer: !currentState.revealAnswer });
+    };
+    document.getElementById("hostResetScoresBtn").onclick = async () => {
+      const ok = window.confirm("Alle teamscores en toegekende punten resetten?");
+      if (!ok) return;
+      await remove(awardedRef);
+      const updates = {};
+      Object.keys(teamsData || {}).forEach((tid) => {
+        updates[`${tid}/score`] = 0;
+        updates[`${tid}/submissions`] = null;
+      });
+      if (Object.keys(updates).length) {
+        await update(teamsRef, updates);
+      }
+    };
 
     onValue(stateRef, (snap) => {
-      latestState = snap.val();
-      syncTvVisibility(latestState);
-
-      if (isTv && latestState && (latestState.view === "question" || (!latestState.view && latestState.showLobby !== true))) {
-        renderTvState(latestState);
+      if (snap.exists()) {
+        const prevIdx = currentState.questionIndex;
+        currentState = { ...currentState, ...snap.val() };
+        if (prevIdx !== currentState.questionIndex) selectedOption = null;
       }
-
-      if (isTeam) {
-        const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
-        const isLobby = !latestState || view === "lobby";
-
-        if (isSpecialTvView(view)) {
-          document.getElementById("teamRoundLabel").textContent = view.startsWith("standings_")
-            ? "Tussenstand"
-            : "Prijsuitreiking";
-          document.getElementById("teamQuestionLabel").textContent = "Kijk op het grote scherm voor de stand!";
-          document.getElementById("teamOptionsBox").style.display = "none";
-          document.getElementById("teamTimerDisplay").textContent = "--s";
-          document.querySelectorAll(".letter-btn").forEach((b) => { b.disabled = true; });
-          const sendBtn = document.getElementById("btnSendAnswer");
-          sendBtn.disabled = true;
-          sendBtn.classList.remove("is-ready");
-          sendBtn.textContent = "Antwoord versturen";
-          return;
-        }
-
-        document.getElementById("teamRoundLabel").textContent = isLobby ? "Lobby" : (latestState.round || "");
-        document.getElementById("teamQuestionLabel").textContent = isLobby
-          ? "Wachten tot de quizmaster de eerste vraag start..."
-          : (latestState.question || "");
-
-        const nextQuestionId = isLobby ? null : (latestState.id ?? null);
-        if (nextQuestionId !== lastRenderedQuestionId) {
-          lastRenderedQuestionId = nextQuestionId;
-          const answerInput = document.getElementById("teamAnswerInput");
-          const existingSub = nextQuestionId !== null
-            ? latestTeams?.[teamKey]?.submissions?.[String(nextQuestionId)]?.answer || ""
-            : "";
-          answerInput.value = existingSub;
-          document.getElementById("teamStatus").textContent = existingSub
-            ? `Antwoord ${existingSub} staat vast.`
-            : "";
-          document.getElementById("teamStatus").classList.remove("is-expired");
-          document.querySelectorAll(".letter-btn").forEach((b) => {
-            b.classList.toggle("is-selected", b.dataset.letter === existingSub);
-          });
-        }
-
-        const locked = isLobby || isQuestionLocked(nextQuestionId);
-        const opts = isLobby || !Array.isArray(latestState.options) ? [] : latestState.options;
-        renderOptionCards(document.getElementById("teamOptionsBox"), opts, "grid", true, locked);
-
-        const chosen = extractLetter(document.getElementById("teamAnswerInput").value);
-        document.querySelectorAll(".letter-btn").forEach((b) => {
-          b.classList.toggle("is-selected", b.dataset.letter === chosen);
-        });
-
-        const sendBtn = document.getElementById("btnSendAnswer");
-        const remaining = getRemainingSeconds(latestState);
-        const timeExpired = !isLobby && remaining !== null && remaining <= 0;
-        document.getElementById("teamTimerDisplay").textContent = isLobby || remaining === null ? "--s" : `${remaining}s`;
-
-        if (isLobby) {
-          sendBtn.disabled = true;
-          sendBtn.classList.remove("is-ready");
-          sendBtn.textContent = "Antwoord versturen";
-        } else if (locked) {
-          sendBtn.disabled = true;
-          sendBtn.classList.remove("is-ready");
-          sendBtn.textContent = chosen ? `Antwoord ${chosen} staat vast` : "Antwoord staat vast";
-        } else if (timeExpired) {
-          sendBtn.disabled = true;
-          sendBtn.classList.remove("is-ready");
-          sendBtn.textContent = "Tijd verstreken";
-        } else {
-          sendBtn.disabled = false;
-          if (chosen) {
-            sendBtn.classList.add("is-ready");
-            sendBtn.textContent = `Antwoord ${chosen} versturen`;
-          } else {
-            sendBtn.classList.remove("is-ready");
-            sendBtn.textContent = "Antwoord versturen";
-          }
-        }
-      }
+      renderAll();
     });
 
-    if (isTv) {
-      syncTvVisibility(null);
-    }
+    onValue(teamsRef, (snap) => {
+      teamsData = snap.exists() ? snap.val() : {};
+      renderAll();
+    });
+
+    onValue(awardedRef, (snap) => {
+      awardedData = snap.exists() ? snap.val() : {};
+      renderAll();
+    });
+
+    setInterval(() => {
+      if (mode === "team" || mode === "tv") renderAll();
+    }, 250);
+
+    loadQuestions();
   </script>
 </body>
 </html>

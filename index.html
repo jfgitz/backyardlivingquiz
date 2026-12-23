@@ -756,6 +756,7 @@
         <button id="btnShowA" type="button">Toon antwoord</button>
         <button id="btnNext" type="button">Volgende</button>
         <button id="btnReloadJson" type="button">Herlaad questions.json</button>
+        <button id="btnRecalcScores" class="btn-standings" type="button">Herbereken scores uit antwoorden</button>
         <button id="btnResetTeams" class="btn-danger" type="button">Reset scores &amp; teams</button>
       </div>
       <div class="host-controls">
@@ -874,27 +875,49 @@
       ].map((v) => String(v ?? "").trim());
       return byKeys.some(Boolean) ? byKeys : [];
     }
+    function findQuestionInBank(bank, state) {
+      if (!Array.isArray(bank) || !bank.length || !state) return null;
+      const byId = bank.find((q) => String(q.id) === String(state?.id));
+      if (byId) return byId;
+      const qText = normalizeText(state?.question);
+      if (!qText) return null;
+      return bank.find((q) => {
+        const cand = normalizeText(q.question);
+        return cand === qText || cand.includes(qText) || qText.includes(cand);
+      }) || null;
+    }
     function getOptionsForState(state) {
       const direct = extractOptionsFromSource(state);
       if (direct.some(Boolean)) return direct;
-      const matchById = teamQuestionBank.find((q) => String(q.id) === String(state?.id));
-      if (matchById?.options?.some(Boolean)) return matchById.options;
-      const qText = normalizeText(state?.question);
-      if (qText) {
-        const matchByText = teamQuestionBank.find((q) => {
-          const cand = normalizeText(q.question);
-          return cand === qText || cand.includes(qText) || qText.includes(cand);
-        });
-        if (matchByText?.options?.some(Boolean)) return matchByText.options;
-      }
-      return [];
+      const match = findQuestionInBank(teamQuestionBank.length ? teamQuestionBank : questionBank, state);
+      return match?.options || [];
     }
     function getCorrectLetter(expected, options = []) {
+      const directLetter = extractLetter(expected);
+      if (directLetter) return directLetter;
       const list = normalizeOptionsList(options);
       const exp = normalizeText(expected);
       if (!exp || !list.length) return null;
       const idx = list.findIndex((o) => normalizeText(o) === exp);
       return idx >= 0 && idx < LETTERS.length ? LETTERS[idx] : null;
+    }
+    function getQuestionMetaForGrading(questionId, stateFallback = null) {
+      const bank = questionBank.length ? questionBank : teamQuestionBank;
+      const fromBank = bank.find((q) => String(q.id) === String(questionId));
+      if (fromBank) {
+        return {
+          points: Number.isFinite(Number(fromBank.points)) ? Number(fromBank.points) : 1,
+          correctLetter: getCorrectLetter(fromBank.answer, fromBank.options)
+        };
+      }
+      if (stateFallback && String(stateFallback.id) === String(questionId)) {
+        const opts = getOptionsForState(stateFallback);
+        return {
+          points: Number.isFinite(Number(stateFallback.points)) ? Number(stateFallback.points) : 1,
+          correctLetter: getCorrectLetter(stateFallback.answer, opts)
+        };
+      }
+      return null;
     }
     function getRemainingSeconds(state) {
       if (!state || state.view === "lobby" || state.showLobby === true) return null;
@@ -1198,6 +1221,33 @@
         spotifyEl.innerHTML = `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--neon);font-weight:700;">Open nummer in Spotify</a>`;
       }
     }
+    async function recalculateAllScoresFromSubmissions() {
+      if (!questionBank.length) {
+        await loadQuestionsFromRepo("./questions.json");
+      }
+      const entries = Object.entries(latestTeams || {});
+      if (!entries.length) return;
+      for (const [key, team] of entries) {
+        const subs = team?.submissions && typeof team.submissions === "object" ? team.submissions : {};
+        let total = 0;
+        const awardedIds = [];
+        for (const [qId, sub] of Object.entries(subs)) {
+          const chosenLetter = extractLetter(sub?.answer ?? "");
+          if (!chosenLetter) continue;
+          const meta = getQuestionMetaForGrading(qId, latestState);
+          if (!meta || !meta.correctLetter) continue;
+          if (chosenLetter === meta.correctLetter) {
+            total += meta.points;
+            awardedIds.push(qId);
+          }
+        }
+        await update(ref(db, `quizzes/backyardlivingquiz/teams/${key}`), {
+          score: total,
+          awardedQuestionIds: awardedIds,
+          lastResult: "herberekend"
+        });
+      }
+    }
     function renderHostTeams() {
       const el = document.getElementById("hostTeams");
       if (!el) return;
@@ -1206,17 +1256,23 @@
         el.textContent = "Nog geen teamantwoorden binnen.";
         return;
       }
+      const activeMeta = latestState?.id !== undefined ? getQuestionMetaForGrading(latestState.id, latestState) : null;
       el.innerHTML = entries
         .sort(([, a], [, b]) => Number(b?.score || 0) - Number(a?.score || 0))
         .map(([key, t]) => {
           const score = Number(t?.score || 0);
+          const subCount = t?.submissions && typeof t.submissions === "object" ? Object.keys(t.submissions).length : 0;
+          const teamAnswerLetter = extractLetter(t?.answer || "");
+          const isCurrentCorrect = activeMeta?.correctLetter && teamAnswerLetter === activeMeta.correctLetter;
           const statusLabel = t?.timedOut
             ? "Te laat (geen punten)"
-            : (t?.submitted ? "Antwoord binnen" : "Wachten");
+            : (t?.submitted
+                ? (isCurrentCorrect ? "Goed (automatisch)" : "Antwoord binnen")
+                : "Wachten");
           return `
             <div class="team-row">
               <div>
-                <strong>${escapeHtml(t.name || key)}</strong> — <span>${score} pt</span>
+                <strong>${escapeHtml(t.name || key)}</strong> — <span>${score} pt</span> (${subCount} ingevuld)
                 <div>Vraag ${escapeHtml(t.questionId ?? "-")}: ${escapeHtml(t.answer || "(nog geen antwoord)")}</div>
               </div>
               <div class="team-actions">
@@ -1234,8 +1290,8 @@
           const team = latestTeams[key] || {};
           const qId = latestState?.id ?? team.questionId ?? null;
           const pts = Number.isFinite(Number(latestState?.points)) ? Number(latestState.points) : 1;
-          const awarded = Array.isArray(team.awardedQuestionIds) ? team.awardedQuestionIds : [];
-          const nextAwarded = qId !== null && !awarded.includes(qId) ? [...awarded, qId] : awarded;
+          const awarded = Array.isArray(team.awardedQuestionIds) ? team.awardedQuestionIds.map(String) : [];
+          const nextAwarded = qId !== null && !awarded.includes(String(qId)) ? [...awarded, String(qId)] : awarded;
           await update(ref(db, `quizzes/backyardlivingquiz/teams/${key}`), {
             score: Number(team.score || 0) + pts,
             awardedQuestionIds: nextAwarded,
@@ -1262,6 +1318,7 @@
       teamQuestionBank = questionBank;
       if (currentQuestionIndex >= questionBank.length) currentQuestionIndex = 0;
       renderHostQuestionPreview();
+      if (isHost) renderHostTeams();
       if (isTeam && typeof renderTeamStateFromLatest === "function") {
         renderTeamStateFromLatest();
       }
@@ -1552,24 +1609,34 @@
         applyTeamSetupState(savedName);
         const currentTeam = latestTeams?.[teamKey] || {};
         const prevScore = Number(currentTeam.score || 0);
-        const awardedIds = Array.isArray(currentTeam.awardedQuestionIds) ? currentTeam.awardedQuestionIds : [];
+        const awardedIds = Array.isArray(currentTeam.awardedQuestionIds) ? currentTeam.awardedQuestionIds.map(String) : [];
+        const meta = getQuestionMetaForGrading(questionId, latestState);
+        const isCorrect = Boolean(meta?.correctLetter && chosenLetter === meta.correctLetter);
+        const pointsToAdd = isCorrect && !awardedIds.includes(String(questionId)) ? Number(meta.points || 1) : 0;
+        const nextScore = prevScore + pointsToAdd;
+        const nextAwardedIds = pointsToAdd > 0 ? [...awardedIds, String(questionId)] : awardedIds;
         lockedQuestionId = questionId;
         await update(ref(db, `quizzes/backyardlivingquiz/teams/${teamKey}`), {
           name: savedName,
           questionId,
           answer: chosenLetter,
-          score: prevScore,
-          awardedQuestionIds: awardedIds,
+          score: nextScore,
+          awardedQuestionIds: nextAwardedIds,
           submitted: true,
           timedOut: false,
+          lastResult: isCorrect ? "goed" : "fout",
           submittedAt: Date.now(),
           [`submissions/${questionId}`]: {
             answer: chosenLetter,
+            correct: isCorrect,
+            pointsAwarded: pointsToAdd,
             submittedAt: Date.now()
           }
         });
         statusEl.classList.remove("is-expired");
-        statusEl.textContent = `Antwoord ${chosenLetter} verstuurd en vastgezet.`;
+        statusEl.textContent = pointsToAdd > 0
+          ? `Antwoord ${chosenLetter} verstuurd — goed! (+${pointsToAdd} pt)`
+          : `Antwoord ${chosenLetter} verstuurd en vastgezet.`;
         applyTeamLockUi();
       });
       teamTimerInterval = setInterval(() => {
@@ -1607,6 +1674,10 @@
           document.getElementById("hostPreview").textContent = err.message;
         });
       });
+      document.getElementById("btnRecalcScores").addEventListener("click", async () => {
+        await recalculateAllScoresFromSubmissions();
+        window.alert("Scores zijn herberekend op basis van alle opgeslagen antwoorden.");
+      });
       document.getElementById("btnResetTeams").addEventListener("click", async () => {
         if (!window.confirm("Alle teams en scores wissen?")) return;
         await set(teamsRef, {});
@@ -1621,6 +1692,7 @@
     onValue(stateRef, (snap) => {
       latestState = snap.val();
       syncTvVisibility(latestState);
+      if (isHost) renderHostTeams();
       if (isTv && latestState && (latestState.view === "question" || (!latestState.view && latestState.showLobby !== true))) {
         renderTvState(latestState);
       }

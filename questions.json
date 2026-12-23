@@ -59,7 +59,7 @@
     "round": "Ronde 1: Gemixte Muziekronde",
     "points": 2,
     "timerSec": 30,
-    "question": "Uit welk decennium komt deze uitvoering van 'I Wanna Dance with Somebody (Who Loves Me)' (Whitney Houston)?",
+    "question": "Uit welk decennium komt deze uitvoering van 'I Wanna Dance with Somebody (Whitney Houston)?",
     "answer": "1980's",
     "options": [
       "2000's",
@@ -80,7 +80,7 @@
     "question": "Welke artiest zingt 'ZAAZAA'?",
     "answer": "Frenna",
     "options": [
-      "Seal",
+      "Kraantje pappie",
       "Ali B",
       "Frenna",
       "Pierre Kartner"
@@ -148,7 +148,7 @@
     "type": "mashup_jacht",
     "round": "Ronde 1: Gemixte Muziekronde",
     "points": 3,
-    "timerSec": 30,
+    "timerSec": 80,
     "question": "Mash-up jacht! Welke van deze tracks is een mash-up of medley?",
     "answer": "smashup - Levels x We Found Love - Medley",
     "options": [
@@ -173,7 +173,7 @@
       "HUGEL - Jamaican (Bam Bam)",
       "ABBA - Mamma Mia",
       "Rick Astley - Never Gonna Give You Up - 2022 Remaster",
-      "2 - 1"
+      "BAHBAH - Lauw bier"
     ],
     "images": [],
     "audioCue": "",
@@ -206,10 +206,10 @@
     "question": "Welk nummer van Sven Versteeg staat er?",
     "answer": "Blikkendag",
     "options": [
-      "Energie",
-      "In Spanje",
+      "Bierendag",
+      "Groene blikken",
       "Blikkendag",
-      "M'n Favoriet"
+      "Pintjesdag"
     ],
     "images": [],
     "audioCue": "00:25 - 00:45",
@@ -314,7 +314,7 @@
     "question": "Welk nummer hoor je hier van Robert van Hemert?",
     "answer": "Mona Lisa",
     "options": [
-      "Als de morgen is gekomen",
+      "Zandloopsters",
       "Blikkendag",
       "Mona Lisa",
       "Houdini"
@@ -329,11 +329,11 @@
     "round": "Ronde 2: Gemixte Muziekronde",
     "points": 4,
     "timerSec": 20,
-    "question": "De allerlaatste vraag (4 punten)! Welke party-classic uit de playlist sluit de quiz af?",
-    "answer": "Vengaboys - We like to Party! (The Vengabus) Six Flags",
+    "question": "De allerlaatste vraag (4 punten)! Welke party-classic hoor je nu?",
+    "answer": "Vengaboys - We like to Party! (The Vengabus)",
     "options": [
       "Technotronic - Pump Up The Jam",
-      "Vengaboys - We like to Party! (The Vengabus) Six Flags",
+      "Vengaboys - We like to Party! (The Vengabus)",
       "Righeira - Vamos a la Playa",
       "Miami Sound Machine - Conga!"
     ],
@@ -383,7 +383,7 @@
     "round": "Ronde 3: Gemixte Muziekronde",
     "points": 3,
     "timerSec": 30,
-    "question": "Welke 2 nummers zijn samengevoegd in de mash-up van Luke Muzzic?",
+    "question": "Welke 2 nummers zijn samengevoegd in de mash-up",
     "answer": "Apologize & Titanium",
     "options": [
       "Levels & We Found Love",
@@ -494,9 +494,9 @@
     "question": "Welke artiest zingt de Nederlandse meezinger 'Kadootje?",
     "answer": "Jeffrey Heesen",
     "options": [
-      "Nasty",
-      "Boney M.",
-      "Paul Simon",
+      "Tom Antens",
+      "Remco van Loon",
+      "Paul Grummels",
       "Jeffrey Heesen"
     ],
     "images": [],
@@ -1032,9 +1032,9 @@
     "points": 1,
     "timerSec": 30,
     "question": "Je hoort de eerste seconden van een nummer. Welke artiest en titel zijn dit?",
-    "answer": "Vengaboys - We like to Party! (The Vengabus) Six Flags",
+    "answer": "Vengaboys - We like to Party! (The Vengabus)",
     "options": [
-      "Vengaboys - We like to Party! (The Vengabus) Six Flags",
+      "Vengaboys - We like to Party! (The Vengabus)",
       "CeCe Peniston - Finally",
       "Yves Berendse - Zin In Jou",
       "smashup - Stereo Love X Where Have You Been"

@@ -254,7 +254,6 @@
       border: 3px solid var(--neon);
       color: #b8fff4;
     }
-    /* ================= TUSSENSTAND & PODIUM DIA'S ================= */
     .tv-podium {
       display: none;
       position: relative;
@@ -504,7 +503,6 @@
       0% { transform: translateY(-20px) rotate(0deg); }
       100% { transform: translateY(95vh) rotate(720deg); }
     }
-    /* ================= LOBBY / TEAM / HOST ================= */
     .tv-lobby,
     .team-panel,
     .host-panel {
@@ -814,6 +812,7 @@
     let latestTeams = {};
     let lastRenderedQuestionId = null;
     let lockedQuestionId = null;
+    let renderTeamStateFromLatest = null;
     function escapeHtml(value) {
       return String(value ?? "")
         .replaceAll("&", "&amp;")
@@ -881,10 +880,14 @@
       const matchById = teamQuestionBank.find((q) => String(q.id) === String(state?.id));
       if (matchById?.options?.some(Boolean)) return matchById.options;
       const qText = normalizeText(state?.question);
-      const matchByText = qText
-        ? teamQuestionBank.find((q) => normalizeText(q.question) === qText)
-        : null;
-      return matchByText?.options || [];
+      if (qText) {
+        const matchByText = teamQuestionBank.find((q) => {
+          const cand = normalizeText(q.question);
+          return cand === qText || cand.includes(qText) || qText.includes(cand);
+        });
+        if (matchByText?.options?.some(Boolean)) return matchByText.options;
+      }
+      return [];
     }
     function getCorrectLetter(expected, options = []) {
       const list = normalizeOptionsList(options);
@@ -1256,8 +1259,12 @@
       const data = await res.json();
       if (!Array.isArray(data)) throw new Error("questions.json moet een array zijn");
       questionBank = data.map(normalizeQuestion);
-      currentQuestionIndex = 0;
+      teamQuestionBank = questionBank;
+      if (currentQuestionIndex >= questionBank.length) currentQuestionIndex = 0;
       renderHostQuestionPreview();
+      if (isTeam && typeof renderTeamStateFromLatest === "function") {
+        renderTeamStateFromLatest();
+      }
     }
     async function pushCurrentQuestionToTv(showAnswer = false) {
       if (!questionBank.length) return;
@@ -1330,20 +1337,9 @@
         const teamSubmissions = latestTeams?.[teamKey]?.submissions;
         return Boolean(teamSubmissions && teamSubmissions[String(questionId)]);
       }
-      loadQuestionsFromRepo("./questions.json")
-        .then(() => {
-          teamQuestionBank = questionBank;
-          if (latestState) {
-            const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
-            const isLobby = !latestState || view === "lobby";
-            if (!isLobby && !isSpecialTvView(view)) {
-              const fallbackOpts = getOptionsForState(latestState);
-              const locked = isQuestionLocked(latestState.id ?? null);
-              renderOptionCards(optionsBox, fallbackOpts, "grid", true, locked);
-            }
-          }
-        })
-        .catch(() => {});
+      loadQuestionsFromRepo("./questions.json").catch((err) => {
+        statusEl.textContent = `Let op: ${err.message}`;
+      });
       function applyTeamLockUi() {
         const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
         const isActiveQuestion = Boolean(latestState) && view === "question" && !isSpecialTvView(view);
@@ -1392,6 +1388,74 @@
           sendBtn.textContent = "Antwoord versturen";
         }
       }
+      renderTeamStateFromLatest = () => {
+        const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
+        const isLobby = !latestState || view === "lobby";
+        if (isSpecialTvView(view)) {
+          document.getElementById("teamRoundLabel").textContent = view.startsWith("standings_")
+            ? "Tussenstand"
+            : "Prijsuitreiking";
+          document.getElementById("teamQuestionLabel").textContent = "Kijk op het grote scherm voor de stand!";
+          optionsBox.style.display = "none";
+          timerEl.textContent = "--s";
+          letterBtns.forEach((b) => { b.disabled = true; });
+          sendBtn.disabled = true;
+          sendBtn.classList.remove("is-ready");
+          sendBtn.textContent = "Antwoord versturen";
+          return;
+        }
+        document.getElementById("teamRoundLabel").textContent = isLobby ? "Lobby" : (latestState.round || "");
+        document.getElementById("teamQuestionLabel").textContent = isLobby
+          ? "Wachten tot de quizmaster de eerste vraag start..."
+          : (latestState.question || "");
+        const nextQuestionId = isLobby ? null : (latestState.id ?? null);
+        if (nextQuestionId !== lastRenderedQuestionId) {
+          lastRenderedQuestionId = nextQuestionId;
+          lockedQuestionId = null;
+          const existingSub = nextQuestionId !== null
+            ? latestTeams?.[teamKey]?.submissions?.[String(nextQuestionId)]?.answer || ""
+            : "";
+          if (existingSub) lockedQuestionId = nextQuestionId;
+          answerInput.value = existingSub;
+          statusEl.textContent = existingSub ? `Antwoord ${existingSub} staat vast.` : "";
+          statusEl.classList.remove("is-expired");
+          letterBtns.forEach((b) => {
+            b.classList.toggle("is-selected", b.dataset.letter === existingSub);
+          });
+        }
+        const locked = isLobby || isQuestionLocked(nextQuestionId);
+        const opts = isLobby ? [] : getOptionsForState(latestState);
+        renderOptionCards(optionsBox, opts, "grid", true, locked);
+        const chosen = extractLetter(answerInput.value);
+        letterBtns.forEach((b) => {
+          b.classList.toggle("is-selected", b.dataset.letter === chosen);
+        });
+        const remaining = getRemainingSeconds(latestState);
+        const timeExpired = !isLobby && remaining !== null && remaining <= 0;
+        timerEl.textContent = isLobby || remaining === null ? "--s" : `${remaining}s`;
+        if (isLobby) {
+          sendBtn.disabled = true;
+          sendBtn.classList.remove("is-ready");
+          sendBtn.textContent = "Antwoord versturen";
+        } else if (locked) {
+          sendBtn.disabled = true;
+          sendBtn.classList.remove("is-ready");
+          sendBtn.textContent = chosen ? `Antwoord ${chosen} staat vast` : "Antwoord staat vast";
+        } else if (timeExpired) {
+          sendBtn.disabled = true;
+          sendBtn.classList.remove("is-ready");
+          sendBtn.textContent = "Tijd verstreken";
+        } else {
+          sendBtn.disabled = false;
+          if (chosen) {
+            sendBtn.classList.add("is-ready");
+            sendBtn.textContent = `Antwoord ${chosen} versturen`;
+          } else {
+            sendBtn.classList.remove("is-ready");
+            sendBtn.textContent = "Antwoord versturen";
+          }
+        }
+      };
       function applyTeamSetupState(savedName) {
         const clean = String(savedName || "").trim();
         if (clean) {
@@ -1560,78 +1624,8 @@
       if (isTv && latestState && (latestState.view === "question" || (!latestState.view && latestState.showLobby !== true))) {
         renderTvState(latestState);
       }
-      if (isTeam) {
-        const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
-        const isLobby = !latestState || view === "lobby";
-        if (isSpecialTvView(view)) {
-          document.getElementById("teamRoundLabel").textContent = view.startsWith("standings_")
-            ? "Tussenstand"
-            : "Prijsuitreiking";
-          document.getElementById("teamQuestionLabel").textContent = "Kijk op het grote scherm voor de stand!";
-          document.getElementById("teamOptionsBox").style.display = "none";
-          document.getElementById("teamTimerDisplay").textContent = "--s";
-          document.querySelectorAll(".letter-btn").forEach((b) => { b.disabled = true; });
-          const sendBtn = document.getElementById("btnSendAnswer");
-          sendBtn.disabled = true;
-          sendBtn.classList.remove("is-ready");
-          sendBtn.textContent = "Antwoord versturen";
-          return;
-        }
-        document.getElementById("teamRoundLabel").textContent = isLobby ? "Lobby" : (latestState.round || "");
-        document.getElementById("teamQuestionLabel").textContent = isLobby
-          ? "Wachten tot de quizmaster de eerste vraag start..."
-          : (latestState.question || "");
-        const nextQuestionId = isLobby ? null : (latestState.id ?? null);
-        if (nextQuestionId !== lastRenderedQuestionId) {
-          lastRenderedQuestionId = nextQuestionId;
-          lockedQuestionId = null;
-          const answerInput = document.getElementById("teamAnswerInput");
-          const existingSub = nextQuestionId !== null
-            ? latestTeams?.[teamKey]?.submissions?.[String(nextQuestionId)]?.answer || ""
-            : "";
-          if (existingSub) lockedQuestionId = nextQuestionId;
-          answerInput.value = existingSub;
-          document.getElementById("teamStatus").textContent = existingSub
-            ? `Antwoord ${existingSub} staat vast.`
-            : "";
-          document.getElementById("teamStatus").classList.remove("is-expired");
-          document.querySelectorAll(".letter-btn").forEach((b) => {
-            b.classList.toggle("is-selected", b.dataset.letter === existingSub);
-          });
-        }
-        const locked = isLobby || isQuestionLocked(nextQuestionId);
-        const opts = isLobby ? [] : getOptionsForState(latestState);
-        renderOptionCards(document.getElementById("teamOptionsBox"), opts, "grid", true, locked);
-        const chosen = extractLetter(document.getElementById("teamAnswerInput").value);
-        document.querySelectorAll(".letter-btn").forEach((b) => {
-          b.classList.toggle("is-selected", b.dataset.letter === chosen);
-        });
-        const sendBtn = document.getElementById("btnSendAnswer");
-        const remaining = getRemainingSeconds(latestState);
-        const timeExpired = !isLobby && remaining !== null && remaining <= 0;
-        document.getElementById("teamTimerDisplay").textContent = isLobby || remaining === null ? "--s" : `${remaining}s`;
-        if (isLobby) {
-          sendBtn.disabled = true;
-          sendBtn.classList.remove("is-ready");
-          sendBtn.textContent = "Antwoord versturen";
-        } else if (locked) {
-          sendBtn.disabled = true;
-          sendBtn.classList.remove("is-ready");
-          sendBtn.textContent = chosen ? `Antwoord ${chosen} staat vast` : "Antwoord staat vast";
-        } else if (timeExpired) {
-          sendBtn.disabled = true;
-          sendBtn.classList.remove("is-ready");
-          sendBtn.textContent = "Tijd verstreken";
-        } else {
-          sendBtn.disabled = false;
-          if (chosen) {
-            sendBtn.classList.add("is-ready");
-            sendBtn.textContent = `Antwoord ${chosen} versturen`;
-          } else {
-            sendBtn.classList.remove("is-ready");
-            sendBtn.textContent = "Antwoord versturen";
-          }
-        }
+      if (isTeam && typeof renderTeamStateFromLatest === "function") {
+        renderTeamStateFromLatest();
       }
     });
     if (isTv) {

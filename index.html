@@ -173,6 +173,11 @@
       transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
     }
 
+    .team-panel .tv-option-card.is-locked {
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
     .team-panel .tv-option-card.is-selected {
       border-color: var(--neon);
       background: rgba(0, 245, 212, 0.24);
@@ -222,6 +227,13 @@
       transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
     }
 
+    .letter-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      transform: none;
+      box-shadow: none;
+    }
+
     .letter-btn.is-selected {
       border-color: #ffffff;
       background: var(--neon);
@@ -249,6 +261,16 @@
       border-color: #ffffff;
       box-shadow: 0 0 28px rgba(0, 245, 212, 0.55);
       transform: scale(1.01);
+    }
+
+    .btn-send-answer:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.72);
+      box-shadow: none;
+      transform: none;
     }
 
     .tv-answer {
@@ -613,6 +635,22 @@
       color: #fff;
     }
 
+    .team-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .team-timer-pill {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      border: 1px solid var(--accent);
+      color: #ffd6f5;
+      background: rgba(255, 79, 216, 0.14);
+    }
+
     .team-score-bar {
       font-size: 1.1rem;
       font-weight: 900;
@@ -659,6 +697,10 @@
       font-weight: 700;
       font-size: 0.98rem;
       text-align: center;
+    }
+
+    .team-status.is-expired {
+      color: #ff9ce6;
     }
 
     .host-controls {
@@ -785,7 +827,8 @@
     <section class="team-panel" id="teamPanel">
       <div class="team-header-bar">
         <div class="team-identity" id="teamNameDisplay">Nog geen teamnaam</div>
-        <div style="display:flex;align-items:center;gap:0.65rem;">
+        <div class="team-meta-right">
+          <div class="team-timer-pill" id="teamTimerDisplay">--s</div>
           <div class="team-score-bar" id="teamScoreDisplay">0 pt</div>
           <button id="btnEditTeam" class="btn-small" type="button" style="display:none;">Wijzig</button>
         </div>
@@ -886,9 +929,11 @@
     let questionBank = [];
     let currentQuestionIndex = 0;
     let timerInterval = null;
+    let teamTimerInterval = null;
     let latestState = null;
     let latestTeams = {};
     let lastRenderedQuestionId = null;
+    let lockedQuestionId = null;
 
     function escapeHtml(value) {
       return String(value ?? "")
@@ -921,56 +966,13 @@
       return idx >= 0 && idx < LETTERS.length ? LETTERS[idx] : null;
     }
 
-    function similarityRatio(a, b) {
-      const s1 = normalizeText(a);
-      const s2 = normalizeText(b);
-      if (!s1 || !s2) return 0;
-      if (s1 === s2) return 1;
-
-      const rows = s1.length + 1;
-      const cols = s2.length + 1;
-      const dp = Array.from({ length: rows }, () => new Array(cols).fill(0));
-
-      for (let i = 0; i < rows; i++) dp[i][0] = i;
-      for (let j = 0; j < cols; j++) dp[0][j] = j;
-
-      for (let i = 1; i < rows; i++) {
-        for (let j = 1; j < cols; j++) {
-          const cost = s1[i - 1] === s2[j - 1] ? 0 : 1;
-          dp[i][j] = Math.min(
-            dp[i - 1][j] + 1,
-            dp[i][j - 1] + 1,
-            dp[i - 1][j - 1] + cost
-          );
-        }
-      }
-
-      const maxLen = Math.max(s1.length, s2.length);
-      return (maxLen - dp[rows - 1][cols - 1]) / maxLen;
-    }
-
-    function isAnswerCorrect(submitted, expected, options = []) {
-      const sub = normalizeText(submitted);
-      const exp = normalizeText(expected);
-      if (!sub || !exp) return false;
-
-      const chosenLetter = extractLetter(submitted);
-      if (chosenLetter && Array.isArray(options) && options.length) {
-        const idx = LETTERS.indexOf(chosenLetter);
-        return idx >= 0 && options[idx] && normalizeText(options[idx]) === exp;
-      }
-
-      if (sub === exp) return true;
-
-      const parts = String(expected || "")
-        .split(" - ")
-        .map((p) => p.trim())
-        .filter(Boolean);
-      const bestPartRatio = parts.length
-        ? Math.max(...parts.map((p) => similarityRatio(submitted, p)))
-        : 0;
-
-      return similarityRatio(submitted, expected) >= 0.8 || bestPartRatio >= 0.85;
+    function getRemainingSeconds(state) {
+      if (!state || state.view === "lobby" || state.showLobby === true) return null;
+      const duration = Number(state.timerSec);
+      const startedAt = Number(state.timerStartedAt);
+      if (!Number.isFinite(duration) || duration <= 0 || !Number.isFinite(startedAt)) return null;
+      const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+      return Math.max(0, duration - elapsed);
     }
 
     function getSpotifyLinkForQuestion(q) {
@@ -995,7 +997,7 @@
       };
     }
 
-    function renderOptionCards(container, options, displayMode = "grid", interactive = false) {
+    function renderOptionCards(container, options, displayMode = "grid", interactive = false, isLocked = false) {
       container.innerHTML = "";
       const answerInput = document.getElementById("teamAnswerInput");
       const currentLetter = interactive ? extractLetter(answerInput?.value || "") : null;
@@ -1007,8 +1009,11 @@
         if (interactive && currentLetter === letter) {
           card.classList.add("is-selected");
         }
+        if (interactive && isLocked) {
+          card.classList.add("is-locked");
+        }
         card.innerHTML = `<span class="opt-letter">${escapeHtml(letter)}</span><span>${escapeHtml(opt)}</span>`;
-        if (interactive) {
+        if (interactive && !isLocked) {
           card.addEventListener("click", () => {
             if (answerInput) {
               answerInput.value = letter;
@@ -1250,7 +1255,7 @@
       });
       imagesEl.style.display = images.length ? "flex" : "none";
 
-      renderOptionCards(document.getElementById("displayOptions"), options, "grid", false);
+      renderOptionCards(document.getElementById("displayOptions"), options, "grid", false, false);
 
       const answerEl = document.getElementById("displayAnswer");
       const correctLetter = getCorrectLetter(state.answer, options);
@@ -1306,9 +1311,9 @@
         .sort(([, a], [, b]) => Number(b?.score || 0) - Number(a?.score || 0))
         .map(([key, t]) => {
           const score = Number(t?.score || 0);
-          const statusLabel = t?.confirmed
-            ? (t?.lastResult === "goed" ? "Goedgekeurd (80%+)" : "Bevestigd")
-            : (t?.lastResult === "fout" ? "Geen match" : "Binnen");
+          const statusLabel = t?.timedOut
+            ? "Te laat (geen punten)"
+            : (t?.submitted ? "Antwoord binnen" : "Wachten");
           return `
             <div class="team-row">
               <div>
@@ -1430,8 +1435,72 @@
       const answerInput = document.getElementById("teamAnswerInput");
       const sendBtn = document.getElementById("btnSendAnswer");
       const statusEl = document.getElementById("teamStatus");
+      const timerEl = document.getElementById("teamTimerDisplay");
       const optionsBox = document.getElementById("teamOptionsBox");
       const letterBtns = Array.from(document.querySelectorAll(".letter-btn"));
+
+      function isQuestionLocked(questionId) {
+        if (questionId === null || questionId === undefined) return true;
+        if (lockedQuestionId === questionId) return true;
+        const teamSubmissions = latestTeams?.[teamKey]?.submissions;
+        return Boolean(teamSubmissions && teamSubmissions[String(questionId)]);
+      }
+
+      function applyTeamLockUi() {
+        const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
+        const isActiveQuestion = Boolean(latestState) && view === "question" && !isSpecialTvView(view);
+        const qId = isActiveQuestion ? (latestState.id ?? null) : null;
+        const remaining = getRemainingSeconds(latestState);
+        const timeExpired = isActiveQuestion && remaining !== null && remaining <= 0;
+        const locked = !isActiveQuestion || isQuestionLocked(qId);
+
+        letterBtns.forEach((b) => {
+          b.disabled = locked || timeExpired;
+        });
+
+        optionsBox.querySelectorAll(".tv-option-card").forEach((card) => {
+          card.classList.toggle("is-locked", locked || timeExpired);
+        });
+
+        const chosen = extractLetter(answerInput.value);
+        if (!isActiveQuestion) {
+          sendBtn.disabled = true;
+          sendBtn.classList.remove("is-ready");
+          sendBtn.textContent = "Antwoord versturen";
+          timerEl.textContent = "--s";
+          return;
+        }
+
+        timerEl.textContent = remaining === null ? "--s" : `${remaining}s`;
+
+        if (locked) {
+          const teamSub = latestTeams?.[teamKey]?.submissions?.[String(qId)];
+          const lockedLetter = teamSub?.answer || chosen || "";
+          sendBtn.disabled = true;
+          sendBtn.classList.remove("is-ready");
+          sendBtn.textContent = lockedLetter ? `Antwoord ${lockedLetter} staat vast` : "Antwoord staat vast";
+          return;
+        }
+
+        if (timeExpired) {
+          sendBtn.disabled = true;
+          sendBtn.classList.remove("is-ready");
+          sendBtn.textContent = "Tijd verstreken";
+          statusEl.textContent = "Tijd is verstreken — te laat om nog te versturen (geen punten).";
+          statusEl.classList.add("is-expired");
+          return;
+        }
+
+        statusEl.classList.remove("is-expired");
+        sendBtn.disabled = false;
+        if (chosen) {
+          sendBtn.classList.add("is-ready");
+          sendBtn.textContent = `Antwoord ${chosen} versturen`;
+        } else {
+          sendBtn.classList.remove("is-ready");
+          sendBtn.textContent = "Antwoord versturen";
+        }
+      }
 
       function applyTeamSetupState(savedName) {
         const clean = String(savedName || "").trim();
@@ -1462,17 +1531,15 @@
         optionsBox.querySelectorAll(".tv-option-card").forEach((card, idx) => {
           card.classList.toggle("is-selected", LETTERS[idx] === chosen);
         });
-        if (chosen) {
-          sendBtn.classList.add("is-ready");
-          sendBtn.textContent = `Antwoord ${chosen} versturen`;
-        } else {
-          sendBtn.classList.remove("is-ready");
-          sendBtn.textContent = "Antwoord versturen";
-        }
+        applyTeamLockUi();
       }
 
       letterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
+          const qId = latestState?.id ?? null;
+          if (isQuestionLocked(qId)) return;
+          const remaining = getRemainingSeconds(latestState);
+          if (remaining !== null && remaining <= 0) return;
           answerInput.value = btn.dataset.letter;
           syncLetterButtons(btn.dataset.letter);
         });
@@ -1505,49 +1572,72 @@
           setupBox.style.display = "flex";
           return;
         }
-        const answer = answerInput.value.trim();
-        if (!answer) {
+
+        const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
+        const isActiveQuestion = Boolean(latestState) && view === "question" && !isSpecialTvView(view);
+        if (!isActiveQuestion) {
+          statusEl.textContent = "Er is nu geen actieve vraag open.";
+          return;
+        }
+
+        const questionId = latestState?.id ?? null;
+        if (isQuestionLocked(questionId)) {
+          statusEl.textContent = "Je antwoord voor deze vraag staat al vast.";
+          return;
+        }
+
+        const remaining = getRemainingSeconds(latestState);
+        if (remaining !== null && remaining <= 0) {
+          const currentTeam = latestTeams?.[teamKey] || {};
+          await update(ref(db, `quizzes/backyardlivingquiz/teams/${teamKey}`), {
+            name: savedName,
+            questionId,
+            timedOut: true,
+            submittedAt: Date.now()
+          });
+          statusEl.textContent = "Tijd is verstreken — te laat met verzenden (geen punten).";
+          statusEl.classList.add("is-expired");
+          applyTeamLockUi();
+          return;
+        }
+
+        const chosenLetter = extractLetter(answerInput.value);
+        if (!chosenLetter) {
           statusEl.textContent = "Tik eerst op A, B, C of D en druk daarna op Versturen.";
           return;
         }
+
         localStorage.setItem("blq_team_name", savedName);
         applyTeamSetupState(savedName);
-
-        const questionId = latestState?.id ?? null;
-        const points = Number.isFinite(Number(latestState?.points)) ? Number(latestState.points) : 1;
-        const options = Array.isArray(latestState?.options) ? latestState.options : [];
-        const isCorrect = isAnswerCorrect(answer, latestState?.answer || "", options);
 
         const currentTeam = latestTeams?.[teamKey] || {};
         const prevScore = Number(currentTeam.score || 0);
         const awardedIds = Array.isArray(currentTeam.awardedQuestionIds) ? currentTeam.awardedQuestionIds : [];
-        const alreadyAwarded = questionId !== null && awardedIds.includes(questionId);
 
-        const earnedPoints = isCorrect && !alreadyAwarded ? points : 0;
-        const nextScore = prevScore + earnedPoints;
-        const nextAwardedIds = isCorrect && !alreadyAwarded && questionId !== null
-          ? [...awardedIds, questionId]
-          : awardedIds;
-
-        const chosenLetter = extractLetter(answer) || answer;
-        await set(ref(db, `quizzes/backyardlivingquiz/teams/${teamKey}`), {
+        lockedQuestionId = questionId;
+        await update(ref(db, `quizzes/backyardlivingquiz/teams/${teamKey}`), {
           name: savedName,
           questionId,
           answer: chosenLetter,
-          score: nextScore,
-          awardedQuestionIds: nextAwardedIds,
-          confirmed: isCorrect,
-          lastResult: isCorrect ? "goed" : "fout",
-          submittedAt: Date.now()
+          score: prevScore,
+          awardedQuestionIds: awardedIds,
+          submitted: true,
+          timedOut: false,
+          submittedAt: Date.now(),
+          [`submissions/${questionId}`]: {
+            answer: chosenLetter,
+            submittedAt: Date.now()
+          }
         });
 
-        document.getElementById("teamScoreDisplay").textContent = `${nextScore} pt`;
-        statusEl.textContent = isCorrect
-          ? (alreadyAwarded
-              ? `Antwoord ${chosenLetter} verstuurd — punten stonden al op je score (${nextScore} pt).`
-              : `Antwoord ${chosenLetter} goed! +${earnedPoints} pt (totaal: ${nextScore} pt)`)
-          : `Antwoord ${chosenLetter} verstuurd — helaas geen punten erbij (totaal: ${nextScore} pt).`;
+        statusEl.classList.remove("is-expired");
+        statusEl.textContent = `Antwoord ${chosenLetter} verstuurd en vastgezet.`;
+        applyTeamLockUi();
       });
+
+      teamTimerInterval = setInterval(() => {
+        applyTeamLockUi();
+      }, 500);
     }
 
     if (isHost) {
@@ -1617,6 +1707,12 @@
             : "Prijsuitreiking";
           document.getElementById("teamQuestionLabel").textContent = "Kijk op het grote scherm voor de stand!";
           document.getElementById("teamOptionsBox").style.display = "none";
+          document.getElementById("teamTimerDisplay").textContent = "--s";
+          document.querySelectorAll(".letter-btn").forEach((b) => { b.disabled = true; });
+          const sendBtn = document.getElementById("btnSendAnswer");
+          sendBtn.disabled = true;
+          sendBtn.classList.remove("is-ready");
+          sendBtn.textContent = "Antwoord versturen";
           return;
         }
 
@@ -1625,19 +1721,58 @@
           ? "Wachten tot de quizmaster de eerste vraag start..."
           : (latestState.question || "");
 
-        const opts = isLobby || !Array.isArray(latestState.options) ? [] : latestState.options;
-        renderOptionCards(document.getElementById("teamOptionsBox"), opts, "grid", true);
-
         const nextQuestionId = isLobby ? null : (latestState.id ?? null);
         if (nextQuestionId !== lastRenderedQuestionId) {
           lastRenderedQuestionId = nextQuestionId;
           const answerInput = document.getElementById("teamAnswerInput");
-          const sendBtn = document.getElementById("btnSendAnswer");
-          answerInput.value = "";
+          const existingSub = nextQuestionId !== null
+            ? latestTeams?.[teamKey]?.submissions?.[String(nextQuestionId)]?.answer || ""
+            : "";
+          answerInput.value = existingSub;
+          document.getElementById("teamStatus").textContent = existingSub
+            ? `Antwoord ${existingSub} staat vast.`
+            : "";
+          document.getElementById("teamStatus").classList.remove("is-expired");
+          document.querySelectorAll(".letter-btn").forEach((b) => {
+            b.classList.toggle("is-selected", b.dataset.letter === existingSub);
+          });
+        }
+
+        const locked = isLobby || isQuestionLocked(nextQuestionId);
+        const opts = isLobby || !Array.isArray(latestState.options) ? [] : latestState.options;
+        renderOptionCards(document.getElementById("teamOptionsBox"), opts, "grid", true, locked);
+
+        const chosen = extractLetter(document.getElementById("teamAnswerInput").value);
+        document.querySelectorAll(".letter-btn").forEach((b) => {
+          b.classList.toggle("is-selected", b.dataset.letter === chosen);
+        });
+
+        const sendBtn = document.getElementById("btnSendAnswer");
+        const remaining = getRemainingSeconds(latestState);
+        const timeExpired = !isLobby && remaining !== null && remaining <= 0;
+        document.getElementById("teamTimerDisplay").textContent = isLobby || remaining === null ? "--s" : `${remaining}s`;
+
+        if (isLobby) {
+          sendBtn.disabled = true;
           sendBtn.classList.remove("is-ready");
           sendBtn.textContent = "Antwoord versturen";
-          document.getElementById("teamStatus").textContent = "";
-          document.querySelectorAll(".letter-btn").forEach((b) => b.classList.remove("is-selected"));
+        } else if (locked) {
+          sendBtn.disabled = true;
+          sendBtn.classList.remove("is-ready");
+          sendBtn.textContent = chosen ? `Antwoord ${chosen} staat vast` : "Antwoord staat vast";
+        } else if (timeExpired) {
+          sendBtn.disabled = true;
+          sendBtn.classList.remove("is-ready");
+          sendBtn.textContent = "Tijd verstreken";
+        } else {
+          sendBtn.disabled = false;
+          if (chosen) {
+            sendBtn.classList.add("is-ready");
+            sendBtn.textContent = `Antwoord ${chosen} versturen`;
+          } else {
+            sendBtn.classList.remove("is-ready");
+            sendBtn.textContent = "Antwoord versturen";
+          }
         }
       }
     });

@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Backyard Living Music Quiz</title>
   <style>
     :root {
@@ -12,6 +12,13 @@
       --panel: rgba(12, 14, 24, 0.94);
     }
     * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
     body {
       margin: 0;
       padding: 2rem;
@@ -693,6 +700,36 @@
         gap: 0.65rem;
       }
     }
+    .tv-option-card.is-correct {
+      border-color: #00ff9d;
+      box-shadow: 0 0 24px rgba(0, 255, 157, 0.55);
+      transform: scale(1.02);
+    }
+    .tv-option-card.is-dimmed {
+      opacity: 0.45;
+    }
+    @media (orientation: landscape) and (max-height: 600px), (min-width: 900px) {
+      body.mode-tv .active-banner {
+        min-height: 100dvh;
+        max-height: 100dvh;
+        padding: env(safe-area-inset-top, 12px) env(safe-area-inset-right, 20px)
+                 env(safe-area-inset-bottom, 12px) env(safe-area-inset-left, 20px);
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: 12px;
+        box-sizing: border-box;
+      }
+      body.mode-tv .tv-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        align-content: stretch;
+      }
+      body.mode-tv .tv-question {
+        font-size: clamp(1.1rem, 2.4vw, 2.1rem);
+        line-height: 1.2;
+      }
+    }
   </style>
 </head>
 <body>
@@ -947,7 +984,7 @@
         spotifyUrl: String(raw?.spotifyUrl ?? "")
       };
     }
-    function renderOptionCards(container, rawOptions, displayMode = "grid", interactive = false, isLocked = false) {
+    function renderOptionCards(container, rawOptions, displayMode = "grid", interactive = false, isLocked = false, reveal = false, correctLetter = null) {
       const options = normalizeOptionsList(rawOptions);
       container.innerHTML = "";
       const answerInput = document.getElementById("teamAnswerInput");
@@ -963,6 +1000,13 @@
         }
         if (interactive && isLocked) {
           card.classList.add("is-locked");
+        }
+        if (!interactive && reveal && correctLetter) {
+          if (letter === correctLetter) {
+            card.classList.add("is-correct");
+          } else {
+            card.classList.add("is-dimmed");
+          }
         }
         const label = text || (interactive ? "Antwoordtekst niet meegeleverd" : `Keuze ${letter}`);
         card.innerHTML = `<span class="opt-letter">${escapeHtml(letter)}</span><span class="opt-text">${escapeHtml(label)}</span>`;
@@ -1181,13 +1225,14 @@
         imagesEl.appendChild(img);
       });
       imagesEl.style.display = images.length ? "flex" : "none";
-      renderOptionCards(document.getElementById("displayOptions"), options, "grid", false, false);
-      const answerEl = document.getElementById("displayAnswer");
       const correctLetter = getCorrectLetter(state.answer, options);
-      answerEl.textContent = state.showAnswer
-        ? (correctLetter ? `${correctLetter} — ${state.answer || ""}` : (state.answer || ""))
+      const reveal = Boolean(state.showAnswer);
+      renderOptionCards(document.getElementById("displayOptions"), options, "grid", false, false, reveal, correctLetter);
+      const answerEl = document.getElementById("displayAnswer");
+      answerEl.textContent = reveal
+        ? `Juiste antwoord: ${correctLetter ? `${correctLetter} — ${state.answer || ""}` : (state.answer || "")}`
         : "";
-      answerEl.style.display = state.showAnswer && state.answer ? "block" : "none";
+      answerEl.style.display = reveal && state.answer ? "block" : "none";
       startTvTimer(timerSec, state.timerStartedAt);
     }
     function renderHostQuestionPreview() {

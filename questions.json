@@ -833,17 +833,17 @@
     "round": "Ronde 5: Gemixte Muziekronde",
     "points": 2,
     "timerSec": 30,
-    "question": "In welk jaar werd deze versie van 'Crazy' door Seal uitgebracht?",
-    "answer": "1990",
+    "question": "In welk jaar werd deze versie van 'Never Too Much' door Luther Vandross uitgebracht?",
+    "answer": "1981",
     "options": [
-      "1990",
-      "1995",
-      "1992",
-      "1988"
+      "1981",
+      "1971",
+      "1988",
+      "1978"
     ],
     "images": [],
     "audioCue": "00:20 - 00:40",
-    "spotifyUrl": "https://open.spotify.com/track/2F9jMklOJOl65znIH4kc8C"
+    "spotifyUrl": "https://open.spotify.com/track/3nFJbZCHP4d9vduKjJLdBL"
   },
   {
     "id": 48,
@@ -869,17 +869,17 @@
     "round": "Ronde 5: Gemixte Muziekronde",
     "points": 2,
     "timerSec": 40,
-    "question": "Welke van deze 4 nummers komt van het album 'Conscious Party'?",
+    "question": "over welke maand wordt er gezongen'?",
     "answer": "Ziggy Marley & The Melody Makers - Tomorrow People",
     "options": [
-      "Ronnie Flex - Energie",
-      "Seal - Crazy",
-      "Ziggy Marley & The Melody Makers - Tomorrow People",
-      "Frenna - ZAAZAA"
+      "November Rain",
+      "First of May",
+      "September",
+      "October song"
     ],
     "images": [],
     "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/07QZEz7d4OS6vmS1iiwJCc"
+    "spotifyUrl": "https://open.spotify.com/track/2grjqo0Frpf2okIBiifQKs"
   },
   {
     "id": 50,
@@ -905,7 +905,7 @@
     "round": "Finale: De Grote Finale",
     "points": 2,
     "timerSec": 20,
-    "question": "Snelle ronde! Welke dance-knaller hoor je hier (20 seconden)?",
+    "question": "Snelle ronde! Welke dance-knaller hoor je nu?",
     "answer": "Flamman & Abraxas - Good to Go",
     "options": [
       "Flamman & Abraxas - Good to Go",
@@ -941,7 +941,7 @@
     "round": "Finale: De Grote Finale",
     "points": 2,
     "timerSec": 20,
-    "question": "Snelle ronde! Welke dance-knaller hoor je hier (20 seconden)?",
+    "question": "Snelle ronde! Welke dance-knaller hoor je nu?",
     "answer": "Charly Lownoise - Hardcore Feelings",
     "options": [
       "Charly Lownoise - Wonderful Days",
@@ -977,7 +977,7 @@
     "round": "Finale: De Grote Finale",
     "points": 2,
     "timerSec": 20,
-    "question": "Snelle ronde! Welke dance-knaller hoor je hier (20 seconden)?",
+    "question": "Snelle ronde! Welke dance-knaller hoor je nu?",
     "answer": "Cascada - Everytime We Touch - Radio Edit",
     "options": [
       "Raymon Hermans - M'n Favoriet",
@@ -1013,7 +1013,7 @@
     "round": "Finale: De Grote Finale",
     "points": 2,
     "timerSec": 20,
-    "question": "Snelle ronde! Welke dance-knaller hoor je hier (20 seconden)?",
+    "question": "Snelle ronde! Welke dance-knaller hoor je nu?",
     "answer": "Dune - Are You Ready to Fly - Radio Mix",
     "options": [
       "Dune - Are You Ready to Fly - Radio Mix",

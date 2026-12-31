@@ -743,17 +743,17 @@
     "round": "Ronde 5: Gemixte Muziekronde",
     "points": 1,
     "timerSec": 25,
-    "question": "Welk nummer van Raymon Hermans hoor je?",
-    "answer": "M'n Favoriet",
+    "question": "Welk nummer van Guus Meeuwis hoor je?",
+    "answer": "Het Dondert En het Bliksemt",
     "options": [
-      "Zwart Wit",
-      "Energie",
-      "M'n Favoriet",
-      "Zwoele Zomernachten"
+      "Verliefd zijn",
+      "Het is een Nacht",
+      "Het Dondert En het Bliksemt",
+      "Geef mij je angst"
     ],
     "images": [],
     "audioCue": "00:25 - 00:45",
-    "spotifyUrl": "https://open.spotify.com/track/7bGbWjCRBpbzJrqoDo5y1b"
+    "spotifyUrl": "https://open.spotify.com/track/5rgTXjUWeNTEJh578O7GCc"
   },
   {
     "id": 43,

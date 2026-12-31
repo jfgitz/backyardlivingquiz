@@ -752,11 +752,7 @@
         font-size: clamp(1.1rem, 2vw, 1.75rem);
       }
     }
-    .active-banner[hidden],
-    .tv-podium[hidden],
-    .tv-lobby[hidden] {
-      display: none !important;
-    }
+    .active-banner[hidden], .tv-podium[hidden], .tv-lobby[hidden] { display: none !important; }
   </style>
 </head>
 <body>
@@ -1196,9 +1192,7 @@
         if (Number(state.afterQuestion) === 40) return "standings_40";
         if (Number(state.afterQuestion) === 20) return "standings_20";
       }
-      if (state.screen === "results" && state.resultsStep === "rest") {
-        return "podium_rest";
-      }
+      if (state.screen === "results" && state.resultsStep === "rest") return "podium_rest";
       if (state.screen === "podium") {
         const step = Number(state.podiumStep);
         if (step === 1) return "podium_first";
@@ -1208,47 +1202,9 @@
       if (state.view) return state.view;
       return state.question ? "question" : "lobby";
     }
-    function applyHostTvState(tvState = {}) {
-      const views = {
-        question: document.querySelector("#tvBanner, #tv-question, .tv-question-view, [data-tv-view='question']"),
-        standings: document.querySelector("#tvPodium.mode-standings, #tv-standings, .tv-standings-view, [data-tv-view='standings']"),
-        rest: document.querySelector("#tvPodium.mode-rest, #tv-rest, .tv-rest-view, [data-tv-view='rest']"),
-        podium: document.querySelector("#tvPodium, #tv-podium, .tv-podium-view, [data-tv-view='podium']")
-      };
-      Object.values(views).forEach((el) => {
-        if (!el) return;
-        el.hidden = true;
-        el.classList.remove("is-visible");
-      });
-      const resolved = resolveTvView(tvState);
-      if (resolved === "lobby") {
-        tvLobby.hidden = false;
-        tvLobby.classList.add("is-visible");
-        return;
-      }
-      tvLobby.hidden = true;
-      tvLobby.classList.remove("is-visible");
-      let activeKey = "question";
-      if (tvState.screen === "standings" && (Number(tvState.afterQuestion) === 20 || Number(tvState.afterQuestion) === 40)) {
-        activeKey = "standings";
-      } else if (tvState.screen === "results" && tvState.resultsStep === "rest") {
-        activeKey = "rest";
-      } else if (tvState.screen === "podium" || isSpecialTvView(resolved)) {
-        activeKey = "podium";
-      }
-      const activeEl = views[activeKey];
-      if (activeEl) {
-        activeEl.hidden = false;
-        activeEl.classList.add("is-visible");
-      }
-      if (activeKey !== "question") {
-        const opts = document.querySelector("#displayOptions, #tv-options, .tv-options");
-        if (opts) opts.innerHTML = "";
-      }
-    }
     function syncTvVisibility(state) {
       if (!isTv) return;
-      const view = resolveTvView(state);
+      const view = state?.view || (state?.question && state?.showLobby !== true ? "question" : "lobby");
       const showSpecial = isSpecialTvView(view);
       tvLobby.classList.toggle("is-visible", view === "lobby");
       tvBanner.classList.toggle("is-visible", !showSpecial && view === "question");
@@ -1464,10 +1420,6 @@
         images: q.images,
         audioCue: q.audioCue,
         spotifyUrl: q.spotifyUrl,
-        screen: "question",
-        afterQuestion: null,
-        resultsStep: null,
-        podiumStep: null,
         showLobby: false,
         showAnswer: Boolean(showAnswer),
         timerStartedAt: Date.now(),
@@ -1475,40 +1427,23 @@
       });
     }
     function getStatePatchForView(view) {
-      if (view === "standings_20") {
-        return { screen: "standings", afterQuestion: 20, resultsStep: null, podiumStep: null };
-      }
-      if (view === "standings_40") {
-        return { screen: "standings", afterQuestion: 40, resultsStep: null, podiumStep: null };
-      }
-      if (view === "podium_rest") {
-        return { screen: "results", afterQuestion: null, resultsStep: "rest", podiumStep: null };
-      }
-      if (view === "podium_third") {
-        return { screen: "podium", afterQuestion: null, resultsStep: null, podiumStep: 3 };
-      }
-      if (view === "podium_second") {
-        return { screen: "podium", afterQuestion: null, resultsStep: null, podiumStep: 2 };
-      }
-      if (view === "podium_first") {
-        return { screen: "podium", afterQuestion: null, resultsStep: null, podiumStep: 1 };
-      }
-      if (view === "lobby") {
-        return { screen: "lobby", afterQuestion: null, resultsStep: null, podiumStep: null };
-      }
+      if (view === "standings_20") return { screen: "standings", afterQuestion: 20, resultsStep: null, podiumStep: null };
+      if (view === "standings_40") return { screen: "standings", afterQuestion: 40, resultsStep: null, podiumStep: null };
+      if (view === "podium_rest") return { screen: "results", afterQuestion: null, resultsStep: "rest", podiumStep: null };
+      if (view === "podium_third") return { screen: "podium", afterQuestion: null, resultsStep: null, podiumStep: 3 };
+      if (view === "podium_second") return { screen: "podium", afterQuestion: null, resultsStep: null, podiumStep: 2 };
+      if (view === "podium_first") return { screen: "podium", afterQuestion: null, resultsStep: null, podiumStep: 1 };
+      if (view === "lobby") return { screen: "lobby", afterQuestion: null, resultsStep: null, podiumStep: null };
       return { screen: "question", afterQuestion: null, resultsStep: null, podiumStep: null };
     }
     async function pushSpecialViewToTv(view) {
-      const patch = getStatePatchForView(view);
       await set(stateRef, {
         ...(latestState || {}),
         view,
-        ...patch,
         showLobby: false,
         showAnswer: false,
         updatedAt: Date.now()
       });
-    });
     }
     let teamKey = localStorage.getItem("blq_team_key");
     if (!teamKey) {
@@ -1554,7 +1489,7 @@
         statusEl.textContent = `Let op: ${err.message}`;
       });
       function applyTeamLockUi() {
-        const view = resolveTvView(latestState);
+        const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
         const isActiveQuestion = Boolean(latestState) && view === "question" && !isSpecialTvView(view);
         const qId = isActiveQuestion ? (latestState.id ?? null) : null;
         const remaining = getRemainingSeconds(latestState);
@@ -1602,7 +1537,7 @@
         }
       }
       renderTeamStateFromLatest = () => {
-        const view = resolveTvView(latestState);
+        const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
         const isLobby = !latestState || view === "lobby";
         if (isSpecialTvView(view)) {
           document.getElementById("teamRoundLabel").textContent = view.startsWith("standings_")
@@ -1668,7 +1603,6 @@
             sendBtn.textContent = "Antwoord versturen";
           }
         }
-      };
       function applyTeamSetupState(savedName) {
         const clean = String(savedName || "").trim();
         if (clean) {
@@ -1732,7 +1666,7 @@
           setupBox.style.display = "flex";
           return;
         }
-        const view = resolveTvView(latestState);
+        const view = latestState?.view || (latestState?.showLobby === true ? "lobby" : "question");
         const isActiveQuestion = Boolean(latestState) && view === "question" && !isSpecialTvView(view);
         if (!isActiveQuestion) {
           statusEl.textContent = "Er is nu geen actieve vraag open.";
@@ -1808,10 +1742,6 @@
         await set(stateRef, {
           ...(latestState || {}),
           view: "lobby",
-          screen: "lobby",
-          afterQuestion: null,
-          resultsStep: null,
-          podiumStep: null,
           showLobby: true,
           showAnswer: false,
           updatedAt: Date.now()
@@ -1853,15 +1783,8 @@
       latestState = snap.val();
       syncTvVisibility(latestState);
       if (isHost) renderHostTeams();
-      if (isTv && latestState && resolveTvView(latestState) === "question") {
+      if (isTv && latestState && (latestState.view === "question" || (!latestState.view && latestState.showLobby !== true))) {
         renderTvState(latestState);
-      } else if (isTv && latestState && isSpecialTvView(resolveTvView(latestState))) {
-        const opts = document.getElementById("displayOptions");
-        const ans = document.getElementById("displayAnswer");
-        const imgs = document.getElementById("displayImages");
-        if (opts) opts.innerHTML = "";
-        if (ans) { ans.textContent = ""; ans.style.display = "none"; }
-        if (imgs) { imgs.innerHTML = ""; imgs.style.display = "none"; }
       }
       if (isTeam && typeof renderTeamStateFromLatest === "function") {
         renderTeamStateFromLatest();

@@ -77,17 +77,17 @@
     "round": "Ronde 1: Gemixte Muziekronde",
     "points": 2,
     "timerSec": 25,
-    "question": "Welke artiest zingt 'ZAAZAA'?",
-    "answer": "Frenna",
+    "question": "Welke artiest zingt 'Zoet zout zuur'?",
+    "answer": "Robert van Hemert",
     "options": [
       "Kraantje pappie",
       "Ali B",
-      "Frenna",
+      "Robert van Hemert",
       "Pierre Kartner"
     ],
     "images": [],
     "audioCue": "00:25 - 00:45",
-    "spotifyUrl": "https://open.spotify.com/track/3s4WNh0WnfhwvIlrp6RTBj"
+    "spotifyUrl": "https://open.spotify.com/track/4xTjO1NgHBEbINFUQ9Kgao"
   },
   {
     "id": 6,
@@ -96,9 +96,9 @@
     "points": 4,
     "timerSec": 20,
     "question": "Snelvuur! Voor 4 punten: welke hit hoor je in deze laatste feestknaller?",
-    "answer": "Party Animals - Total Confusion - Mash-Up 2004",
+    "answer": "Party Animals - Total Confusion ",
     "options": [
-      "Party Animals - Total Confusion - Mash-Up 2004",
+      "Party Animals - Total Confusion ",
       "Paul Elstak - Luv U More",
       "Charly Lownoise - Stars",
       "Dune - Are You Ready to Fly - Radio Mix"
@@ -149,13 +149,13 @@
     "round": "Ronde 1: Gemixte Muziekronde",
     "points": 3,
     "timerSec": 80,
-    "question": "Mash-up jacht! Welke van deze tracks is een mash-up of medley?",
+    "question": "Mash-up jacht! Welke van deze tracks is een mash-up?",
     "answer": "smashup - Levels x We Found Love - Medley",
     "options": [
-      "smashup - Levels x We Found Love - Medley",
-      "smashup - Levels x I Follow Rivers - Medley",
-      "smashup - Levels x Somebody that i used to Know - Medley",
-      "smashup - We Found Love x I Follow Rivers - Medley"
+      "smashup - Levels x We Found Love",
+      "smashup - Levels x I Follow Rivers",
+      "smashup - Levels x Somebody that i used to Know",
+      "smashup - We Found Love x I Follow Rivers"
     ],
     "images": [],
     "audioCue": "00:00 - 00:25",
@@ -168,12 +168,12 @@
     "points": 2,
     "timerSec": 40,
     "question": "Welke van deze 4 nummers komt van het album 'Abba'?",
-    "answer": "ABBA - Mamma Mia",
+    "answer": "Mamma Mia",
     "options": [
-      "HUGEL - Jamaican (Bam Bam)",
-      "ABBA - Mamma Mia",
-      "Rick Astley - Never Gonna Give You Up - 2022 Remaster",
-      "BAHBAH - Lauw bier"
+      "Mamma",
+      "Mamma Mia",
+      "Mammase Mammasa",
+      "Biertje?"
     ],
     "images": [],
     "audioCue": "",
@@ -221,17 +221,17 @@
     "round": "Ronde 2: Gemixte Muziekronde",
     "points": 3,
     "timerSec": 30,
-    "question": "Versie-valkuil! Welke uitvoering van 'Never Gonna Give You Up' (Rick Astley) staat er?",
-    "answer": "2022 Remaster",
+    "question": "Versie-valkuil! Welke uitvoering van "Verlangen" speelt er?",
+    "answer": "Verlangen - Quincy",
     "options": [
-      "Radio Edit",
-      "Live Version",
-      "2022 Remaster",
-      "Extended Mix"
+      "Verlangen - Clouseau",
+      "Verlangen - Yves Berendse",
+      "Verlangen - Quincy",
+      "Verlangen - Geert-Jan"
     ],
     "images": [],
     "audioCue": "00:00 - 00:20",
-    "spotifyUrl": "https://open.spotify.com/track/0yNttAVwMr39qyODHNIkrY"
+    "spotifyUrl": "https://open.spotify.com/track/51ScIQoAHbfAfnKVb5emQf"
   },
   {
     "id": 14,
@@ -239,7 +239,7 @@
     "round": "Ronde 2: Gemixte Muziekronde",
     "points": 2,
     "timerSec": 20,
-    "question": "Snelle ronde! Welke dance-knaller hoor je hier (20 seconden)?",
+    "question": "Snelle ronde! Welke dance-knaller hoor je nu?",
     "answer": "Whitney Houston - How Will I Know",
     "options": [
       "Outliers - That's The Way It Is",
@@ -257,7 +257,7 @@
     "round": "Ronde 2: Gemixte Muziekronde",
     "points": 1,
     "timerSec": 25,
-    "question": "Welke artiest zingt de Nederlandse meezinger 'Kali - Kali'?",
+    "question": "Welke artiest zingt de Nederlandse meezinger 'Kali'?",
     "answer": "Django Wagner",
     "options": [
       "Django Wagner",
@@ -275,17 +275,17 @@
     "round": "Ronde 2: Gemixte Muziekronde",
     "points": 2,
     "timerSec": 20,
-    "question": "Snelle ronde! Welke dance-knaller hoor je hier (20 seconden)?",
-    "answer": "2 Brothers On The 4th Floor - Come Take My Hand",
+    "question": "Snelle ronde! Welke dance-knaller hoor je hier?",
+    "answer": "Danza Kuduro",
     "options": [
-      "Outliers - That's The Way It Is",
-      "Rene Froger - Nobody Else - 2.0",
-      "2 Brothers On The 4th Floor - Come Take My Hand",
-      "Don Diablo - King Of My Castle - Don Diablo Edit"
+      "That's The Way It Is",
+      "New Religion",
+      "Danza Kuduro",
+      "King Of My Castle"
     ],
     "images": [],
     "audioCue": "00:45 - 01:05",
-    "spotifyUrl": "https://open.spotify.com/track/6JyxQWqDiiT0NFlNCla1DM"
+    "spotifyUrl": "https://open.spotify.com/track/6XMCVXop0owqRXdfGAaKqW"
   },
   {
     "id": 17,
@@ -314,7 +314,7 @@
     "question": "Welk nummer hoor je hier van Robert van Hemert?",
     "answer": "Mona Lisa",
     "options": [
-      "Zandloopsters",
+      "Zandloopster",
       "Blikkendag",
       "Mona Lisa",
       "Houdini"
@@ -329,11 +329,11 @@
     "round": "Ronde 2: Gemixte Muziekronde",
     "points": 4,
     "timerSec": 20,
-    "question": "De allerlaatste vraag (4 punten)! Welke party-classic hoor je nu?",
-    "answer": "Vengaboys - We like to Party! (The Vengabus)",
+    "question": "Welke party-classic hoor je nu?",
+    "answer": "Vengaboys - We like to Party!",
     "options": [
       "Technotronic - Pump Up The Jam",
-      "Vengaboys - We like to Party! (The Vengabus)",
+      "Vengaboys - We like to Party!",
       "Righeira - Vamos a la Playa",
       "Miami Sound Machine - Conga!"
     ],
@@ -473,17 +473,17 @@
     "round": "Ronde 3: Gemixte Muziekronde",
     "points": 2,
     "timerSec": 35,
-    "question": "Op welk album staat het nummer 'Fairground' van Simply Red?",
-    "answer": "Life",
+    "question": "Welk nummer zit in een nieuw jasje",
+    "answer": "Nobody Else",
     "options": [
-      "Life",
+      "Nobody Else",
       "Let it Go",
-      "Beat It",
-      "Bohemian rhapsody"
+      "Just Say Hello",
+      "Winter in America"
     ],
     "images": [],
     "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/1cPcbT9kuGAMCAwI9W8vAL"
+    "spotifyUrl": "https://open.spotify.com/track/0wT75Em0j2PkWp7Ii6yIew"
   },
   {
     "id": 28,
@@ -491,17 +491,17 @@
     "round": "Ronde 3: Gemixte Muziekronde",
     "points": 1,
     "timerSec": 25,
-    "question": "Welke artiest zingt de Nederlandse meezinger 'Kadootje?",
-    "answer": "Jeffrey Heesen",
+    "question": "Welke artiest zingt deze Nederlandse meezinger?",
+    "answer": "Robert van Hemert",
     "options": [
       "Tom Antens",
       "Remco van Loon",
       "Paul Grummels",
-      "Jeffrey Heesen"
+      "Robert van Hemert"
     ],
     "images": [],
     "audioCue": "00:30 - 00:50",
-    "spotifyUrl": "https://open.spotify.com/track/4eiYjPFY5sHzyPPSNUI3SK"
+    "spotifyUrl": "https://open.spotify.com/track/0HWjXL4layDbYbCj21uzd8"
   },
   {
     "id": 29,
@@ -509,7 +509,7 @@
     "round": "Ronde 3: Gemixte Muziekronde",
     "points": 2,
     "timerSec": 20,
-    "question": "Snelle ronde! Welke dance-knaller hoor je hier (20 seconden)?",
+    "question": "Snelle ronde! Welke dance-knaller hoor je hier?",
     "answer": "La Fuente - Ratata",
     "options": [
       "La Fuente - RatjeRatje'",
@@ -581,17 +581,17 @@
     "round": "Ronde 4: Gemixte Muziekronde",
     "points": 2,
     "timerSec": 40,
-    "question": "Welke van deze 4 nummers komt van het album 'Inner Child'?",
-    "answer": "Shanice - I Love Your Smile",
+    "question": "Wie hoor je nog meer naast Bizzy'?",
+    "answer": "Kraantje Pappie",
     "options": [
-      "Frenna - ZAAZAA",
-      "Shanice - I Love Your Smile",
-      "Raymon Hermans - M'n Favoriet",
-      "Gordon - Ik Bel Je Zomaar Even Op"
+      "Frenna",
+      "Kraantje Pappie",
+      "Ali B",
+      "Hijs Kraantje"
     ],
     "images": [],
     "audioCue": "",
-    "spotifyUrl": "https://open.spotify.com/track/69mFxANpGyq9s69LqH3d9G"
+    "spotifyUrl": "https://open.spotify.com/track/5fySAmiBZEILTlSwo8n4Wi"
   },
   {
     "id": 34,
@@ -603,7 +603,7 @@
     "answer": "Baila de Gasolina",
     "options": [
       "Save Me Tonight",
-      "Nobody Else - 2.0",
+      "Nobody Else",
       "Baila de Gasolina",
       "Ma Baker"
     ],
@@ -620,7 +620,7 @@
     "question": "Op welk album staat het nummer 'Girls Just Want to Have Fun' van Cyndi Lauper?",
     "answer": "She's So Unusual",
     "options": [
-      "Sound Of Fiesta (Vamos A La Playa) [feat. Shaggy]",
+      "Sound Of Fiesta (Vamos A La Playa)",
       "She's So Unusual",
       "Bloomingdale Best Of",
       "Jamaican (Bam Bam)"
